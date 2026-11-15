@@ -56,6 +56,7 @@ const platformMeta = [
   {
     id: 'vercel',
     name: 'Vercel',
+    recommended: true,
     color: 'bg-foreground text-background',
     stepIcons: [Upload, Globe, Rocket],
     commands: ['git init && git add . && git commit -m "Initial commit"', undefined, undefined],
@@ -64,6 +65,7 @@ const platformMeta = [
   {
     id: 'cloudflare-pages',
     name: 'Cloudflare Pages',
+    recommended: false,
     color: 'bg-[hsl(24,95%,53%)] text-white',
     stepIcons: [Terminal, Globe, Rocket],
     commands: [undefined, 'NITRO_PRESET=cloudflare_pages npm run build', undefined],
@@ -76,6 +78,7 @@ const platformMeta = [
   {
     id: 'cloudflare-workers',
     name: 'Cloudflare Workers',
+    recommended: false,
     color: 'bg-[hsl(36,100%,50%)] text-black',
     stepIcons: [Terminal, Upload, Rocket],
     commands: ['bun install && bun run build', 'npx wrangler login', 'npx wrangler deploy'],
@@ -97,11 +100,12 @@ const HostingWizard = ({ open, onOpenChange, templateTitle }: HostingWizardProps
 
   const localized = t('hosting.platforms', { returnObjects: true }) as unknown as LocalizedPlatform[];
 
-  const platforms: HostingPlatform[] = platformMeta.map((meta, pi) => ({
+  const platforms: (HostingPlatform & { recommended: boolean })[] = platformMeta.map((meta, pi) => ({
     id: meta.id,
     name: meta.name,
     color: meta.color,
     enabled: true,
+    recommended: meta.recommended,
     tagline: localized[pi]?.tagline ?? '',
     steps: meta.stepIcons.map((Icon, si) => {
       const s = localized[pi]?.steps?.[si];
@@ -170,7 +174,14 @@ const HostingWizard = ({ open, onOpenChange, templateTitle }: HostingWizardProps
                       <Globe className="w-5 h-5" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="font-semibold text-foreground">{p.name}</div>
+                      <div className="flex items-center gap-2 font-semibold text-foreground">
+                        {p.name}
+                        {p.recommended && (
+                          <span className="rounded-full bg-accent/15 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-accent">
+                            {t('hosting.recommended')}
+                          </span>
+                        )}
+                      </div>
                       <div className="text-xs text-muted-foreground">{p.tagline}</div>
                     </div>
                     <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />

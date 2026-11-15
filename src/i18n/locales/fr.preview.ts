@@ -41,6 +41,12 @@ export default {
     removedFromFavoritesDesc: 'Le template a été retiré de vos favoris.',
     addedToFavoritesDesc: 'Le template a été ajouté à vos favoris.',
     category: 'Catégorie',
+
+    hostingTitle: "Configuration d’hébergement offerte",
+
+    hostingDesc: "Incluse avec chaque template payant. Vous ne savez pas comment l’héberger ? Nous pouvons le faire pour vous.",
+
+    hostingCta: "Demander sur WhatsApp",
     features: 'Fonctionnalités',
     share: 'Partager',
     inCart: 'Ajouté au panier',

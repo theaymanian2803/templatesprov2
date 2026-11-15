@@ -7,10 +7,11 @@ import { useCart } from '@/contexts/CartContext'
 import { useFavorites } from '@/contexts/FavoritesContext'
 import { useToast } from '@/hooks/use-toast'
 import { useTemplate } from '@/hooks/useTemplates'
-import { Check, Facebook, Linkedin, MessageCircle, Play, Share2, Twitter } from 'lucide-react'
+import { Check, Facebook, Linkedin, MessageCircle, Play, Rocket, Share2, Twitter } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams } from '@/lib/router'
+import { WHATSAPP_NUMBER } from '@/lib/site'
 
 const TemplateSidebar = () => {
   const { id } = useParams()
@@ -148,7 +149,32 @@ const TemplateSidebar = () => {
             onClick={() => setContactOpen(true)}>
             <MessageCircle className="w-3 h-3 mr-2" /> {t('sidebar.contactSupport')}
           </Button>
-        </div>
+          <div className="rounded-xl border border-accent/40 bg-accent/5 p-3">
+            <p className="flex items-center gap-2 text-xs font-semibold text-foreground">
+              <Rocket className="h-3.5 w-3.5 text-accent" />
+              {t('sidebar.hostingTitle')}
+            </p>
+            <p className="mt-1 text-[11px] leading-4 text-muted-foreground">
+              {t('sidebar.hostingDesc')}
+            </p>
+            <Button
+              variant="outline"
+              size="sm"
+              className="mt-2 w-full gap-2"
+              onClick={() => {
+                const message = t('hosting.waIntroWith', {
+                  title: template?.title || t('sidebar.fallbackTitle'),
+                });
+                window.open(
+                  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,
+                  '_blank',
+                  'noopener,noreferrer',
+                );
+              }}>
+              <MessageCircle className="h-3.5 w-3.5" />
+              {t('sidebar.hostingCta')}
+            </Button>
+          </div>        </div>
       </div>
 
       {template?.youtube_id && (

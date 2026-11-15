@@ -41,6 +41,12 @@ export default {
     removedFromFavoritesDesc: 'The template has been removed from your favorites.',
     addedToFavoritesDesc: 'The template has been added to your favorites.',
     category: 'Category',
+
+    hostingTitle: "Free hosting setup",
+
+    hostingDesc: "Included with every paid template. Not sure how to host it? We can configure it for you.",
+
+    hostingCta: "Ask on WhatsApp",
     features: 'Features',
     share: 'Share',
     inCart: 'Added to cart',

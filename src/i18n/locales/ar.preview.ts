@@ -41,6 +41,12 @@ export default {
     removedFromFavoritesDesc: 'تمت إزالة القالب من مفضلتك.',
     addedToFavoritesDesc: 'تمت إضافة القالب إلى مفضلتك.',
     category: 'الفئة',
+
+    hostingTitle: "إعداد استضافة مجاني",
+
+    hostingDesc: "مشمول مع كل قالب مدفوع. لا تعرف كيف تستضيفه؟ يمكننا تهيئته لك.",
+
+    hostingCta: "اسأل على واتساب",
     features: 'الميزات',
     share: 'مشاركة',
     inCart: 'في السلة',
