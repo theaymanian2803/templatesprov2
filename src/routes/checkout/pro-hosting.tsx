@@ -44,8 +44,13 @@ const ProHostingCheckout = () => {
   const [notes, setNotes] = useState("");
 
   const [price, setPrice] = useState<number | null>(null);
-  const templateTitle = new URLSearchParams(window.location.search).get("template") || undefined;
+  const [templateTitle, setTemplateTitle] = useState<string | undefined>(undefined);
   const isFree = price !== null && price <= 0;
+
+  useEffect(() => {
+    const value = new URLSearchParams(window.location.search).get("template");
+    setTemplateTitle(value || undefined);
+  }, []);
 
   useEffect(() => {
     getProHostingPrice()
