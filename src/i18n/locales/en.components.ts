@@ -74,6 +74,22 @@ export default {
       },
     ],
   },
+  assistant: {
+    launcher: 'Ask AI',
+    title: 'Store assistant',
+    subtitle: 'Templates, licensing, hosting',
+    close: 'Close',
+    greeting:
+      'Hi! Ask me about templates, pricing, licensing or hosting. If you need a human, the WhatsApp button is right below.',
+    placeholder: 'Ask a question…',
+    send: 'Send',
+    thinking: 'Thinking…',
+    error: 'The assistant is unavailable right now. Try again or message us on WhatsApp.',
+    suggestion1: 'Which template fits a clothing store?',
+    suggestion2: 'How does the license work?',
+    suggestion3: 'Can you set up hosting for me?',
+    disclaimer: 'AI answers can be wrong. Check the template page before buying.',
+  },
   chat: {
     defaultMessage: 'Hello! I have a question about TemplatePro.',
     headerSubtitle: 'Send us a message for personalised help',

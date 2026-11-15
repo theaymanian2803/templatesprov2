@@ -74,6 +74,22 @@ export default {
       },
     ],
   },
+  assistant: {
+    launcher: 'Demander à l’IA',
+    title: 'Assistant de la boutique',
+    subtitle: 'Templates, licences, hébergement',
+    close: 'Fermer',
+    greeting:
+      'Bonjour ! Posez vos questions sur les templates, les prix, les licences ou l’hébergement. Pour parler à un humain, le bouton WhatsApp est juste en dessous.',
+    placeholder: 'Posez une question…',
+    send: 'Envoyer',
+    thinking: 'Réflexion…',
+    error: 'L’assistant est indisponible pour le moment. Réessayez ou écrivez-nous sur WhatsApp.',
+    suggestion1: 'Quel template convient à une boutique de vêtements ?',
+    suggestion2: 'Comment fonctionne la licence ?',
+    suggestion3: 'Pouvez-vous configurer l’hébergement pour moi ?',
+    disclaimer: 'Les réponses de l’IA peuvent être erronées. Vérifiez la page du template avant d’acheter.',
+  },
   chat: {
     defaultMessage: "Bonjour ! J'ai une question à propos de TemplatePro.",
     headerSubtitle: 'Envoyez-nous un message pour une aide personnalisée',

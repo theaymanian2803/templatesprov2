@@ -12,6 +12,7 @@ import { FavoritesProvider } from '@/contexts/FavoritesContext'
 import ScrollToTop from '@/components/ScrollToTop'
 import CookieConsent from '@/components/CookieConsent'
 import ChatBubble from '@/components/ChatBubble'
+import SiteAssistant from '@/components/assistant/SiteAssistant'
 
 import '@/index.css'
 import '@/i18n'
@@ -72,6 +73,7 @@ function RootComponent() {
                 <ScrollToTop />
                 <CookieConsent />
                 <ChatBubble />
+      <SiteAssistant />
                 <div id="main-content">
                   <Outlet />
                 </div>
