@@ -339,6 +339,7 @@ export default {
           { q: 'Can I customize the templates to fit my brand?', a: 'Absolutely! Our templates are built to be customized. You can easily change colors, fonts, images and content. Most templates use CSS variables or Tailwind CSS for quick theming.' },
           { q: 'Do the templates include documentation?', a: 'Yes, every template ships with comprehensive documentation covering installation, customization and deployment. We also provide video tutorials for the most popular templates.' },
           { q: 'Are images and fonts included in the templates?', a: 'The demo images are provided for preview purposes only. However, we provide links to free image resources. The fonts used are typically Google Fonts or other included free fonts.' },
+          { q: 'How do I host my template?', a: 'Open "Get hosting" in your dashboard: it walks you through Vercel, Cloudflare Pages or Cloudflare Workers. Hosting setup is free with every paid template — if you get stuck, message us on WhatsApp and we configure it for you.' },
         ],
       },
       {

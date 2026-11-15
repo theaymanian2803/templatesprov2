@@ -339,6 +339,7 @@ export default {
           { q: 'Puis-je personnaliser les templates pour les adapter à ma marque ?', a: 'Absolument ! Nos templates sont conçus pour être personnalisés. Vous pouvez facilement modifier les couleurs, les polices, les images et le contenu. La plupart des templates utilisent des variables CSS ou Tailwind CSS pour un changement rapide de thème.' },
           { q: 'Les templates incluent-ils une documentation ?', a: "Oui, chaque template est livré avec une documentation complète couvrant l'installation, la personnalisation et le déploiement. Nous fournissons également des tutoriels vidéo pour les templates les plus populaires." },
           { q: 'Les images et les polices sont-elles incluses dans les templates ?', a: "Les images de démonstration sont fournies à titre d'aperçu uniquement. Cependant, nous fournissons des liens vers des ressources d'images gratuites. Les polices utilisées sont généralement des Google Fonts ou d'autres polices gratuites incluses." },
+          { q: 'Comment héberger mon template ?', a: 'Ouvrez « Obtenir un hébergement » dans votre tableau de bord : les étapes couvrent Vercel, Cloudflare Pages et Cloudflare Workers. La configuration est offerte avec chaque template payant — si vous bloquez, écrivez-nous sur WhatsApp et nous la faisons pour vous.' },
         ],
       },
       {
