@@ -91,3 +91,13 @@ incident/deploy procedures.
 ```sh
 npm run lint && npm run typecheck && npm run test && npm run build
 ```
+
+## AI store assistant
+
+The floating **Ask AI** button answers questions about the catalog, pricing, licensing and hosting. It reads the live `templates` table on every request, so new listings are covered automatically.
+
+- Server route: `src/routes/api/chat.ts` — rate-limited, API key stays server-side
+- Prompt and payload validation: `src/lib/chat.ts`
+- UI: `src/components/assistant/SiteAssistant.tsx`
+
+Set `OPENROUTER_API_KEY` to enable it. Without a key the widget hides itself, so the template still ships clean. Optional: `OPENROUTER_MODEL` (default `deepseek/deepseek-v3.2`).

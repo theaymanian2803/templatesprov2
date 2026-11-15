@@ -13,7 +13,23 @@ export function SiteAssistant() {
   const [pending, setPending] = useState(false)
   const [messages, setMessages] = useState<ChatTurn[]>([])
   const [error, setError] = useState('')
+  const [configured, setConfigured] = useState<boolean | null>(null)
   const scrollRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    let active = true
+    fetch('/api/chat')
+      .then((response) => response.json())
+      .then((data: { configured?: unknown }) => {
+        if (active) setConfigured(Boolean(data.configured))
+      })
+      .catch(() => {
+        if (active) setConfigured(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [])
 
   const greeting = t('assistant.greeting')
   const thread: ChatTurn[] = messages.length
@@ -81,6 +97,9 @@ export function SiteAssistant() {
     t('assistant.suggestion2'),
     t('assistant.suggestion3'),
   ]
+
+  // No key on the server: hide the widget instead of shipping a broken button.
+  if (!configured) return null
 
   return (
     <div className="fixed bottom-24 right-6 z-50">
