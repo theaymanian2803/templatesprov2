@@ -19,14 +19,14 @@ import {
   Copy,
   Terminal,
   Upload,
-  FolderOpen,
   Crown,
   MessageCircle,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useTranslation } from "react-i18next";
+import { WHATSAPP_NUMBER } from "@/lib/site";
 
-const WHATSAPP_NUMBER = "212694784176";
+
 
 interface HostingStep {
   title: string
@@ -54,28 +54,32 @@ interface LocalizedPlatform {
 
 const platformMeta = [
   {
-    id: 'lovable',
-    name: 'Lovable',
-    color: 'bg-primary text-primary-foreground',
-    stepIcons: [FolderOpen, Upload, Rocket],
-    commands: [undefined, undefined, undefined],
-    links: [undefined, 'https://lovable.dev', undefined],
-  },
-  {
     id: 'vercel',
     name: 'Vercel',
     color: 'bg-foreground text-background',
     stepIcons: [Upload, Globe, Rocket],
-    commands: ['git init && git add . && git commit -m "Initial commit" && git push', undefined, undefined],
-    links: [undefined, 'https://vercel.com/new', undefined],
+    commands: ['git init && git add . && git commit -m "Initial commit"', undefined, undefined],
+    links: [undefined, 'https://vercel.com/new', 'https://app.turso.tech'],
   },
   {
-    id: 'netlify',
-    name: 'Netlify',
-    color: 'bg-[hsl(172,60%,40%)] text-white',
+    id: 'cloudflare-pages',
+    name: 'Cloudflare Pages',
+    color: 'bg-[hsl(24,95%,53%)] text-white',
     stepIcons: [Terminal, Globe, Rocket],
-    commands: ['npm install && npm run build', undefined, undefined],
-    links: [undefined, 'https://app.netlify.com', undefined],
+    commands: [undefined, 'NITRO_PRESET=cloudflare_pages npm run build', undefined],
+    links: [
+      'https://app.turso.tech',
+      'https://dash.cloudflare.com/?to=/:account/workers-and-pages',
+      undefined,
+    ],
+  },
+  {
+    id: 'cloudflare-workers',
+    name: 'Cloudflare Workers',
+    color: 'bg-[hsl(36,100%,50%)] text-black',
+    stepIcons: [Terminal, Upload, Rocket],
+    commands: ['bun install && bun run build', 'npx wrangler login', 'npx wrangler deploy'],
+    links: [undefined, 'https://developers.cloudflare.com/workers/wrangler/', undefined],
   },
 ]
 
@@ -147,6 +151,10 @@ const HostingWizard = ({ open, onOpenChange, templateTitle }: HostingWizardProps
                   : t('hosting.chooseGeneric')}
               </DialogDescription>
             </DialogHeader>
+
+            <p className="mt-3 rounded-lg border border-accent/40 bg-accent/5 px-3 py-2 text-xs text-foreground">
+              {t('hosting.freeNote')}
+            </p>
 
             {platforms.length === 0 ? (
               <p className="text-sm text-muted-foreground text-center py-8">{t('hosting.noPlatforms')}</p>

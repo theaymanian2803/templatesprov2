@@ -10,7 +10,8 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
-import { createPayPalOrder, capturePayPalOrder } from "@/server/functions/orders";
+import { createPayPalOrder, capturePayPalOrder, getProHostingPrice } from "@/server/functions/orders";
+import { WHATSAPP_NUMBER } from "@/lib/site";
 import {
   ArrowLeft,
   ShieldCheck,
@@ -19,6 +20,7 @@ import {
   CheckCircle2,
   Crown,
   Check,
+  MessageCircle,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -41,8 +43,15 @@ const ProHostingCheckout = () => {
   const [orderId, setOrderId] = useState<string | null>(null);
   const [notes, setNotes] = useState("");
 
-  const price = 0;
+  const [price, setPrice] = useState<number | null>(null);
   const templateTitle = new URLSearchParams(window.location.search).get("template") || undefined;
+  const isFree = price !== null && price <= 0;
+
+  useEffect(() => {
+    getProHostingPrice()
+      .then((value) => setPrice(value))
+      .catch(() => setPrice(0));
+  }, []);
 
   const features = [
     t('proHosting.feature1'),
@@ -66,7 +75,7 @@ const ProHostingCheckout = () => {
 
   // Load PayPal SDK
   useEffect(() => {
-    if (orderComplete) return;
+    if (orderComplete || price === null || price <= 0) return;
 
     const clientId = import.meta.env.VITE_PAYPAL_CLIENT_ID;
     if (!clientId || clientId.startsWith("YOUR_")) {
@@ -86,11 +95,11 @@ const ProHostingCheckout = () => {
     script.onload = () => setPaypalLoaded(true);
     script.onerror = () => setPaypalError(t('proHosting.paypalLoadFailed'));
     document.body.appendChild(script);
-  }, [orderComplete, t]);
+  }, [orderComplete, price, t]);
 
   // Render PayPal buttons
   useEffect(() => {
-    if (!paypalLoaded || !window.paypal || orderComplete) return;
+    if (!paypalLoaded || !window.paypal || orderComplete || price === null || price <= 0) return;
 
     const container = document.getElementById("paypal-pro-hosting-container");
     if (!container) return;
@@ -141,7 +150,7 @@ const ProHostingCheckout = () => {
         onCancel: () => toast({ title: t('proHosting.paymentCancelled'), description: t('proHosting.paymentCancelledDesc') }),
       })
       .render("#paypal-pro-hosting-container");
-  }, [paypalLoaded, orderComplete, notes, templateTitle, t, toast]);
+  }, [paypalLoaded, orderComplete, price, notes, templateTitle, t, toast]);
 
   if (orderComplete) {
     return (
@@ -219,26 +228,52 @@ const ProHostingCheckout = () => {
                   />
                 </div>
 
-                {paypalError && (
-                  <div className="p-4 rounded-lg bg-destructive/10 border border-destructive/30 mb-4">
-                    <p className="text-sm text-destructive font-medium">{paypalError}</p>
+                {isFree ? (
+                  <div className="space-y-3">
+                    <div className="rounded-lg border border-accent/40 bg-accent/5 p-4">
+                      <p className="text-sm font-medium text-foreground">{t('proHosting.freeTitle')}</p>
+                      <p className="mt-1 text-xs text-muted-foreground">{t('proHosting.freeDesc')}</p>
+                    </div>
+                    <Button
+                      variant="accent"
+                      className="w-full gap-2"
+                      onClick={() => {
+                        const intro = templateTitle
+                          ? t('hosting.waIntroWith', { title: templateTitle })
+                          : t('hosting.waIntro');
+                        const extra = notes.trim() ? `\n\n${notes.trim()}` : '';
+                        const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(intro + extra)}`;
+                        window.open(url, '_blank', 'noopener,noreferrer');
+                      }}
+                    >
+                      <MessageCircle className="h-4 w-4" />
+                      {t('hosting.startWhatsapp')}
+                    </Button>
                   </div>
-                )}
+                ) : (
+                  <>
+                    {paypalError && (
+                      <div className="p-4 rounded-lg bg-destructive/10 border border-destructive/30 mb-4">
+                        <p className="text-sm text-destructive font-medium">{paypalError}</p>
+                      </div>
+                    )}
 
-                {isLoading && (
-                  <div className="flex items-center justify-center py-8">
-                    <Loader2 className="w-8 h-8 animate-spin text-primary" />
-                    <span className="ml-2 text-muted-foreground">{t('proHosting.processing')}</span>
-                  </div>
-                )}
+                    {isLoading && (
+                      <div className="flex items-center justify-center py-8">
+                        <Loader2 className="w-8 h-8 animate-spin text-primary" />
+                        <span className="ml-2 text-muted-foreground">{t('proHosting.processing')}</span>
+                      </div>
+                    )}
 
-                <div id="paypal-pro-hosting-container" className={isLoading || paypalError ? "hidden" : ""} />
+                    <div id="paypal-pro-hosting-container" className={isLoading || paypalError ? "hidden" : ""} />
 
-                {!paypalLoaded && !isLoading && !paypalError && (
-                  <div className="flex items-center justify-center py-8">
-                    <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
-                    <span className="ml-2 text-muted-foreground">{t('proHosting.loading')}</span>
-                  </div>
+                    {!paypalLoaded && !isLoading && !paypalError && (
+                      <div className="flex items-center justify-center py-8">
+                        <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
+                        <span className="ml-2 text-muted-foreground">{t('proHosting.loading')}</span>
+                      </div>
+                    )}
+                  </>
                 )}
               </div>
 
@@ -265,7 +300,9 @@ const ProHostingCheckout = () => {
                       {templateTitle ? t('proHosting.forTemplate', { title: templateTitle }) : t('proHosting.deploymentHelp')}
                     </p>
                   </div>
-                  <span className="font-semibold text-foreground">${price}</span>
+                  <span className="font-semibold text-foreground">
+                    {price === null ? '…' : isFree ? t('hosting.free') : `$${price}`}
+                  </span>
                 </div>
 
                 <Separator className="my-4" />

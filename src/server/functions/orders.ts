@@ -297,6 +297,13 @@ export const removePurchasedTemplate = createServerFn({ method: 'POST' })
     return { success: true }
   })
 
+export const getProHostingPrice = createServerFn({ method: 'GET' }).handler(async () => {
+  const setting = (
+    await db.select().from(site_settings).where(eq(site_settings.key, 'hosting_platforms')).limit(1)
+  )[0]
+  return Number((setting?.value as { pro_service?: { price?: number } })?.pro_service?.price ?? 0)
+})
+
 export const getMyOrders = createServerFn({ method: 'GET' }).handler(async () => {
   const user = await requireUser()
   return db.select().from(orders).where(eq(orders.user_id, user.id)).orderBy(desc(orders.created_at))

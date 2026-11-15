@@ -3,6 +3,9 @@ const env = import.meta.env as unknown as Record<string, string | undefined>
 /** Absolute site origin used for canonical + Open Graph URLs. */
 export const SITE_URL = (env.VITE_SITE_URL || 'https://unccodestore.com').replace(/\/$/, '')
 
+/** Support number used by the WhatsApp widget and the hosting flow. */
+export const WHATSAPP_NUMBER = env.VITE_WHATSAPP_NUMBER || '212694784176'
+
 interface SeoInput {
   title: string
   description: string
