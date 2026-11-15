@@ -39,7 +39,7 @@ function money(value: unknown): string {
   return Number.isFinite(number) && number > 0 ? `$${number}` : 'free'
 }
 
-async function loadKnowledge(): Promise<SiteKnowledge> {
+async function loadKnowledge(input: ChatRequest): Promise<SiteKnowledge> {
   const [rows, hosting] = await Promise.all([
     db
       .select({
@@ -76,8 +76,29 @@ async function loadKnowledge(): Promise<SiteKnowledge> {
     (hosting[0]?.value as { pro_service?: { price?: number } } | undefined)?.pro_service?.price ?? 0,
   )
 
+  let currentTemplate: string | undefined
+  const match = input.page?.match(/^\/template\/([^/?#]+)/)
+  if (match?.[1]) {
+    const id = decodeURIComponent(match[1])
+    const [row] = await db.select().from(templates).where(eq(templates.id, id)).limit(1)
+    if (row) {
+      const extended = row.extended_price ? `, extended ${money(row.extended_price)}` : ''
+      currentTemplate = [
+        `${row.title} — ${row.category} — ${money(row.price)}${extended}`,
+        row.demo_url ? `demo: ${row.demo_url}` : 'no live demo',
+        row.description ? `description: ${row.description.slice(0, 700)}` : '',
+        Array.isArray(row.features) && row.features.length
+          ? `includes: ${row.features.slice(0, 6).join(', ')}`
+          : '',
+      ]
+        .filter(Boolean)
+        .join(' — ')
+    }
+  }
+
   return {
     catalog,
+    ...(currentTemplate ? { currentTemplate } : {}),
     allAccessPrice: 300,
     hostingPrice: Number.isFinite(proPrice) ? proPrice : 0,
     supportEmail: process.env.SUPPORT_EMAIL || 'uncacademycode@gmail.com',
@@ -96,7 +117,7 @@ async function chat(
     }
   }
 
-  const knowledge = await loadKnowledge()
+  const knowledge = await loadKnowledge(input)
   const model = process.env.OPENROUTER_MODEL || DEFAULT_MODEL
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS)

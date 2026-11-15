@@ -14,6 +14,8 @@ export interface ChatRequest {
 export interface SiteKnowledge {
   /** One line per template, already formatted for the model. */
   catalog: string
+  /** Details of the template page the visitor is on, when there is one. */
+  currentTemplate?: string
   allAccessPrice: number
   hostingPrice: number
   supportEmail: string
@@ -63,6 +65,7 @@ export function buildSystemPrompt(knowledge: SiteKnowledge, input: ChatRequest):
     'You are the assistant on Unccodestore (UNC CODE), a marketplace selling website templates and source code.',
     'Help visitors understand the catalog, pricing, licensing, hosting, accounts, downloads, refunds and support.',
     'Answer in the language the visitor writes in. Keep replies under 140 words unless asked for detail.',
+    'Write plain text: no markdown, no bold, no heading symbols. Put links on their own line as a bare URL.',
     'Be concrete: name templates, quote the prices below, and link the next step in words (for example "open the template page").',
     'Never invent a template, a price, a discount or a delivery promise. If something is not in the facts below, say you are not sure and offer WhatsApp support.',
     'Do not answer questions unrelated to this store; politely redirect to templates and buying.',
@@ -82,7 +85,19 @@ export function buildSystemPrompt(knowledge: SiteKnowledge, input: ChatRequest):
     '',
     'CATALOG',
     knowledge.catalog || '- The catalog is empty right now.',
+    '',
+    'PAGES',
+    '- /: home, featured templates and promotions',
+    '- /templates: full catalog with search, category and price filters',
+    '- /template/<id>: details, gallery, demo, license choice and reviews',
+    '- /cart and /checkout: PayPal checkout; downloads unlock after payment',
+    '- /dashboard: orders, downloads, favorites and the hosting wizard',
+    '- /license, /refunds, /terms, /privacy, /faq, /about, /contact',
   ]
+
+  if (knowledge.currentTemplate) {
+    lines.push('', 'CURRENT TEMPLATE', knowledge.currentTemplate)
+  }
 
   if (input.templateTitle) {
     lines.push('', `The visitor is currently viewing: "${input.templateTitle}".`)

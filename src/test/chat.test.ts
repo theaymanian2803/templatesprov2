@@ -68,4 +68,13 @@ describe('buildSystemPrompt', () => {
   it('prices the All-Access Pass from the knowledge passed in', () => {
     expect(prompt).toContain('$300 one-time')
   })
+
+  it('adds the current template details when the visitor is on a template page', () => {
+    const withTemplate = buildSystemPrompt(
+      { ...knowledge, currentTemplate: 'PetPaw — E-commerce — $98.99 — demo: https://demo.test' },
+      { messages: [{ role: 'user', content: 'Is this good for a pet shop?' }], page: '/template/petpaw' },
+    )
+    expect(withTemplate).toContain('CURRENT TEMPLATE')
+    expect(withTemplate).toContain('demo: https://demo.test')
+  })
 })
