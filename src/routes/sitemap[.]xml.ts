@@ -4,6 +4,7 @@ import { SITE_URL } from '@/lib/site'
 const STATIC_PATHS = [
   '/',
   '/templates',
+  '/hosting',
   '/about',
   '/faq',
   '/contact',

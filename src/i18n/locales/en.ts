@@ -9,6 +9,8 @@ export default {
     skipToContent: 'Skip to content',
   },
   nav: {
+    hosting: "Hosting",
+    hostingDesc: "Free setup with every paid template",
     browse: 'Browse',
     categories: 'Categories',
     featured: 'Featured',
@@ -68,6 +70,7 @@ export default {
     legal: 'Legal',
   },
   footer: {
+    hosting: "Hosting",
     tagline:
       'The marketplace for premium web templates and source code. Modern stacks, clean architecture, and code you own outright.',
     newsletterTitle: 'New releases, straight to your inbox',

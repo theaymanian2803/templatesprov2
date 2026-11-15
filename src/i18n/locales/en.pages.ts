@@ -221,6 +221,45 @@ export default {
     confirmNewPassword: 'Confirm new password',
     update: 'Update',
   },
+  hostingPage: {
+    badge: 'Hosting',
+    title: 'Hosting, handled.',
+    subtitle:
+      'Deploy it yourself in ten minutes, or let us configure it free with any paid template.',
+    platformsHeading: 'Three supported platforms',
+    platformsNote:
+      'Every paid template ships with a DEPLOYMENT.md that mirrors these steps exactly.',
+    includedHeading: 'What the free setup includes',
+    included1: 'Turso database and schema, seeded with your content',
+    included2: 'Environment variables and build settings',
+    included3: 'Domain connection and SSL',
+    included4: 'First admin login, with the password rotated',
+    included5: 'A short handover note and 48-hour support',
+    processHeading: 'How it works',
+    process1: 'Buy a template — checkout with PayPal and download the source from your dashboard.',
+    process2:
+      'Send us your domain — message us on WhatsApp with the template name and the domain you want.',
+    process3:
+      'We configure and deploy — database, env, build, domain and SSL, usually within 24 hours.',
+    process4:
+      'You get the keys — the live URL, the admin login and a note on how to change it.',
+    faqHeading: 'Hosting questions',
+    faq1q: 'Is hosting setup really free?',
+    faq1a:
+      'Yes. Setup is included with every paid template. You only pay your own hosting provider, and Vercel and Cloudflare both have free plans.',
+    faq2q: 'How long does it take?',
+    faq2a: 'Usually within 24 hours, and always within 48 hours on business days.',
+    faq3q: 'Can I do it myself?',
+    faq3a:
+      'Yes. Every template ships with DEPLOYMENT.md and the dashboard wizard. If you get stuck, message us and we take over.',
+    faq4q: 'Can I move to another host later?',
+    faq4a:
+      'Yes. The code is standard TanStack Start, so it runs on Vercel, Cloudflare Pages and Cloudflare Workers. Moving does not invalidate the license.',
+    ctaTitle: 'Want us to handle it?',
+    ctaDesc: 'Send the template name and your domain. Setup is free with your purchase.',
+    ctaWhatsapp: 'Start on WhatsApp',
+    ctaBrowse: 'Browse templates',
+  },
   proHosting: {
     serviceTitle: "Free hosting setup",
     serviceDesc: "Included with every paid template. Our team deploys it for you.",

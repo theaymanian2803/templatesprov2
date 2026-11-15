@@ -25,6 +25,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { useTranslation } from "react-i18next";
 import { WHATSAPP_NUMBER } from "@/lib/site";
+import { Link } from "@tanstack/react-router";
 
 
 
@@ -239,6 +240,13 @@ const HostingWizard = ({ open, onOpenChange, templateTitle }: HostingWizardProps
                     </div>
                   </div>
                 </div>
+                <Link
+                  to="/hosting"
+                  onClick={handleClose}
+                  className="mt-1 text-center text-xs font-semibold text-primary hover:underline"
+                >
+                  {t('hosting.fullGuide')}
+                </Link>
               </div>
             )}
           </>

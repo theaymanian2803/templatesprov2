@@ -14,6 +14,7 @@ const footerLinkKeys: Record<string, { key: string; to: string }[]> = {
   ],
   footerCompany: [
     { key: 'footer.aboutUs', to: '/about' },
+    { key: 'footer.hosting', to: '/hosting' },
     { key: 'footer.contactUs', to: '/contact' },
     { key: 'footer.faq', to: '/faq' },
   ],

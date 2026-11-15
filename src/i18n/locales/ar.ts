@@ -9,6 +9,8 @@ export default {
     skipToContent: 'تخطَّ إلى المحتوى',
   },
   nav: {
+    hosting: "الاستضافة",
+    hostingDesc: "إعداد مجاني مع كل قالب مدفوع",
     browse: 'تصفح',
     categories: 'الفئات',
     featured: 'مميز',
@@ -68,6 +70,7 @@ export default {
     legal: 'قانوني',
   },
   footer: {
+    hosting: "الاستضافة",
     tagline:
       'سوق القوالب الإلكترونية المميزة والأكواد المصدرية. تقنيات حديثة، وبنية نظيفة، وكود تملكه بالكامل.',
     newsletterTitle: 'الجديد مباشرةً إلى بريدك',

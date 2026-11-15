@@ -65,6 +65,19 @@ describe('buildSystemPrompt', () => {
     expect(prompt).toContain('/template/petpaw')
   })
 
+  it('carries the visible page text into the prompt', () => {
+    const parsed = parseChatRequest({
+      messages: [{ role: 'user', content: 'What does this page say?' }],
+      page: '/hosting',
+      pageText: 'Hosting setup is included with every paid template.',
+    })
+    expect(parsed?.pageText).toContain('included with every paid template')
+
+    const withText = buildSystemPrompt(knowledge, parsed!)
+    expect(withText).toContain('CURRENT PAGE CONTENT')
+    expect(withText).toContain('included with every paid template')
+  })
+
   it('prices the All-Access Pass from the knowledge passed in', () => {
     expect(prompt).toContain('$300 one-time')
   })

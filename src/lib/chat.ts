@@ -9,6 +9,8 @@ export interface ChatRequest {
   page?: string
   /** Title of the template being viewed, when there is one. */
   templateTitle?: string
+  /** Visible text of the page the visitor is on, capped by the client. */
+  pageText?: string
 }
 
 export interface SiteKnowledge {
@@ -24,7 +26,7 @@ export interface SiteKnowledge {
 
 export const MAX_TURNS = 12
 export const MAX_TURN_CHARS = 2000
-export const MAX_CONTEXT_CHARS = 20000
+export const MAX_CONTEXT_CHARS = 26000
 
 function clean(value: unknown, max: number): string | undefined {
   if (typeof value !== 'string') return undefined
@@ -54,10 +56,16 @@ export function parseChatRequest(body: unknown): ChatRequest | null {
 
   const page = clean(raw.page, 300)
   const templateTitle = clean(raw.templateTitle, 200)
-  total += (page?.length ?? 0) + (templateTitle?.length ?? 0)
+  const pageText = clean(raw.pageText, 6000)
+  total += (page?.length ?? 0) + (templateTitle?.length ?? 0) + (pageText?.length ?? 0)
   if (total > MAX_CONTEXT_CHARS) return null
 
-  return { messages, ...(page ? { page } : {}), ...(templateTitle ? { templateTitle } : {}) }
+  return {
+    messages,
+    ...(page ? { page } : {}),
+    ...(templateTitle ? { templateTitle } : {}),
+    ...(pageText ? { pageText } : {}),
+  }
 }
 
 export function buildSystemPrompt(knowledge: SiteKnowledge, input: ChatRequest): string {
@@ -68,6 +76,7 @@ export function buildSystemPrompt(knowledge: SiteKnowledge, input: ChatRequest):
     'Write plain text: no markdown, no bold, no heading symbols. Put links on their own line as a bare URL.',
     'Be concrete: name templates, quote the prices below, and link the next step in words (for example "open the template page").',
     'Never invent a template, a price, a discount or a delivery promise. If something is not in the facts below, say you are not sure and offer WhatsApp support.',
+    'When the visitor asks about something on the page they are viewing, answer from the page content below instead of guessing.',
     'Do not answer questions unrelated to this store; politely redirect to templates and buying.',
     '',
     'FACTS',
@@ -104,6 +113,9 @@ export function buildSystemPrompt(knowledge: SiteKnowledge, input: ChatRequest):
   }
   if (input.page) {
     lines.push(`Current page path: ${input.page}`)
+  }
+  if (input.pageText) {
+    lines.push('', 'CURRENT PAGE CONTENT (what the visitor can read right now)', input.pageText)
   }
 
   return lines.join('\n')

@@ -27,6 +27,7 @@ export default {
     chooseGeneric: "Choisissez une plateforme d'hébergement pour votre template",
     noPlatforms: "Aucune plateforme d'hébergement configurée.",
     recommended: "Recommandé",
+    fullGuide: "Voir le guide d’hébergement complet",
     freeNote: "La configuration de l’hébergement est offerte avec chaque template payant. Si une étape n’est pas claire, écrivez-nous sur WhatsApp et nous la configurons pour vous.",
     popular: "OFFERT AVEC LES TEMPLATES PAYANTS",
     free: 'Gratuit',

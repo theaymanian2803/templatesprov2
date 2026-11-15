@@ -221,6 +221,46 @@ export default {
     confirmNewPassword: 'Confirmer le nouveau mot de passe',
     update: 'Modifier',
   },
+  hostingPage: {
+    badge: 'Hébergement',
+    title: 'Hébergement, géré.',
+    subtitle:
+      'Déployez-le vous-même en dix minutes, ou laissez-nous le configurer gratuitement avec chaque template payant.',
+    platformsHeading: 'Trois plateformes prises en charge',
+    platformsNote:
+      'Chaque template payant inclut un DEPLOYMENT.md qui reprend exactement ces étapes.',
+    includedHeading: 'Ce que comprend la configuration offerte',
+    included1: 'Base Turso et schéma, avec votre contenu',
+    included2: 'Variables d’environnement et réglages de build',
+    included3: 'Connexion du domaine et SSL',
+    included4: 'Premier accès admin, avec mot de passe changé',
+    included5: 'Une note de passation et 48 h de support',
+    processHeading: 'Comment ça marche',
+    process1:
+      'Achetez un template — payez avec PayPal et téléchargez le code depuis votre tableau de bord.',
+    process2:
+      'Envoyez-nous votre domaine — écrivez sur WhatsApp avec le nom du template et le domaine souhaité.',
+    process3:
+      'Nous configurons et déployons — base, variables, build, domaine et SSL, généralement sous 24 h.',
+    process4:
+      'Vous recevez les accès — l’URL en ligne, l’accès admin et la procédure pour changer le mot de passe.',
+    faqHeading: 'Questions d’hébergement',
+    faq1q: 'La configuration est-elle vraiment offerte ?',
+    faq1a:
+      'Oui. Elle est incluse avec chaque template payant. Vous ne payez que votre hébergeur, et Vercel comme Cloudflare ont une offre gratuite.',
+    faq2q: 'Combien de temps cela prend-il ?',
+    faq2a: 'Généralement sous 24 h, et toujours sous 48 h ouvrées.',
+    faq3q: 'Puis-je le faire moi-même ?',
+    faq3a:
+      'Oui. Chaque template contient DEPLOYMENT.md et l’assistant d’hébergement du tableau de bord. Si vous bloquez, écrivez-nous.',
+    faq4q: 'Puis-je changer d’hébergeur plus tard ?',
+    faq4a:
+      'Oui. Le code est du TanStack Start standard : Vercel, Cloudflare Pages et Cloudflare Workers. Le changement ne touche pas la licence.',
+    ctaTitle: 'Vous préférez que nous le fassions ?',
+    ctaDesc: 'Envoyez le nom du template et votre domaine. La configuration est offerte avec votre achat.',
+    ctaWhatsapp: 'Démarrer sur WhatsApp',
+    ctaBrowse: 'Voir les templates',
+  },
   proHosting: {
     serviceTitle: "Configuration d’hébergement offerte",
     serviceDesc: "Incluse avec chaque template payant. Notre équipe le déploie pour vous.",

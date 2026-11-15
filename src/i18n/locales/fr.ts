@@ -9,6 +9,8 @@ export default {
     skipToContent: 'Aller au contenu',
   },
   nav: {
+    hosting: "Hébergement",
+    hostingDesc: "Configuration offerte avec chaque template payant",
     browse: 'Parcourir',
     categories: 'Catégories',
     featured: 'En vedette',
@@ -68,6 +70,7 @@ export default {
     legal: 'Mentions légales',
   },
   footer: {
+    hosting: "Hébergement",
     tagline:
       'La marketplace des templates web premium et du code source. Des stacks modernes, une architecture propre et du code qui vous appartient pleinement.',
     newsletterTitle: 'Les nouveautés directement dans votre boîte mail',

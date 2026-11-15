@@ -27,6 +27,7 @@ export default {
     chooseGeneric: 'Choose a hosting platform for your template',
     noPlatforms: 'No hosting platforms configured.',
     recommended: "Recommended",
+    fullGuide: "See the full hosting guide",
     freeNote: "Hosting setup is free with every paid template. If a step is unclear, message us on WhatsApp and we will configure it for you.",
     popular: "FREE WITH PAID THEMES",
     free: 'Free',

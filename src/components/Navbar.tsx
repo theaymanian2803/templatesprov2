@@ -18,6 +18,7 @@ import {
   Bell,
   ChevronDown,
   ChevronRight,
+  Cloud,
   Crown,
   Layers,
   ShoppingCart,
@@ -267,6 +268,7 @@ const Navbar = () => {
                 <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 z-50">
                   <div className="w-[340px] bg-white border border-[#EAEAEA] rounded-xl shadow-[0_12px_40px_-8px_rgba(0,0,0,0.08)] p-4">
                     <MegaMenuItem icon={Users} title={t('nav.aboutUs')} desc={t('nav.aboutUsDesc')} to="/about" onClick={() => setOpenMegaMenu(null)} />
+                    <MegaMenuItem icon={Cloud} title={t('nav.hosting')} desc={t('nav.hostingDesc')} to="/hosting" onClick={() => setOpenMegaMenu(null)} />
                     <MegaMenuItem icon={Mail} title={t('nav.contactUs')} desc={t('nav.contactUsDesc')} to="/contact" onClick={() => setOpenMegaMenu(null)} />
                     <MegaMenuItem icon={HelpCircle} title={t('nav.faq')} desc={t('nav.faqDesc')} to="/faq" onClick={() => setOpenMegaMenu(null)} />
                   </div>

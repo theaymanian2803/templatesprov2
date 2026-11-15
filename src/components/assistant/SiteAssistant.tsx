@@ -4,6 +4,12 @@ import { Bot, Loader2, Send, Sparkles, X } from 'lucide-react'
 
 import type { ChatTurn } from '@/lib/chat'
 
+function readPageText(): string {
+  const main = document.querySelector('main') ?? document.body
+  const text = (main as HTMLElement).innerText ?? ''
+  return text.replace(/\n{3,}/g, '\n\n').trim().slice(0, 6000)
+}
+
 const MAX_HISTORY = 10
 
 export function SiteAssistant() {
@@ -67,6 +73,7 @@ export function SiteAssistant() {
         body: JSON.stringify({
           messages: next.slice(-MAX_HISTORY),
           page: window.location.pathname,
+          pageText: readPageText(),
         }),
       })
       const data = (await response.json().catch(() => null)) as {
