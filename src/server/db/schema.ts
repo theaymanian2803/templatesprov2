@@ -197,6 +197,96 @@ export const landing_sections = sqliteTable('landing_sections', {
   updated_at: integer('updated_at', { mode: 'timestamp' }).notNull().$defaultFn(() => new Date()),
 })
 
+/* ------------------------------------------------------------------ *
+ * Managed setup queue (see docs/superpowers/specs/2026-12-08-setup-queue-controller-design.md §5)
+ * ------------------------------------------------------------------ */
+
+export const setup_clients = sqliteTable('setup_clients', {
+  id: text('id').primaryKey().$defaultFn(() => crypto.randomUUID()),
+  email: text('email').notNull().unique(),
+  name: text('name').notNull(),
+  user_id: text('user_id'),
+  magic_token: text('magic_token').notNull().unique(),
+  token_revoked_at: integer('token_revoked_at', { mode: 'timestamp' }),
+  created_at: integer('created_at', { mode: 'timestamp' }).notNull().$defaultFn(() => new Date()),
+  last_seen_at: integer('last_seen_at', { mode: 'timestamp' }),
+})
+
+export const setup_jobs = sqliteTable('setup_jobs', {
+  id: text('id').primaryKey().$defaultFn(() => crypto.randomUUID()),
+  client_id: text('client_id').notNull().references(() => setup_clients.id),
+  order_id: text('order_id'),
+  entry_source: text('entry_source', { enum: ['BOOKING_FORM', 'CHECKOUT_ADDON'] }).notNull(),
+  template_id: text('template_id'),
+  template_name: text('template_name'),
+  status: text('status', {
+    enum: ['QUEUED', 'ACTIVE', 'WAITING_ON_CLIENT', 'ON_HOLD', 'COMPLETED', 'CANCELLED'],
+  })
+    .notNull()
+    .default('QUEUED'),
+  price_paid: real('price_paid').notNull().default(0),
+  queued_at: integer('queued_at', { mode: 'timestamp' }).notNull().$defaultFn(() => new Date()),
+  priority: integer('priority').notNull().default(0),
+  started_at: integer('started_at', { mode: 'timestamp' }),
+  completed_at: integer('completed_at', { mode: 'timestamp' }),
+  internal_notes: text('internal_notes'),
+  created_at: integer('created_at', { mode: 'timestamp' }).notNull().$defaultFn(() => new Date()),
+  updated_at: integer('updated_at', { mode: 'timestamp' }).notNull().$defaultFn(() => new Date()),
+}, (t) => [
+  index('setup_jobs_queue_idx').on(t.status, t.priority, t.queued_at),
+  index('setup_jobs_client_idx').on(t.client_id),
+  uniqueIndex('setup_jobs_order_idx').on(t.order_id),
+])
+
+export const setup_credentials = sqliteTable('setup_credentials', {
+  id: text('id').primaryKey().$defaultFn(() => crypto.randomUUID()),
+  job_id: text('job_id').notNull().unique().references(() => setup_jobs.id, { onDelete: 'cascade' }),
+  hosting_provider: text('hosting_provider', { enum: ['VERCEL', 'CLOUDFLARE', 'NETLIFY', 'OTHER'] })
+    .notNull()
+    .default('OTHER'),
+  access_method: text('access_method', {
+    enum: ['COLLABORATOR_INVITE', 'DNS_ONLY', 'API_TOKEN', 'OTHER'],
+  })
+    .notNull()
+    .default('COLLABORATOR_INVITE'),
+  invite_email: text('invite_email'),
+  target_domain: text('target_domain'),
+  api_token_ciphertext: text('api_token_ciphertext'),
+  brand_notes: text('brand_notes'),
+  submitted_at: integer('submitted_at', { mode: 'timestamp' }).notNull().$defaultFn(() => new Date()),
+  updated_at: integer('updated_at', { mode: 'timestamp' }).notNull().$defaultFn(() => new Date()),
+})
+
+export const setup_deliverables = sqliteTable('setup_deliverables', {
+  id: text('id').primaryKey().$defaultFn(() => crypto.randomUUID()),
+  job_id: text('job_id').notNull().unique().references(() => setup_jobs.id, { onDelete: 'cascade' }),
+  live_url: text('live_url').notNull(),
+  admin_notes: text('admin_notes'),
+  delivered_at: integer('delivered_at', { mode: 'timestamp' }).notNull().$defaultFn(() => new Date()),
+})
+
+export const setup_events = sqliteTable('setup_events', {
+  id: text('id').primaryKey().$defaultFn(() => crypto.randomUUID()),
+  job_id: text('job_id').notNull().references(() => setup_jobs.id, { onDelete: 'cascade' }),
+  type: text('type', {
+    enum: [
+      'CREATED',
+      'PROMOTED',
+      'HELD',
+      'RESUMED',
+      'CREDENTIALS_SUBMITTED',
+      'COMPLETED',
+      'CANCELLED',
+      'NOTE',
+    ],
+  }).notNull(),
+  from_status: text('from_status'),
+  to_status: text('to_status'),
+  actor: text('actor', { enum: ['buyer', 'operator', 'system'] }).notNull(),
+  message: text('message'),
+  created_at: integer('created_at', { mode: 'timestamp' }).notNull().$defaultFn(() => new Date()),
+}, (t) => [index('setup_events_job_idx').on(t.job_id)])
+
 export const user = sqliteTable('user', {
   id: text('id').primaryKey(),
   name: text('name').notNull(),

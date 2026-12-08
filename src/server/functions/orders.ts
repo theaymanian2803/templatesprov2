@@ -14,6 +14,7 @@ import { eq, desc, inArray } from 'drizzle-orm'
 import { requireUser, isAdmin } from '../admin'
 import { paypalAccessToken, PAYPAL_API } from './paypal'
 import { issueKeysForOrder } from './licenses-issue'
+import { ensureSetupJobForOrder } from '../setup/jobs'
 
 const ALL_ACCESS_PRICE = 300
 
@@ -138,7 +139,13 @@ export const capturePayPalOrder = createServerFn({ method: 'POST' })
   .handler(async ({ data }) => {
     const user = await requireUser()
     const existing = (await db.select().from(orders).where(eq(orders.paypal_order_id, data.paypalOrderId)).limit(1))[0]
-    if (existing) return { success: true, orderId: existing.id, paypalOrderId: data.paypalOrderId, alreadyProcessed: true }
+    if (existing) {
+      // This early return skips every post-payment side effect below. Job
+      // creation has to run here too, otherwise a capture that succeeded but
+      // failed to write the job could never be repaired by retrying.
+      if (data.isProHosting) await ensureSetupJobForOrder(existing.id)
+      return { success: true, orderId: existing.id, paypalOrderId: data.paypalOrderId, alreadyProcessed: true }
+    }
 
     let serverTotal = 0
     let verified: { id: string; title: string; license: string; price: number }[] = []
@@ -208,6 +215,9 @@ export const capturePayPalOrder = createServerFn({ method: 'POST' })
         message: "We've received your pro hosting request and will contact you within 24 hours.",
         metadata: { order_id: order.id, template_title: data.templateTitle },
       })
+      // Idempotent on the unique (order_id) index. Also called from the
+      // already-processed branch above so a partial capture self-heals.
+      await ensureSetupJobForOrder(order.id)
     } else if (data.isAllAccess) {
       await db.insert(all_access_passes).values({ user_id: user.id, order_id: order.id, price: totalAfterDiscount })
       await db.insert(notifications).values({

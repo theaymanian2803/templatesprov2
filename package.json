@@ -15,6 +15,7 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:seed": "tsx src/server/db/seed.ts",
+    "db:backfill-setup": "tsx scripts/backfill-setup-jobs.ts",
     "post:template": "tsx scripts/post-template.ts",
     "lighthouse": "npx --yes @lhci/cli autorun"
   },
