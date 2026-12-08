@@ -55,12 +55,16 @@ async function loadAvailability(): Promise<SetupAvailability> {
   }
 }
 
+export async function loadSetupAvailability(): Promise<SetupAvailability> {
+  return loadAvailability()
+}
+
 /**
  * The single availability read used by the product page, /hosting and
  * /checkout/pro-hosting, with a 60s staleTime on the client (§8 edit 1-2).
  */
 export const getSetupAvailability = createServerFn({ method: 'GET' }).handler(
-  async (): Promise<SetupAvailability> => loadAvailability(),
+  async (): Promise<SetupAvailability> => loadSetupAvailability(),
 )
 
 /** Latest job for the signed-in buyer, used by dashboard/profile order history. */

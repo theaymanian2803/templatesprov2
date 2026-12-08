@@ -27,6 +27,7 @@ import {
 import TemplateCard from "@/components/TemplateCard";
 import ReviewReminderBanner from "@/components/dashboard/ReviewReminderBanner";
 import HostingWizard from "@/components/HostingWizard";
+import { SetupPortalLink } from "@/components/setup/SetupPanels";
 import { useTranslation } from "react-i18next";
 
 const Dashboard = () => {
@@ -199,6 +200,9 @@ const Dashboard = () => {
               </CardContent>
             </Card>
           </div>
+
+          {/* Setup portal — replaces the dead "we will contact you" message */}
+          <SetupPortalLink />
 
           {/* Recommended Templates */}
           {recommendedTemplates && recommendedTemplates.length > 0 && (

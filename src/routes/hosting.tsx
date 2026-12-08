@@ -16,6 +16,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { Button } from '@/components/ui/button'
 import { seoHead, WHATSAPP_NUMBER } from '@/lib/site'
+import { SetupOfferPanel } from '@/components/setup/SetupPanels'
 
 interface LocalizedPlatform {
   tagline: string
@@ -96,6 +97,9 @@ const HostingPage = () => {
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </Link>
+            </div>
+            <div className="mt-6 flex justify-center">
+              <SetupOfferPanel />
             </div>
           </div>
         </div>

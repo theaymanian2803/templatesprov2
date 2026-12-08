@@ -11,6 +11,12 @@ import { Separator } from "@/components/ui/separator";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { createPayPalOrder, capturePayPalOrder, getProHostingPrice } from "@/server/functions/orders";
+import {
+  SetupOfferPanel,
+  SetupPortalLink,
+  SetupSelfServeLinks,
+  useSetupAvailability,
+} from "@/components/setup/SetupPanels";
 import { WHATSAPP_NUMBER } from "@/lib/site";
 import {
   ArrowLeft,
@@ -46,6 +52,8 @@ const ProHostingCheckout = () => {
   const [price, setPrice] = useState<number | null>(null);
   const [templateTitle, setTemplateTitle] = useState<string | undefined>(undefined);
   const isFree = price !== null && price <= 0;
+  const { data: availability } = useSetupAvailability();
+  const setupClosed = availability ? !availability.accepting : false;
 
   useEffect(() => {
     const value = new URLSearchParams(window.location.search).get("template");
@@ -186,6 +194,10 @@ const ProHostingCheckout = () => {
                   <Button variant="ghost">{t('proHosting.cont')}</Button>
                 </Link>
               </div>
+              <div className="mt-8 space-y-4 text-left">
+                <SetupPortalLink />
+                <SetupSelfServeLinks />
+              </div>
             </div>
           </div>
         </div>
@@ -254,6 +266,13 @@ const ProHostingCheckout = () => {
                       <MessageCircle className="h-4 w-4" />
                       {t('hosting.startWhatsapp')}
                     </Button>
+                    <div className="pt-2">
+                      <SetupOfferPanel />
+                    </div>
+                  </div>
+                ) : setupClosed ? (
+                  <div className="rounded-lg border border-amber-500/40 bg-amber-500/5 p-4">
+                    <p className="text-sm font-medium text-foreground">{t('setup.queueClosedAddon')}</p>
                   </div>
                 ) : (
                   <>

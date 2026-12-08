@@ -3,6 +3,7 @@ import Footer from '@/components/Footer'
 import Navbar from '@/components/Navbar'
 import OrderHistory from '@/components/profile/OrderHistory'
 import SupportCard from '@/components/profile/SupportCard'
+import { SetupPortalLink } from '@/components/setup/SetupPanels'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -404,6 +405,9 @@ const Profile = () => {
                 </Form>
               </CardContent>
             </Card>
+            {/* Setup portal */}
+            <SetupPortalLink />
+
             {/* Order History */}
             <OrderHistory />
 

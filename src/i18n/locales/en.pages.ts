@@ -260,6 +260,26 @@ export default {
     ctaWhatsapp: 'Start on WhatsApp',
     ctaBrowse: 'Browse templates',
   },
+  setup: {
+    available: 'Available — ~{{hours}}h wait ({{ahead}} ahead)',
+    closed: 'Setup queue full — template and self-serve video guide still available',
+    book: 'Book my setup',
+    booking: 'Booking…',
+    bookError: 'Could not book your setup',
+    booked: 'Your setup is booked',
+    manageTitle: 'Manage your setup & view your place in line',
+    manageDesc:
+      'Add your hosting details, see your position and follow the four steps to launch.',
+    openPortal: 'Open your setup portal',
+    copyLink: 'Copy link',
+    copied: 'Link copied',
+    selfServeTitle: 'Prefer to do it yourself?',
+    downloadTemplate: 'Download your template',
+    videoGuide: 'Setup video guide',
+    queueClosedAddon:
+      'The setup queue is full right now. You can still download the template and follow the video guide.',
+    aheadNote: '{{ahead}} ready job(s) ahead in the queue.',
+  },
   proHosting: {
     serviceTitle: "Free hosting setup",
     serviceDesc: "Included with every paid template. Our team deploys it for you.",

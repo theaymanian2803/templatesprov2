@@ -19,6 +19,7 @@ import { getTemplateDownloadUrl } from '@/server/functions/dashboard'
 import { recordDownload } from '@/server/functions/downloads'
 import { getDirectDownloadUrl } from '@/lib/utils'
 import { resolveTemplateAction } from '@/lib/templateAction'
+import { SetupOfferPanel } from '@/components/setup/SetupPanels'
 import { ArrowLeft, BadgeCheck, Download, Home, Loader2, Maximize2, ShoppingBag } from 'lucide-react'
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
@@ -227,6 +228,14 @@ const TemplatePreview = () => {
                 </Button>
               )}
             </div>
+          </div>
+
+          {/* Managed setup availability + booking (free path) */}
+          <div className="mb-8 rounded-xl border border-border/60 bg-card px-4 py-4">
+            <p className="mb-3 text-sm font-semibold text-foreground">
+              {t('hosting.proTitle')}
+            </p>
+            <SetupOfferPanel templateId={template.id} />
           </div>
 
           {/* Embedded Iframe Preview Hero OR Image Fallback */}

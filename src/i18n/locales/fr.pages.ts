@@ -261,6 +261,26 @@ export default {
     ctaWhatsapp: 'Démarrer sur WhatsApp',
     ctaBrowse: 'Voir les templates',
   },
+  setup: {
+    available: 'Disponible — ~{{hours}} h d’attente ({{ahead}} devant)',
+    closed: 'File d’attente complète — le modèle et le guide vidéo restent disponibles',
+    book: 'Réserver ma configuration',
+    booking: 'Réservation…',
+    bookError: 'Impossible de réserver votre configuration',
+    booked: 'Votre configuration est réservée',
+    manageTitle: 'Gérez votre configuration et votre place dans la file',
+    manageDesc:
+      'Ajoutez vos accès d’hébergement, suivez votre position et les quatre étapes jusqu’à la mise en ligne.',
+    openPortal: 'Ouvrir mon espace de configuration',
+    copyLink: 'Copier le lien',
+    copied: 'Lien copié',
+    selfServeTitle: 'Vous préférez le faire vous-même ?',
+    downloadTemplate: 'Télécharger votre modèle',
+    videoGuide: 'Guide vidéo de configuration',
+    queueClosedAddon:
+      'La file d’attente est complète pour le moment. Vous pouvez toujours télécharger le modèle et suivre le guide vidéo.',
+    aheadNote: '{{ahead}} configuration(s) prête(s) devant vous.',
+  },
   proHosting: {
     serviceTitle: "Configuration d’hébergement offerte",
     serviceDesc: "Incluse avec chaque template payant. Notre équipe le déploie pour vous.",
