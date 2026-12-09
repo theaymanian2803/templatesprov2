@@ -7,6 +7,8 @@ export default {
     specUpdatesValue: '12 mois de correctifs',
     specSource: 'Code source',
     specSourceValue: 'Inclus',
+    deviceDesktop: 'Aperçu bureau',
+    deviceMobile: 'Aperçu mobile',
     licenseLink: 'Lire la licence complète',
     fallbackTitle: 'Modèle',
     addedToCart: 'Ajouté au panier',

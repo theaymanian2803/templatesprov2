@@ -7,6 +7,8 @@ export default {
     specUpdatesValue: '12 شهراً من الإصلاحات',
     specSource: 'الكود المصدري',
     specSourceValue: 'مشمول',
+    deviceDesktop: 'معاينة الحاسوب',
+    deviceMobile: 'معاينة الجوال',
     licenseLink: 'اقرأ الترخيص الكامل',
     fallbackTitle: 'قالب',
     addedToCart: 'أُضيف إلى السلة',

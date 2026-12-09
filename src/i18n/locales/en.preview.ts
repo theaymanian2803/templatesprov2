@@ -7,6 +7,8 @@ export default {
     specUpdatesValue: '12 months of fixes',
     specSource: 'Source code',
     specSourceValue: 'Included',
+    deviceDesktop: 'Desktop preview',
+    deviceMobile: 'Mobile preview',
     licenseLink: 'Read the full license',
     fallbackTitle: 'Template',
     addedToCart: 'Added to cart',
