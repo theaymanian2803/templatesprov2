@@ -4,14 +4,30 @@ import { getRequest } from '@tanstack/react-start/server'
 import { db } from './db/client'
 import * as schema from './db/schema'
 
+// Google sign-in is origin-checked: the browser posts its own origin and better-auth
+// rejects anything missing from trustedOrigins. Dev runs on 8080 but Vite steps forward
+// to 8081, 8082, ... when another dev server already holds the port, so trust every
+// loopback port locally and pin real hosts in production.
+const isDev = Boolean(import.meta.env?.DEV) || process.env.NODE_ENV === 'development'
+const localOrigins = ['http://localhost:*', 'http://127.0.0.1:*']
+
 const trustedOrigins = [
+  ...(isDev ? localOrigins : []),
   process.env.BETTER_AUTH_URL,
   process.env.VERCEL_URL && `https://${process.env.VERCEL_URL}`,
   process.env.VERCEL_BRANCH_URL && `https://${process.env.VERCEL_BRANCH_URL}`,
 ].filter(Boolean) as string[]
 
 export const auth = betterAuth({
-  baseURL: process.env.BETTER_AUTH_URL ?? 'http://localhost:8080',
+  // In dev the OAuth redirect_uri must match whatever port the browser is on,
+  // otherwise Google sends the callback to the production domain.
+  baseURL: isDev
+    ? {
+        allowedHosts: ['localhost:*', '127.0.0.1:*'],
+        protocol: 'http',
+        fallback: 'http://localhost:8080',
+      }
+    : (process.env.BETTER_AUTH_URL ?? 'http://localhost:8080'),
   trustedOrigins,
   database: drizzleAdapter(db, {
     provider: 'sqlite',
