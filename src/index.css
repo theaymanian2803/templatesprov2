@@ -1029,3 +1029,14 @@ html[lang='ar'] .hero-copy p span:last-child {
     linear-gradient(270deg, transparent 24px, rgba(232, 90, 45, 0.09) 24px, rgba(232, 90, 45, 0.09) 25px, transparent 25px),
     repeating-linear-gradient(0deg, transparent 0, transparent 28px, rgba(22, 22, 22, 0.05) 28px, rgba(22, 22, 22, 0.05) 29px);
 }
+/*
+ * Radix Select / DropdownMenu lock page scroll by hiding the scrollbar and
+ * compensating with a body margin. Body width comes from that scrollbar, so the
+ * strip vanishing and returning reads as the whole page shifting when a select
+ * opens (contact form, admin filters). Keep the scrollbar, drop the margin.
+ */
+html body[data-scroll-locked] {
+  overflow-y: auto !important;
+  margin-right: 0 !important;
+  padding-right: 0 !important;
+}
