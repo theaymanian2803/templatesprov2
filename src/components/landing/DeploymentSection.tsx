@@ -72,8 +72,8 @@ const DeploymentSection = () => {
   const stats = [
     {
       icon: accepting ? CheckCircle2 : Clock,
-      label: accepting ? t('deployment.queueOpen') : t('deployment.queueClosed'),
-      value: data ? (accepting ? t('deployment.queueOpenValue') : t('deployment.queueClosedValue')) : '—',
+      label: t('deployment.statusLabel'),
+      value: data ? (accepting ? t('deployment.queueOpen') : t('deployment.queueClosed')) : '—',
       tone: accepting ? 'text-emerald-600' : 'text-amber-600',
     },
     {
