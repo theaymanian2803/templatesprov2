@@ -1,12 +1,12 @@
 export default {
   preview: {
-    licenseTitle: 'Licence standard incluse',
-    licenseSites: "Jusqu'à 3 sites en ligne",
-    licenseIntro:
-      "Un achat couvre trois sites en ligne - chacun sur son propre domaine, pour vous ou vos clients. Le développement local ne consomme aucun emplacement.",
-    licensePoint1: 'Modifications illimitées - boutiques et SaaS autorisés',
-    licensePoint2: 'Correctifs de bugs pendant 12 mois',
-    licensePoint3: 'Ni revente ni redistribution du code source',
+    oneTime: 'paiement unique',
+    specLicense: 'Licence',
+    specLicenseValue: 'Standard - 3 sites',
+    specUpdates: 'Mises à jour',
+    specUpdatesValue: '12 mois de correctifs',
+    specSource: 'Code source',
+    specSourceValue: 'Inclus',
     licenseLink: 'Lire la licence complète',
     fallbackTitle: 'Modèle',
     addedToCart: 'Ajouté au panier',

@@ -8,7 +8,7 @@ import TemplateFeatures from '@/components/preview/TemplateFeatures'
 import TemplateGallery from '@/components/preview/TemplateGallery'
 import TemplateSidebar from '@/components/preview/TemplateSidebar'
 import TemplateTechStack from '@/components/preview/TemplateTechStack'
-import { Button } from '@/components/ui/button'
+import PurchasePanel from '@/components/preview/PurchasePanel'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useAuth } from '@/contexts/AuthContext'
 import { useCart } from '@/contexts/CartContext'
@@ -19,9 +19,7 @@ import { getTemplateDownloadUrl } from '@/server/functions/dashboard'
 import { recordDownload } from '@/server/functions/downloads'
 import { getDirectDownloadUrl } from '@/lib/utils'
 import { resolveTemplateAction } from '@/lib/templateAction'
-import { SetupOfferPanel } from '@/components/setup/SetupPanels'
-import LicenseCard from '@/components/preview/LicenseCard'
-import { ArrowLeft, BadgeCheck, Download, Home, Loader2, Maximize2, ShoppingBag } from 'lucide-react'
+import { ArrowLeft, Download, Home, Maximize2 } from 'lucide-react'
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
@@ -91,16 +89,15 @@ const TemplatePreview = () => {
       <main className="min-h-screen bg-background">
         <Navbar />
         <div className="pt-9 pb-16">
-          <div className="container mx-auto max-w-7xl">
-            <Skeleton className="h-6 w-48 mb-4" />
-            <Skeleton className="h-10 w-96 mb-6" />
-            <Skeleton className="h-[70vh] w-full rounded-xl mb-12" />
-            <div className="grid lg:grid-cols-3 gap-12">
-              <div className="lg:col-span-2 space-y-12">
-                <Skeleton className="h-[400px] w-full rounded-xl" />
+          <div className="container mx-auto max-w-[1200px]">
+            <Skeleton className="mb-4 h-4 w-56" />
+            <Skeleton className="mb-6 h-10 w-2/3 max-w-xl" />
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+              <div className="order-2 lg:order-1 lg:col-span-8">
+                <Skeleton className="h-[420px] w-full rounded-xl sm:h-[480px] lg:h-[540px]" />
               </div>
-              <div className="lg:col-span-1">
-                <Skeleton className="h-[500px] w-full rounded-xl" />
+              <div className="order-1 lg:order-2 lg:col-span-4">
+                <Skeleton className="h-[420px] w-full rounded-xl" />
               </div>
             </div>
           </div>
@@ -143,175 +140,137 @@ const TemplatePreview = () => {
       <Navbar />
 
       <div className="pt-9 pb-16">
-        <div className="container mx-auto max-w-[1200px] overflow-hidden">
-          {/* Header Section mimicking Webflow Details Page */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-6">
-            <div className="flex-1 min-w-0">
-              {/* Breadcrumbs */}
-              <div className="flex items-center gap-2 text-sm text-muted-foreground mb-3">
-                <Link to="/" className="hover:text-foreground flex items-center gap-1">
-                  <Home className="w-3 h-3" />
-                </Link>
-                <span>›</span>
-                <Link to="/templates" className="hover:text-foreground">
-                  {t('preview.templates')}
-                </Link>
-                <span>›</span>
-                <span className="text-foreground font-medium truncate max-w-[200px]">
-                  {template.title}
-                </span>
-              </div>
+        <div className="container mx-auto max-w-[1200px]">
+          {/* Breadcrumbs */}
+          <div className="mb-4 flex items-center gap-2 text-sm text-muted-foreground">
+            <Link to="/" className="flex items-center gap-1 hover:text-foreground">
+              <Home className="h-3 w-3" />
+            </Link>
+            <span>›</span>
+            <Link to="/templates" className="hover:text-foreground">
+              {t('preview.templates')}
+            </Link>
+            <span>›</span>
+            <span className="max-w-[220px] truncate font-medium text-foreground">
+              {template.title}
+            </span>
+          </div>
 
-              <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground mb-2 leading-tight">
-                {template.title}
-              </h1>
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <div className="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-xs">
-                  {template.title.charAt(0)}
+          {/* Title + meta */}
+          <div className="mb-6">
+            <h1 className="mb-2 text-2xl font-bold leading-tight text-foreground sm:text-3xl">
+              {template.title}
+            </h1>
+            <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+              <div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/20 text-xs font-bold text-primary">
+                {template.title.charAt(0)}
+              </div>
+              <span>{t('preview.studioName')}</span>
+              <span className="text-border">·</span>
+              <span className="inline-flex items-center gap-1">
+                <Download className="h-3.5 w-3.5" />
+                {t('preview.downloadsCount', { count: (template.download_count ?? 0).toLocaleString() })}
+              </span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+            {/* Purchase rail: first on mobile, right column on desktop */}
+            <div className="order-1 lg:order-2 lg:col-span-4">
+              <div className="space-y-6 lg:sticky lg:top-24">
+                <PurchasePanel
+                  templateId={template.id}
+                  price={template.price}
+                  action={action}
+                  downloading={downloading}
+                  allAccessPass={!!allAccessPass}
+                  onBuy={handleBuyClick}
+                  onDownload={handleDownload}
+                />
+                <div className="hidden lg:block">
+                  <TemplateSidebar />
                 </div>
-                <span>{t('preview.studioName')}</span>
-                <span className="text-border">·</span>
-                <span className="inline-flex items-center gap-1">
-                  <Download className="w-3.5 h-3.5" />
-                  {t('preview.downloadsCount', { count: (template.download_count ?? 0).toLocaleString() })}
-                </span>
               </div>
             </div>
 
-            {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 shrink-0">
-              {liveUrl && (
-                <Button
-                  variant="outline"
-                  className="gap-2 w-full sm:w-auto text-xs sm:text-sm"
-                  onClick={() => setPreviewOpen(true)}>
-                  {t('preview.fullscreenPreview')} <Maximize2 className="w-4 h-4" />
-                </Button>
-              )}
-              {action === 'free' ? (
-                <>
-                  <span className="inline-flex items-center justify-center h-9 px-3 rounded-md bg-emerald-500 text-white text-xs font-bold uppercase tracking-wide w-full sm:w-auto">
-                    {t('preview.free', { defaultValue: 'Free' })}
-                  </span>
-                  <Button
-                    className="bg-blue-600 hover:bg-blue-700 text-white border-none gap-2 w-full sm:w-auto text-xs sm:text-sm"
-                    onClick={handleBuyClick}>
-                    <ShoppingBag className="w-4 h-4" />
-                    {t('preview.getForFree')}
-                  </Button>
-                </>
-              ) : action === 'download' ? (
-                <>
-                  <Button
-                    className="bg-[#e85a2d] hover:bg-[#ef7a52] text-white border-none gap-2 w-full sm:w-auto text-xs sm:text-sm"
-                    onClick={handleDownload}
-                    disabled={downloading}>
-                    {downloading ? (
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                    ) : (
-                      <Download className="w-4 h-4" />
-                    )}
-                    {t('preview.downloadNow')}
-                  </Button>
-                  {allAccessPass && (
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#e85a2d] bg-[#e85a2d]/5 border border-[#e85a2d]/20 rounded-full px-3 py-1.5">
-                      <BadgeCheck className="w-4 h-4" />
-                      {t('preview.includedInPass')}
+            {/* Compact preview, then the long-form content */}
+            <div className="order-2 lg:order-1 lg:col-span-8">
+              {liveUrl ? (
+                <div className="relative flex h-[420px] flex-col overflow-hidden rounded-xl border border-border bg-muted shadow-sm sm:h-[480px] lg:h-[540px]">
+                  <div className="flex h-9 shrink-0 items-center gap-2 border-b border-border bg-card px-3">
+                    <span className="flex gap-1.5" aria-hidden="true">
+                      <span className="h-2.5 w-2.5 rounded-full bg-red-400" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-green-400" />
                     </span>
-                  )}
-                </>
+                    <span className="mx-2 min-w-0 flex-1 truncate rounded-full bg-muted px-3 py-1 font-mono text-[11px] text-muted-foreground">
+                      {liveUrl.replace(/^https?:\/\//, '')}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setPreviewOpen(true)}
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-foreground/80 transition-colors hover:bg-muted hover:text-foreground"
+                    >
+                      <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span className="hidden sm:inline">{t('preview.fullscreenPreview')}</span>
+                    </button>
+                  </div>
+                  <iframe
+                    src={liveUrl}
+                    className="w-full flex-1 border-none bg-background"
+                    title={t('preview.previewTitle', { title: template.title })}
+                    sandbox="allow-scripts allow-same-origin allow-forms"
+                  />
+                </div>
               ) : (
-                <Button
-                  className="bg-blue-600 hover:bg-blue-700 text-white border-none gap-2 w-full sm:w-auto text-xs sm:text-sm"
-                  onClick={handleBuyClick}>
-                  <ShoppingBag className="w-4 h-4" />
-                  {t('preview.buyFor', { price: template.price })}
-                </Button>
-              )}
-            </div>
-          </div>
-
-          {/* What the purchase includes, before the managed-setup upsell. */}
-          <LicenseCard />
-
-          {/* Managed setup availability + booking (free path) */}
-          <div className="mb-8 rounded-xl border border-border/60 bg-card px-4 py-4">
-            <p className="mb-3 text-sm font-semibold text-foreground">
-              {t('hosting.proTitle')}
-            </p>
-            <SetupOfferPanel templateId={template.id} />
-          </div>
-
-          {/* Embedded Iframe Preview Hero OR Image Fallback */}
-          {liveUrl ? (
-            <div className="w-full h-[70vh] min-h-[600px] border border-border shadow-lg rounded-lg overflow-hidden bg-muted mb-12 relative flex flex-col">
-              {/* Fake browser bar for aesthetics */}
-              <div className="h-8 bg-card border-b border-border flex items-center px-4 gap-2 shrink-0">
-                <div className="w-3 h-3 rounded-full bg-red-400"></div>
-                <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
-                <div className="w-3 h-3 rounded-full bg-green-400"></div>
-                <div className="ml-4 text-xs text-muted-foreground bg-muted px-4 py-1 rounded-full font-mono truncate max-w-sm">
-                  {liveUrl.replace(/^https?:\/\//, '')}
+                <div className="h-[420px] w-full overflow-hidden rounded-xl border border-border bg-muted shadow-sm sm:h-[480px] lg:h-[540px]">
+                  <img
+                    src={template.image_url || '/placeholder.svg'}
+                    alt={t('preview.previewImageAlt', { title: template.title })}
+                    className="h-full w-full object-cover"
+                  />
                 </div>
-              </div>
-              <iframe
-                src={liveUrl}
-                className="w-full flex-1 border-none bg-background"
-                title={t('preview.previewTitle', { title: template.title })}
-                sandbox="allow-scripts allow-same-origin allow-forms"
-              />
-            </div>
-          ) : (
-            <div className="w-full h-[70vh] min-h-[600px] border border-border shadow-lg rounded-lg overflow-hidden bg-muted mb-12 relative flex items-center justify-center">
-              <img
-                src={template.image_url || '/placeholder.svg'}
-                alt={t('preview.previewImageAlt', { title: template.title })}
-                className="w-full h-full object-cover"
-              />
-            </div>
-          )}
+              )}
 
-          {/* Content Layout */}
-          <div className="grid lg:grid-cols-12 gap-12">
-            {/* Main Content (Left Side) */}
-            <div className="lg:col-span-8 space-y-12">
-              <div className="prose prose-sm md:prose-base max-w-none">
-                <h2 className="text-2xl font-bold mb-4">
-                  {t('preview.webTemplateTitle', { title: template.title })}
-                </h2>
-                <p className="text-muted-foreground leading-relaxed mb-6 whitespace-pre-line">
-                  {template.description || t('preview.fallbackDescription')}
-                </p>
-                <h3 className="text-lg font-bold mb-3">{t('preview.keyFeatures')}</h3>
-                <ul className="space-y-2 mb-8 list-disc pl-5">
-                  <li>{t('preview.feature1')}</li>
-                  <li>{t('preview.feature2')}</li>
-                  <li>{t('preview.feature3')}</li>
-                </ul>
-              </div>
-
-              <TemplateGallery template={template} />
-              <TemplateFeatures features={template.features || []} />
-
-              {template.admin_description && (
-                <div className="prose prose-sm md:prose-base max-w-none">
+              <div className="mt-10 space-y-12">
+                <div className="prose prose-sm max-w-none md:prose-base">
                   <h2 className="text-2xl font-bold mb-4">
-                    {t('preview.adminFeaturesTitle', { defaultValue: 'Admin features' })}
+                    {t('preview.webTemplateTitle', { title: template.title })}
                   </h2>
-                  <p className="text-muted-foreground leading-relaxed whitespace-pre-line">
-                    {template.admin_description}
+                  <p className="text-muted-foreground leading-relaxed mb-6 whitespace-pre-line">
+                    {template.description || t('preview.fallbackDescription')}
                   </p>
+                  <h3 className="text-lg font-bold mb-3">{t('preview.keyFeatures')}</h3>
+                  <ul className="space-y-2 mb-8 list-disc pl-5">
+                    <li>{t('preview.feature1')}</li>
+                    <li>{t('preview.feature2')}</li>
+                    <li>{t('preview.feature3')}</li>
+                  </ul>
                 </div>
-              )}
 
-              <TemplateTechStack techStack={template.tech_stack || []} />
-              <ReviewSection templateId={id || ''} />
-            </div>
+                <TemplateGallery template={template} />
+                <TemplateFeatures features={template.features || []} />
 
-            {/* Sidebar (Right Side) */}
-            <div className="lg:col-span-4">
-              <TemplateSidebar />
+                {template.admin_description && (
+                  <div className="prose prose-sm max-w-none md:prose-base">
+                    <h2 className="text-2xl font-bold mb-4">
+                      {t('preview.adminFeaturesTitle', { defaultValue: 'Admin features' })}
+                    </h2>
+                    <p className="text-muted-foreground leading-relaxed whitespace-pre-line">
+                      {template.admin_description}
+                    </p>
+                  </div>
+                )}
+
+                <TemplateTechStack techStack={template.tech_stack || []} />
+                <ReviewSection templateId={id || ''} />
+              </div>
             </div>
+          </div>
+
+          {/* Mobile: the rail's side facts sit under the content, not before the preview */}
+          <div className="mt-10 lg:hidden">
+            <TemplateSidebar />
           </div>
 
           <RelatedTemplates />

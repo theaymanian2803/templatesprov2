@@ -1,12 +1,12 @@
 export default {
   preview: {
-    licenseTitle: 'ترخيص قياسي مشمول',
-    licenseSites: 'حتى 3 مواقع مباشرة',
-    licenseIntro:
-      'شراء واحد يغطي ثلاثة مواقع مباشرة - كل موقع على نطاقه الخاص، لك أو لعملائك. التطوير المحلي لا يستهلك أي مقعد.',
-    licensePoint1: 'تعديلات غير محدودة - المتاجر وخدمات SaaS مسموحة',
-    licensePoint2: 'إصلاح الأخطاء لمدة 12 شهراً',
-    licensePoint3: 'لا إعادة بيع أو توزيع للكود المصدري',
+    oneTime: 'دفعة واحدة',
+    specLicense: 'الترخيص',
+    specLicenseValue: 'قياسي - 3 مواقع',
+    specUpdates: 'التحديثات',
+    specUpdatesValue: '12 شهراً من الإصلاحات',
+    specSource: 'الكود المصدري',
+    specSourceValue: 'مشمول',
     licenseLink: 'اقرأ الترخيص الكامل',
     fallbackTitle: 'قالب',
     addedToCart: 'أُضيف إلى السلة',
