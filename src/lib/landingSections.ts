@@ -19,6 +19,7 @@ export const LANDING_SECTIONS: LandingSectionDefinition[] = [
   { key: 'showcase', label: 'Website & app showcase' },
   { key: 'templates', label: 'New arrivals' },
   { key: 'pricing', label: 'Pricing' },
+  { key: 'deployment', label: 'How deployment works' },
   { key: 'reviews', label: 'Reviews' },
   { key: 'spa', label: 'Spa & wellness' },
 ]

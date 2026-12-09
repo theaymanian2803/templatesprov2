@@ -13,6 +13,7 @@ import TemplatesSection from '@/components/TemplatesSection'
 import UniqueThemesBanner from '@/components/UniqueThemesBanner'
 import WebsiteAppShowcase from '@/components/WebsiteAppShowcase'
 import CustomBanner from '@/components/landing/CustomBanner'
+import DeploymentSection from '@/components/landing/DeploymentSection'
 import LogosStrip from '@/components/landing/LogosStrip'
 import { useLandingSections, type LandingSection } from '@/hooks/useLandingSections'
 import { LANDING_SECTION_KEYS } from '@/lib/landingSections'
@@ -32,6 +33,7 @@ const BUILT_IN: Record<string, ComponentType> = {
   showcase: WebsiteAppShowcase,
   templates: TemplatesSection,
   pricing: PricingSection,
+  deployment: DeploymentSection,
   reviews: ReviewsSection,
   spa: SpaThemes,
 }

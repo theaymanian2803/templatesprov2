@@ -119,6 +119,46 @@ export default {
     discoverMore: 'Discover more',
     allCollections: 'All collections',
   },
+  deployment: {
+    badge: 'Setup & hosting',
+    title1: 'From checkout to live in',
+    title2: 'four steps',
+    subtitle:
+      'One queue, one private portal, no email ping-pong. You share hosting access once - we deploy, test and hand you the live link.',
+    queueOpen: 'Queue open',
+    queueClosed: 'Queue paused',
+    queueOpenValue: 'Accepting',
+    queueClosedValue: 'Waitlist',
+    inQueue: 'In queue',
+    lanes: 'Running now',
+    lanesValue: '{{active}} / {{max}}',
+    estStart: 'Est. start',
+    estHours: '~{{hours}}h',
+    estNow: 'Right away',
+    estUnknown: '-',
+    queueNote:
+      'The numbers update live in your portal. Estimated wait = setups ahead / active lanes x hours per setup, so it shortens as the queue moves.',
+    s1Tag: 'Automatic',
+    s1Title: 'Order confirmed',
+    s1Body:
+      'Buy a template, add pro hosting at checkout, or book the free setup. Your job and a private portal link are created instantly.',
+    s2Tag: 'Live position',
+    s2Title: 'In the queue',
+    s2Body:
+      'The portal shows your place, the lanes running and an honest estimated start - the same numbers we work from.',
+    s3Tag: 'You share once',
+    s3Title: 'Deploying',
+    s3Body:
+      'Share hosting access once: provider, invite email or an encrypted API token. We configure, deploy and test the live site.',
+    s4Tag: 'Delivered',
+    s4Title: 'Live & delivered',
+    s4Body:
+      'You get the live URL, the admin notes and your source download. Prefer self-serve? The deploy guide and video stay in the portal.',
+    ctaPrimary: 'Book a setup',
+    ctaSecondary: 'Browse templates',
+    selfServe:
+      'Setup is free while the queue is open; pro hosting is a paid add-on at checkout. Every template also ships with the source, a deploy guide and a video walkthrough.',
+  },
   showcase: {
     badge: 'Websites + mobile apps',
     title1: 'One template.',

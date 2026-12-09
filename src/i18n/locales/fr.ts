@@ -119,6 +119,46 @@ export default {
     discoverMore: 'En découvrir plus',
     allCollections: 'Toutes les collections',
   },
+  deployment: {
+    badge: 'Installation & hébergement',
+    title1: 'Du paiement à la mise en ligne en',
+    title2: 'quatre étapes',
+    subtitle:
+      "Une file d'attente, un portail privé, zéro aller-retour par e-mail. Vous partagez l'accès à l'hébergement une fois - nous déployons, testons et vous remettons le lien en ligne.",
+    queueOpen: 'File ouverte',
+    queueClosed: 'File en pause',
+    queueOpenValue: 'Ouverte',
+    queueClosedValue: "Liste d'attente",
+    inQueue: 'En attente',
+    lanes: 'En cours',
+    lanesValue: '{{active}} / {{max}}',
+    estStart: 'Démarrage',
+    estHours: '~{{hours}} h',
+    estNow: 'Immédiat',
+    estUnknown: '-',
+    queueNote:
+      "Les chiffres se mettent à jour dans votre portail. Attente estimée = installations devant vous / chantiers actifs x heures par installation : elle diminue à mesure que la file avance.",
+    s1Tag: 'Automatique',
+    s1Title: 'Commande confirmée',
+    s1Body:
+      "Achetez un modèle, ajoutez l'hébergement pro au paiement ou réservez l'installation gratuite. La tâche et un lien de portail privé sont créés immédiatement.",
+    s2Tag: 'Position en direct',
+    s2Title: "Dans la file",
+    s2Body:
+      "Le portail affiche votre place, les chantiers en cours et un démarrage estimé honnête - les mêmes chiffres que ceux utilisés par notre équipe.",
+    s3Tag: 'Un seul partage',
+    s3Title: 'Déploiement',
+    s3Body:
+      "Partagez l'accès à l'hébergement une fois : fournisseur, e-mail d'invitation ou jeton API chiffré. Nous configurons, déployons et testons le site en ligne.",
+    s4Tag: 'Livré',
+    s4Title: 'En ligne et livré',
+    s4Body:
+      "Vous recevez l'URL en ligne, les notes d'administration et le téléchargement du code source. Vous préférez faire vous-même ? Le guide et la vidéo restent dans le portail.",
+    ctaPrimary: 'Réserver une installation',
+    ctaSecondary: 'Parcourir les modèles',
+    selfServe:
+      "L'installation est gratuite tant que la file est ouverte ; l'hébergement pro est une option payante au paiement. Chaque modèle inclut aussi le code source, un guide de déploiement et une vidéo.",
+  },
   showcase: {
     badge: 'Sites web + applications mobiles',
     title1: 'Un template.',
