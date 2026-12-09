@@ -20,6 +20,7 @@ import { recordDownload } from '@/server/functions/downloads'
 import { getDirectDownloadUrl } from '@/lib/utils'
 import { resolveTemplateAction } from '@/lib/templateAction'
 import { SetupOfferPanel } from '@/components/setup/SetupPanels'
+import LicenseCard from '@/components/preview/LicenseCard'
 import { ArrowLeft, BadgeCheck, Download, Home, Loader2, Maximize2, ShoppingBag } from 'lucide-react'
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
@@ -229,6 +230,9 @@ const TemplatePreview = () => {
               )}
             </div>
           </div>
+
+          {/* What the purchase includes, before the managed-setup upsell. */}
+          <LicenseCard />
 
           {/* Managed setup availability + booking (free path) */}
           <div className="mb-8 rounded-xl border border-border/60 bg-card px-4 py-4">

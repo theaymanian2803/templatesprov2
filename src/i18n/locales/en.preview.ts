@@ -1,5 +1,13 @@
 export default {
   preview: {
+    licenseTitle: 'Standard license included',
+    licenseSites: 'Up to 3 live websites',
+    licenseIntro:
+      'One purchase covers three live websites - each on its own domain, for you or your clients. Local development never uses a slot.',
+    licensePoint1: 'Unlimited edits - stores and SaaS allowed',
+    licensePoint2: 'Bug fixes for 12 months',
+    licensePoint3: 'No reselling or redistributing the source',
+    licenseLink: 'Read the full license',
     fallbackTitle: 'Template',
     addedToCart: 'Added to cart',
     addedToCartDesc: '{{title}} has been added to your cart.',
