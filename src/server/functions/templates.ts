@@ -1,10 +1,30 @@
 import { createServerFn } from '@tanstack/react-start'
 import { db } from '../db/client'
 import { templates } from '../db/schema'
-import { eq, desc, count, like, and } from 'drizzle-orm'
+import { eq, desc, count, like, and, sql } from 'drizzle-orm'
 import { getDisplayRating, getDisplaySales } from '../../lib/seeded'
 
 type ListOptions = { featured?: boolean; category?: string; limit?: number }
+
+export async function findTemplateIdByProduct(
+  product: string,
+  deps?: { find?: (product: string) => Promise<string | null> },
+): Promise<string | null> {
+  const normalizedProduct = product.trim().toLowerCase()
+  if (!normalizedProduct) return null
+  if (deps?.find) return deps.find(normalizedProduct)
+
+  const rows = await db
+    .select({ id: templates.id })
+    .from(templates)
+    .where(sql`lower(${templates.license_product}) = lower(${normalizedProduct})`)
+    .limit(1)
+  return rows[0]?.id ?? null
+}
+
+export const resolveStoreProduct = createServerFn({ method: 'GET' })
+  .validator((product: string) => product.trim().toLowerCase())
+  .handler(async ({ data }) => ({ id: await findTemplateIdByProduct(data) }))
 
 export const listTemplates = createServerFn({ method: 'GET' })
   .validator((o: ListOptions) => o)

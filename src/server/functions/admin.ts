@@ -20,7 +20,7 @@ const templateInputSchema = z.object({
   features: z.array(z.string()).optional().default([]),
   demo_url: z.string().url().nullable().or(z.literal('')).optional(),
   youtube_id: z.string().nullable().optional(),
-  license_product: z.string().nullable().optional(),
+  license_product: z.string().trim().max(64).nullable().optional(),
   source_file_url: z.string().url().or(z.literal('')).optional(),
   featured: z.boolean().optional(),
 })
@@ -74,7 +74,7 @@ export const adminSaveTemplate = createServerFn({ method: 'POST' })
       features: data.features ?? [],
       demo_url: data.demo_url || null,
       youtube_id: data.youtube_id?.trim() || null,
-      license_product: data.license_product?.trim() || null,
+      license_product: data.license_product?.trim().toLowerCase() || null,
     }
     if (data.id) {
       await db

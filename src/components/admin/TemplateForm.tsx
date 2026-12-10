@@ -222,7 +222,7 @@ export const TemplateForm = ({ template, onSubmit, onCancel, isLoading }: Templa
 
         {/* License product */}
         <div className="space-y-2 md:col-span-2">
-          <Label htmlFor="licenseProduct">License product</Label>
+          <Label htmlFor="licenseProduct">Licence product</Label>
           <Input
             id="licenseProduct"
             value={licenseProduct}
@@ -230,7 +230,7 @@ export const TemplateForm = ({ template, onSubmit, onCancel, isLoading }: Templa
             placeholder="e.g. petpaw (leave blank if this template ships no key)"
           />
           <p className="text-xs text-muted-foreground">
-            When set, buyers of this template automatically get a matching license key.
+            Product key for this store, e.g. tracksuitsites. Must match LICENSE_PRODUCT in the store's .env. Used by /store/&lt;product&gt;.
           </p>
         </div>
 
