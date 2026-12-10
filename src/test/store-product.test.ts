@@ -8,7 +8,7 @@ vi.mock('@tanstack/react-start', () => ({
   },
 }))
 
-import { findTemplateIdByProduct } from '@/server/functions/templates'
+import { findTemplateIdByProduct } from '@/server/catalog'
 
 describe('findTemplateIdByProduct', () => {
   it('returns the injected template id for an exact product', async () => {

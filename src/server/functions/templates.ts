@@ -1,26 +1,20 @@
 import { createServerFn } from '@tanstack/react-start'
 import { db } from '../db/client'
 import { templates } from '../db/schema'
-import { eq, desc, count, like, and, sql } from 'drizzle-orm'
+import { eq, desc, count, like, and } from 'drizzle-orm'
 import { getDisplayRating, getDisplaySales } from '../../lib/seeded'
+import { findTemplateIdByProduct } from '../catalog'
+
+/**
+ * Server-function module: exports server functions only.
+ *
+ * Helper reads belong in `server/catalog.ts` (or another plain module). Any
+ * other export here keeps this module - and `db/client` - in the browser
+ * bundle, which crashes every page that imports it with
+ * `URL_INVALID: The URL 'undefined' is not in a valid format`.
+ */
 
 type ListOptions = { featured?: boolean; category?: string; limit?: number }
-
-export async function findTemplateIdByProduct(
-  product: string,
-  deps?: { find?: (product: string) => Promise<string | null> },
-): Promise<string | null> {
-  const normalizedProduct = product.trim().toLowerCase()
-  if (!normalizedProduct) return null
-  if (deps?.find) return deps.find(normalizedProduct)
-
-  const rows = await db
-    .select({ id: templates.id })
-    .from(templates)
-    .where(sql`lower(${templates.license_product}) = lower(${normalizedProduct})`)
-    .limit(1)
-  return rows[0]?.id ?? null
-}
 
 export const resolveStoreProduct = createServerFn({ method: 'GET' })
   .validator((product: string) => product.trim().toLowerCase())
