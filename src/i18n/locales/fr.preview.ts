@@ -1,6 +1,7 @@
 export default {
   preview: {
     oneTime: 'paiement unique',
+    adminFeaturesTitle: 'Fonctionnalités admin',
     specLicense: 'Licence',
     specLicenseValue: 'Standard - 3 sites',
     specUpdates: 'Mises à jour',

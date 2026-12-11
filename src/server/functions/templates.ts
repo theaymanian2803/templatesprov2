@@ -101,8 +101,7 @@ export const searchCatalog = createServerFn({ method: 'GET' })
       list = list.filter(
         (t) =>
           t.title.toLowerCase().includes(q) ||
-          (t.description ?? '').toLowerCase().includes(q) ||
-          (t.tech_stack ?? []).some((s) => s.toLowerCase().includes(q)),
+          (t.description ?? '').toLowerCase().includes(q),
       )
     }
     if (data.minPrice != null) list = list.filter((t) => Number(t.price) >= data.minPrice!)

@@ -1,6 +1,7 @@
 export default {
   preview: {
     oneTime: 'one-time',
+    adminFeaturesTitle: 'Admin features',
     specLicense: 'License',
     specLicenseValue: 'Standard - 3 websites',
     specUpdates: 'Updates',

@@ -16,8 +16,7 @@ const SpaThemes = () => {
       const spa = rows.filter((t) => {
         const title = t.title?.toLowerCase() || ''
         const features = (t.features || []).map((f) => f.toLowerCase())
-        const stack = (t.tech_stack || []).map((s) => s.toLowerCase())
-        return title.includes('spa') || features.some((f) => f.includes('spa')) || stack.some((s) => s.includes('spa'))
+        return title.includes('spa') || features.some((f) => f.includes('spa'))
       })
       return spa.sort((a, b) => b.sales - a.sales).slice(0, 4)
     },

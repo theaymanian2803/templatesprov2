@@ -1,0 +1,64 @@
+import { fireEvent, render, screen } from '@testing-library/react'
+import { describe, expect, it, vi } from 'vitest'
+import { TemplateForm } from '@/components/admin/TemplateForm'
+import type { Template } from '@/hooks/useTemplates'
+
+vi.mock('@/server/db/client', () => ({ db: {}, client: {} }))
+vi.mock('@/server/functions/admin', () => ({
+  adminGetTemplateDownloadUrl: vi.fn().mockResolvedValue('https://files.example.com/template.zip'),
+}))
+
+const template = {
+  id: 'tpl-1',
+  title: 'Storefront',
+  description: 'A storefront',
+  admin_description: 'Orders dashboard\nRefund handling\nCoupon management',
+  category: 'E-Commerce',
+  price: 79,
+  extended_price: null,
+  image_url: 'https://images.example.com/a.png',
+  rating: 0,
+  sales: 0,
+  featured: true,
+  features: ['Cart', 'Checkout'],
+  demo_url: 'https://demo.example.com',
+  youtube_id: null,
+  license_product: null,
+  created_at: new Date(),
+  updated_at: new Date(),
+  download_count: 0,
+} as unknown as Template
+
+const renderForm = (value: Template | null) =>
+  render(<TemplateForm template={value} onSubmit={vi.fn()} onCancel={vi.fn()} />)
+
+describe('TemplateForm', () => {
+  it('no longer offers tech stack or gallery fields', () => {
+    renderForm(template)
+
+    expect(screen.queryByText('Technologies')).not.toBeInTheDocument()
+    expect(screen.queryByText('Gallery images')).not.toBeInTheDocument()
+  })
+
+  it('loads admin features as one editable row per line', () => {
+    renderForm(template)
+
+    const rows = screen.getAllByPlaceholderText('e.g. Role-based access control')
+    expect(rows).toHaveLength(3)
+    expect(rows.map((input) => (input as HTMLInputElement).value)).toEqual([
+      'Orders dashboard',
+      'Refund handling',
+      'Coupon management',
+    ])
+  })
+
+  it('adds a row for a new template', async () => {
+    renderForm(null)
+
+    expect(screen.getAllByPlaceholderText('e.g. Role-based access control')).toHaveLength(1)
+
+    fireEvent.click(screen.getByRole('button', { name: /add feature/i }))
+
+    expect(screen.getAllByPlaceholderText('e.g. Role-based access control')).toHaveLength(2)
+  })
+})

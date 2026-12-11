@@ -48,7 +48,6 @@ async function loadKnowledge(input: ChatRequest): Promise<SiteKnowledge> {
         price: templates.price,
         extended_price: templates.extended_price,
         demo_url: templates.demo_url,
-        tech_stack: templates.tech_stack,
         features: templates.features,
       })
       .from(templates)
@@ -63,12 +62,11 @@ async function loadKnowledge(input: ChatRequest): Promise<SiteKnowledge> {
 
   const catalog = rows
     .map((row) => {
-      const stack = Array.isArray(row.tech_stack) ? row.tech_stack.slice(0, 4).join(', ') : ''
       const features = Array.isArray(row.features) ? row.features.slice(0, 4).join(', ') : ''
       const extended = row.extended_price ? `, extended ${money(row.extended_price)}` : ''
       return `- ${row.title} — ${row.category} — ${money(row.price)}${extended} — demo: ${
         row.demo_url ? 'yes' : 'no'
-      }${stack ? ` — stack: ${stack}` : ''}${features ? ` — includes: ${features}` : ''}`
+      }${features ? ` — includes: ${features}` : ''}`
     })
     .join('\n')
 

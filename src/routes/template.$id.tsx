@@ -4,9 +4,9 @@ import Navbar from '@/components/Navbar'
 import FullScreenPreview from '@/components/preview/FullScreenPreview'
 import RelatedTemplates from '@/components/preview/RelatedTemplates'
 import ReviewSection from '@/components/preview/ReviewSection'
+import TemplateAdminFeatures from '@/components/preview/TemplateAdminFeatures'
 import TemplateFeatures from '@/components/preview/TemplateFeatures'
 import TemplateSidebar from '@/components/preview/TemplateSidebar'
-import TemplateTechStack from '@/components/preview/TemplateTechStack'
 import PurchasePanel from '@/components/preview/PurchasePanel'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useAuth } from '@/contexts/AuthContext'
@@ -301,17 +301,9 @@ const TemplatePreview = () => {
                 <TemplateFeatures features={template.features || []} />
 
                 {template.admin_description && (
-                  <div className="prose prose-sm max-w-none md:prose-base">
-                    <h2 className="text-2xl font-bold mb-4">
-                      {t('preview.adminFeaturesTitle', { defaultValue: 'Admin features' })}
-                    </h2>
-                    <p className="text-muted-foreground leading-relaxed whitespace-pre-line">
-                      {template.admin_description}
-                    </p>
-                  </div>
+                  <TemplateAdminFeatures description={template.admin_description} />
                 )}
 
-                <TemplateTechStack techStack={template.tech_stack || []} />
                 <ReviewSection templateId={id || ''} />
               </div>
             </div>

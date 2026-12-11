@@ -5,8 +5,8 @@ import { adminListTemplates } from "@/server/functions/admin"
 export interface Template {
   id: string; title: string; description: string | null; admin_description?: string | null; category: string
   price: number; extended_price: number | null; image_url: string
-  gallery_images: string[]; rating: number; sales: number; review_count?: number
-  featured: boolean; tech_stack: string[]; features: string[]; demo_url: string | null
+  rating: number; sales: number; review_count?: number
+  featured: boolean; features: string[]; demo_url: string | null
   source_file_url?: string | null; youtube_id: string | null; license_product?: string | null; created_at: Date; updated_at: Date
   download_count: number
 }

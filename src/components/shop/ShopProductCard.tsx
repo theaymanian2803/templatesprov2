@@ -75,9 +75,7 @@ const ShopProductCard = ({ template, query, cardView }: ShopProductCardProps) =>
 
   const features = (template.features && template.features.length > 0
     ? template.features
-    : template.tech_stack && template.tech_stack.length > 0
-      ? template.tech_stack
-      : [t('shopCard.featureProductionReady'), t('shopCard.featureCleanCode'), t('shopCard.featureLifetimeUpdates')]
+    : [t('shopCard.featureProductionReady'), t('shopCard.featureCleanCode'), t('shopCard.featureLifetimeUpdates')]
   ).slice(0, 3)
 
   const handleAddToCart = (e: React.MouseEvent) => {

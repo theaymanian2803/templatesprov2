@@ -1,6 +1,7 @@
 export default {
   preview: {
     oneTime: 'دفعة واحدة',
+    adminFeaturesTitle: 'ميزات لوحة التحكم',
     specLicense: 'الترخيص',
     specLicenseValue: 'قياسي - 3 مواقع',
     specUpdates: 'التحديثات',

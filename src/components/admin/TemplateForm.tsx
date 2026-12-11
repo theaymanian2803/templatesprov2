@@ -4,6 +4,7 @@ import { Label } from '@/components/ui/label'
 import { Switch } from '@/components/ui/switch'
 import { Textarea } from '@/components/ui/textarea'
 import { Template } from '@/hooks/useTemplates'
+import { adminFeatureRows, adminFeaturesText } from '@/lib/adminFeatures'
 import { adminGetTemplateDownloadUrl } from '@/server/functions/admin'
 import { Loader2, Plus, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
@@ -35,18 +36,14 @@ interface TemplateFormProps {
 export const TemplateForm = ({ template, onSubmit, onCancel, isLoading }: TemplateFormProps) => {
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
-  const [adminDescription, setAdminDescription] = useState('')
   const [category, setCategory] = useState('')
   const [price, setPrice] = useState('')
   const [imageUrl, setImageUrl] = useState('')
   const [demoUrl, setDemoUrl] = useState('')
   const [featured, setFeatured] = useState(false)
-  const [techStack, setTechStack] = useState<string[]>([])
+  const [adminFeatures, setAdminFeatures] = useState<string[]>([''])
   const [features, setFeatures] = useState<string[]>([])
-  const [galleryImages, setGalleryImages] = useState<string[]>([])
-  const [newTech, setNewTech] = useState('')
   const [newFeature, setNewFeature] = useState('')
-  const [newGalleryImage, setNewGalleryImage] = useState('')
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [youtubeId, setYoutubeId] = useState('')
   const [sourceFileUrl, setSourceFileUrl] = useState('')
@@ -56,15 +53,14 @@ export const TemplateForm = ({ template, onSubmit, onCancel, isLoading }: Templa
     if (template) {
       setTitle(template.title)
       setDescription(template.description || '')
-      setAdminDescription(template.admin_description || '')
       setCategory(template.category)
       setPrice(template.price.toString())
       setImageUrl(template.image_url)
       setDemoUrl(template.demo_url || '')
       setFeatured(template.featured)
-      setTechStack(template.tech_stack || [])
+      const adminRows = adminFeatureRows(template.admin_description)
+      setAdminFeatures(adminRows.length ? adminRows : [''])
       setFeatures(template.features || [])
-      setGalleryImages(template.gallery_images || [])
       setYoutubeId(template.youtube_id || '')
       setLicenseProduct(template.license_product || '')
 
@@ -82,7 +78,7 @@ export const TemplateForm = ({ template, onSubmit, onCancel, isLoading }: Templa
     const formData = {
       title: title.trim(),
       description: description.trim() || null,
-      admin_description: adminDescription.trim() || null,
+      admin_description: adminFeaturesText(adminFeatures),
       category: category.trim(),
       price: parseFloat(price) || 0,
       image_url: imageUrl.trim(),
@@ -105,9 +101,7 @@ export const TemplateForm = ({ template, onSubmit, onCancel, isLoading }: Templa
 
     await onSubmit({
       ...formData,
-      tech_stack: techStack,
       features,
-      gallery_images: galleryImages,
       source_file_url: sourceFileUrl.trim(),
       youtube_id: youtubeId.trim() || null,
       license_product: licenseProduct.trim() || null,
@@ -131,6 +125,17 @@ export const TemplateForm = ({ template, onSubmit, onCancel, isLoading }: Templa
   ) => {
     setter((prev) => prev.filter((_, i) => i !== index))
   }
+
+  const setAdminFeature = (index: number, value: string) =>
+    setAdminFeatures((prev) => prev.map((row, i) => (i === index ? value : row)))
+
+  const addAdminFeature = () => setAdminFeatures((prev) => [...prev, ''])
+
+  const removeAdminFeature = (index: number) =>
+    setAdminFeatures((prev) => {
+      const next = prev.filter((_, i) => i !== index)
+      return next.length ? next : ['']
+    })
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
@@ -270,19 +275,44 @@ export const TemplateForm = ({ template, onSubmit, onCancel, isLoading }: Templa
         {errors.description && <p className="text-sm text-destructive">{errors.description}</p>}
       </div>
 
-      {/* Admin features description */}
+      {/* Admin features — one per row, printed as a table on the template page */}
       <div className="space-y-2">
-        <Label htmlFor="admin_description">Admin features description</Label>
+        <Label>Admin features</Label>
         <p className="text-xs text-muted-foreground">
-          Describe the admin panel and backend features included with this template. No character limit.
+          Describe the admin panel and backend included with this template. One feature per row —
+          the template page prints them as a table with a line between each one.
         </p>
-        <Textarea
-          id="admin_description"
-          value={adminDescription}
-          onChange={(e) => setAdminDescription(e.target.value)}
-          placeholder="Describe the admin / backend features — dashboard, CRUD, roles, analytics..."
-          rows={5}
-        />
+
+        <div className="overflow-hidden rounded-xl border border-border">
+          <div className="divide-y divide-border">
+            {adminFeatures.map((feature, index) => (
+              <div key={index} className="flex items-center gap-2 px-3 py-1.5">
+                <span className="w-6 shrink-0 text-xs font-semibold tabular-nums text-muted-foreground">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <Input
+                  value={feature}
+                  onChange={(e) => setAdminFeature(index, e.target.value)}
+                  placeholder="e.g. Role-based access control"
+                  className="border-0 px-0 shadow-none focus-visible:ring-0"
+                />
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => removeAdminFeature(index)}
+                  aria-label={`Remove admin feature ${index + 1}`}>
+                  <X className="w-4 h-4" />
+                </Button>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <Button type="button" variant="outline" size="sm" onClick={addAdminFeature}>
+          <Plus className="w-4 h-4 mr-2" />
+          Add feature
+        </Button>
         {errors.admin_description && (
           <p className="text-sm text-destructive">{errors.admin_description}</p>
         )}
@@ -292,46 +322,6 @@ export const TemplateForm = ({ template, onSubmit, onCancel, isLoading }: Templa
       <div className="flex items-center gap-3">
         <Switch id="featured" checked={featured} onCheckedChange={setFeatured} />
         <Label htmlFor="featured">Featured template</Label>
-      </div>
-
-      {/* Tech Stack */}
-      <div className="space-y-2">
-        <Label>Technologies</Label>
-        <div className="flex gap-2">
-          <Input
-            value={newTech}
-            onChange={(e) => setNewTech(e.target.value)}
-            placeholder="React, TypeScript..."
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') {
-                e.preventDefault()
-                addToArray(newTech, setTechStack, setNewTech)
-              }
-            }}
-          />
-          <Button
-            type="button"
-            variant="outline"
-            size="icon"
-            onClick={() => addToArray(newTech, setTechStack, setNewTech)}>
-            <Plus className="w-4 h-4" />
-          </Button>
-        </div>
-        <div className="flex flex-wrap gap-2 mt-2">
-          {techStack.map((tech, index) => (
-            <span
-              key={index}
-              className="inline-flex items-center gap-1 px-3 py-1 bg-primary/10 text-primary rounded-full text-sm">
-              {tech}
-              <button
-                type="button"
-                onClick={() => removeFromArray(index, setTechStack)}
-                className="hover:text-destructive">
-                <X className="w-3 h-3" />
-              </button>
-            </span>
-          ))}
-        </div>
       </div>
 
       {/* Features */}
@@ -370,70 +360,6 @@ export const TemplateForm = ({ template, onSubmit, onCancel, isLoading }: Templa
                 <X className="w-3 h-3" />
               </button>
             </span>
-          ))}
-        </div>
-      </div>
-
-      {/* --- ADDED R2 UPLOADER TO GALLERY --- */}
-      <div className="space-y-4">
-        <Label>Gallery images</Label>
-
-        {/* R2 Direct Upload for Gallery */}
-        <div className="max-w-md">
-          <p className="text-xs text-muted-foreground mb-2">Upload an image directly to R2:</p>
-          <R2ImageUpload
-            value={''}
-            onChange={(url) => {
-              if (url) {
-                setGalleryImages((prev) => [...prev, url])
-              }
-            }}
-          />
-        </div>
-
-        {/* Manual URL Input (Fallback) */}
-        <div className="flex gap-2">
-          <Input
-            value={newGalleryImage}
-            onChange={(e) => setNewGalleryImage(e.target.value)}
-            placeholder="Or paste an image URL..."
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') {
-                e.preventDefault()
-                addToArray(newGalleryImage, setGalleryImages, setNewGalleryImage)
-              }
-            }}
-          />
-          <Button
-            type="button"
-            variant="outline"
-            size="icon"
-            onClick={() => addToArray(newGalleryImage, setGalleryImages, setNewGalleryImage)}>
-            <Plus className="w-4 h-4" />
-          </Button>
-        </div>
-
-        {/* Display Current Gallery Images */}
-        <div className="space-y-2 mt-4">
-          {galleryImages.map((url, index) => (
-            <div key={index} className="flex items-center gap-2 p-2 bg-muted rounded-lg">
-              <img
-                src={url}
-                alt={`Gallery ${index + 1}`}
-                className="w-12 h-12 object-cover rounded"
-                onError={(e) => {
-                  const target = e.target as HTMLImageElement
-                  target.src = '/placeholder.svg'
-                }}
-              />
-              <span className="flex-1 text-sm truncate">{url}</span>
-              <button
-                type="button"
-                onClick={() => removeFromArray(index, setGalleryImages)}
-                className="text-muted-foreground hover:text-destructive">
-                <X className="w-4 h-4" />
-              </button>
-            </div>
           ))}
         </div>
       </div>
