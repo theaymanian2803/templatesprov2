@@ -1,6 +1,6 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from '@tanstack/react-router'
-import type { ReactNode } from 'react'
-import { useTranslation } from 'react-i18next'
+import { useState, type ReactNode } from 'react'
+import { I18nextProvider, useTranslation } from 'react-i18next'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { MotionConfig } from 'framer-motion'
 import { TooltipProvider } from '@/components/ui/tooltip'
@@ -15,13 +15,18 @@ import ChatBubble from '@/components/ChatBubble'
 import SiteAssistant from '@/components/assistant/SiteAssistant'
 
 import '@/index.css'
-import '@/i18n'
+import { createI18n, langDir, resolveLang } from '@/i18n'
 
 const queryClient = new QueryClient()
 
 function RootDocument({ children }: { children: ReactNode }) {
+  // Resolved from `?lang=` / the `lang` cookie, which the server can read too,
+  // so the document and its markup are rendered in the visitor's language from
+  // the first byte - no post-hydration language switch.
+  const lang = resolveLang()
+
   return (
-    <html lang="fr">
+    <html lang={lang} dir={langDir(lang)}>
       <head>
         <HeadContent />
         <meta charSet="UTF-8" />
@@ -54,35 +59,53 @@ function RootDocument({ children }: { children: ReactNode }) {
   )
 }
 
+/**
+ * The i18n instance is per request on the server and per page load in the
+ * browser, always created in the language `resolveLang()` reports - so SSR and
+ * the first client render produce identical markup.
+ */
 function RootComponent() {
-  const { t } = useTranslation()
+  const [i18n] = useState(() => createI18n(resolveLang()))
+
   return (
-    <MotionConfig reducedMotion="user">
-      <QueryClientProvider client={queryClient}>
-        <AuthProvider>
-          <FavoritesProvider>
-            <CartProvider>
-              <TooltipProvider>
-                <a
-                  href="#main-content"
-                  className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[200] focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#111111] focus:shadow-lg">
-                  {t('common.skipToContent')}
-                </a>
-                <Toaster />
-                <Sonner />
-                <ScrollToTop />
-                <CookieConsent />
-                <ChatBubble />
+    <I18nextProvider i18n={i18n}>
+      <MotionConfig reducedMotion="user">
+        <QueryClientProvider client={queryClient}>
+          <AuthProvider>
+            <FavoritesProvider>
+              <CartProvider>
+                <TooltipProvider>
+                  <RootContent />
+                </TooltipProvider>
+              </CartProvider>
+            </FavoritesProvider>
+          </AuthProvider>
+        </QueryClientProvider>
+      </MotionConfig>
+    </I18nextProvider>
+  )
+}
+
+function RootContent() {
+  const { t } = useTranslation()
+
+  return (
+    <>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[200] focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#111111] focus:shadow-lg">
+        {t('common.skipToContent')}
+      </a>
+      <Toaster />
+      <Sonner />
+      <ScrollToTop />
+      <CookieConsent />
+      <ChatBubble />
       <SiteAssistant />
-                <div id="main-content">
-                  <Outlet />
-                </div>
-              </TooltipProvider>
-            </CartProvider>
-          </FavoritesProvider>
-        </AuthProvider>
-      </QueryClientProvider>
-    </MotionConfig>
+      <div id="main-content">
+        <Outlet />
+      </div>
+    </>
   )
 }
 

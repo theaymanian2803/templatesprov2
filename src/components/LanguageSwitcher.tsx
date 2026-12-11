@@ -37,7 +37,7 @@ const LanguageSwitcher = () => {
         {LANGUAGES.map((lang) => (
           <DropdownMenuItem
             key={lang.code}
-            onSelect={() => setLanguage(lang.code)}
+            onSelect={() => setLanguage(i18n, lang.code)}
             className="group flex items-center justify-between gap-2 text-sm font-medium cursor-pointer focus:bg-[#e85a2d] focus:text-white">
             <span className="flex items-center gap-2">
               <span className="w-7 text-[10px] font-bold text-[#787774] group-focus:text-white/80">
