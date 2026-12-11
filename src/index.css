@@ -126,6 +126,17 @@ html[lang='ar'] [class*='font-slab'] {
   .shadow-glow-accent {
     box-shadow: var(--shadow-glow-accent);
   }
+
+  /* Full-screen mobile drawer: it scrolls, but a scrollbar on top of the page
+     reads as a broken layout. Overscroll stays contained by the drawer. */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 @keyframes fade-up {

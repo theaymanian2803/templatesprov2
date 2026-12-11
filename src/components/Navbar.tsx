@@ -128,6 +128,40 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  // The mobile menu covers the page, so the page behind it must not scroll:
+  // without this the list and the page move independently and the drawer feels
+  // broken on touch. Closing on Escape and leaving the drawer when the layout
+  // becomes the desktop nav keeps the lock from stranding a desktop visitor.
+  useEffect(() => {
+    if (!isOpen) return
+
+    const { body } = document
+    const previousOverflow = body.style.overflow
+    const previousPaddingRight = body.style.paddingRight
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth
+
+    body.style.overflow = 'hidden'
+    if (scrollbarWidth > 0) body.style.paddingRight = `${scrollbarWidth}px`
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsOpen(false)
+    }
+    const desktop = window.matchMedia('(min-width: 1024px)')
+    const onBreakpointChange = () => {
+      if (desktop.matches) setIsOpen(false)
+    }
+
+    document.addEventListener('keydown', onKeyDown)
+    desktop.addEventListener('change', onBreakpointChange)
+
+    return () => {
+      body.style.overflow = previousOverflow
+      body.style.paddingRight = previousPaddingRight
+      document.removeEventListener('keydown', onKeyDown)
+      desktop.removeEventListener('change', onBreakpointChange)
+    }
+  }, [isOpen])
+
   const openMega = (menu: string) => {
     if (closeTimer.current) {
       clearTimeout(closeTimer.current)
@@ -472,17 +506,26 @@ const Navbar = () => {
               )}
             </Link>
             <button
+              type="button"
+              id="mobile-menu-toggle"
               className="p-2 rounded-lg hover:bg-[#F5F4F0] transition-colors"
               onClick={() => setIsOpen(!isOpen)}
+              aria-expanded={isOpen}
+              aria-controls="mobile-menu"
               aria-label={isOpen ? t('common.closeMenu') : t('common.openMenu')}>
               {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Menu */}
+        {/* Mobile menu: a full-height drawer under the fixed header. It owns its
+            scrolling (with the scrollbar hidden) so the page behind it never
+            moves, and the bottom fade still signals there is more below. */}
         {isOpen && (
-          <div className="lg:hidden pb-6 animate-fade-up max-h-[80vh] overflow-y-auto">
+          <div
+            id="mobile-menu"
+            aria-labelledby="mobile-menu-toggle"
+            className="lg:hidden fixed inset-x-0 top-16 bottom-0 z-40 animate-fade-up border-t border-[#EAEAEA] bg-[#FBFBFA] shadow-[0_16px_40px_-12px_rgba(0,0,0,0.12)] px-4 pt-1 pb-20 overflow-y-auto overscroll-contain no-scrollbar">
             <div className="flex flex-col gap-1">
               {/* Browse section */}
               <p className="text-[11px] font-bold text-[#787774]/70 uppercase tracking-widest px-3 mt-3 mb-1">{t('nav.browse')}</p>
@@ -579,6 +622,7 @@ const Navbar = () => {
 
               </div>
             </div>
+            <div className="pointer-events-none fixed inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#FBFBFA] via-[#FBFBFA]/80 to-transparent" />
           </div>
         )}
       </div>
