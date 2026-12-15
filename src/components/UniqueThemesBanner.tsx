@@ -41,6 +41,9 @@ const UniqueThemesBanner = () => {
                     src={t.image_url || '/placeholder.svg'}
                     alt={t.title}
                     loading="lazy"
+                    decoding="async"
+                    width={1200}
+                    height={900}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div

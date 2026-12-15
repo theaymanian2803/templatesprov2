@@ -163,7 +163,7 @@ const AboutUs = () => {
 
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={2} className="relative">
               <div className="relative rounded-xl overflow-hidden shadow-lg">
-                <img src={MISSION_IMAGE_URL} alt={t('about.missionImageAlt')} className="w-full h-[450px] object-cover" />
+                <img src={MISSION_IMAGE_URL} alt={t('about.missionImageAlt')} loading="lazy" decoding="async" width={700} height={500} className="w-full h-[450px] object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
               </div>
               <div className="absolute -bottom-6 -right-6 w-32 h-32 rounded-xl bg-orange-100 blur-2xl" />
@@ -242,7 +242,7 @@ const AboutUs = () => {
               <motion.div key={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={i} className="group">
                 <div className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg hover:border-orange-200 transition-all duration-300">
                   <div className="relative h-64 overflow-hidden">
-                    <img src={member.image} alt={member.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <img src={member.image} alt={`${member.name}, ${member.role}`} loading="lazy" decoding="async" width={400} height={400} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                     <div className="absolute bottom-4 left-5 right-5">
                       <h3 className="font-extrabold text-xl text-white">{member.name}</h3>

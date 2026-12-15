@@ -277,6 +277,11 @@ const TemplatePreview = () => {
                   <img
                     src={template.image_url || '/placeholder.svg'}
                     alt={t('preview.previewImageAlt', { title: template.title })}
+                    loading="eager"
+                    decoding="async"
+                    fetchPriority="high"
+                    width={1200}
+                    height={800}
                     className="h-full w-full object-cover"
                   />
                 </div>

@@ -94,6 +94,8 @@ const TemplateCard = ({
             alt={title}
             loading="lazy"
             decoding="async"
+            width={1200}
+            height={900}
             className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
           />
 
@@ -149,6 +151,10 @@ const TemplateCard = ({
               <img
                 src={authorAvatar}
                 alt={author.name}
+                loading="lazy"
+                decoding="async"
+                width={40}
+                height={40}
                 className="w-5 h-5 rounded-full object-cover"
               />
             ) : (

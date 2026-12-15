@@ -3,7 +3,6 @@ import { db } from '../db/client'
 import { newsletter_subscribers } from '../db/schema'
 import { eq, desc } from 'drizzle-orm'
 import { requireAdmin } from '../admin'
-import { logAudit } from '../audit'
 import { z } from 'zod'
 
 const emailSchema = z.object({
@@ -28,8 +27,7 @@ export const adminListNewsletterSubscribers = createServerFn({ method: 'GET' }).
 export const adminDeleteNewsletterSubscriber = createServerFn({ method: 'POST' })
   .validator((id: unknown) => z.string().min(1).parse(id))
   .handler(async ({ data: id }) => {
-    const admin = await requireAdmin()
+    await requireAdmin()
     await db.delete(newsletter_subscribers).where(eq(newsletter_subscribers.id, id))
-    await logAudit({ action: 'newsletter.delete', entityType: 'newsletter', entityId: id, actor: admin })
     return { success: true }
   })

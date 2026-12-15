@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { AdminSidebar } from '@/components/admin/AdminSidebar'
-import { AuditLogList } from '@/components/admin/AuditLogList'
+import { AdminBreadcrumb } from '@/components/admin/AdminBreadcrumb'
 import { ContactList } from '@/components/admin/ContactList'
 import { CouponList } from '@/components/admin/CouponList'
 import { DownloadList } from '@/components/admin/DownloadList'
@@ -16,13 +16,6 @@ import { TemplateList } from '@/components/admin/TemplateList'
 import { UserList } from '@/components/admin/UserList'
 import Footer from '@/components/Footer'
 import Navbar from '@/components/Navbar'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '@/components/ui/breadcrumb'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar'
@@ -151,6 +144,16 @@ const Admin = () => {
     setEditingTemplate(null)
   }
 
+  const handleTabChange = (tab: string) => {
+    setActiveTab(tab)
+    handleCancel()
+  }
+
+  const navigateToTemplates = () => {
+    setActiveTab('templates')
+    handleCancel()
+  }
+
   const handleUpdateOrderStatus = (orderId: string, status: OrderStatus) => {
     updateOrderStatus.mutate(
       { orderId, status },
@@ -260,21 +263,6 @@ const Admin = () => {
     )
   }
 
-  const sectionTitle: Record<string, string> = {
-    templates: 'Templates',
-    landing: 'Landing page',
-    downloads: 'Downloads',
-    orders: 'Orders',
-    coupons: 'Coupons',
-    reviews: 'Reviews',
-    contacts: 'Messages',
-    refunds: 'Refunds',
-    users: 'Users',
-    newsletter: 'Newsletter',
-    settings: 'Settings',
-    audit: 'Audit log',
-  }
-
   return (
     <main className="min-h-screen bg-background">
       <Navbar />
@@ -282,30 +270,19 @@ const Admin = () => {
       <div className="pt-16">
         <SidebarProvider>
           <div className="min-h-[calc(100vh-4rem)] flex w-full">
-            <AdminSidebar activeTab={activeTab} onTabChange={setActiveTab} />
+            <AdminSidebar activeTab={activeTab} onTabChange={handleTabChange} />
 
             <div className="flex-1 flex flex-col min-w-0">
               {/* Top bar */}
               <div className="sticky top-16 z-30 bg-background border-b border-border/50 px-4 md:px-6 py-3 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <SidebarTrigger />
-                  <Breadcrumb>
-                    <BreadcrumbList>
-                      <BreadcrumbItem>
-                        <span className="text-muted-foreground text-sm font-medium">Administration</span>
-                      </BreadcrumbItem>
-                      <BreadcrumbSeparator />
-                      <BreadcrumbItem>
-                        <span className="text-muted-foreground text-sm">Management</span>
-                      </BreadcrumbItem>
-                      <BreadcrumbSeparator />
-                      <BreadcrumbItem>
-                        <BreadcrumbPage className="font-semibold">
-                          {sectionTitle[activeTab] || 'Dashboard'}
-                        </BreadcrumbPage>
-                      </BreadcrumbItem>
-                    </BreadcrumbList>
-                  </Breadcrumb>
+                  <AdminBreadcrumb
+                    activeTab={activeTab}
+                    showForm={showForm}
+                    editingTemplate={Boolean(editingTemplate)}
+                    onNavigateTemplates={navigateToTemplates}
+                  />
                 </div>
                 {activeTab === 'templates' && !showForm && (
                   <Button onClick={() => setShowForm(true)} size="sm" className="gap-2 shrink-0">
@@ -401,7 +378,6 @@ const Admin = () => {
                 {activeTab === 'users' && <UserList />}
                 {activeTab === 'newsletter' && <NewsletterList />}
                 {activeTab === 'settings' && <SettingsPanel />}
-                {activeTab === 'audit' && <AuditLogList />}
                 {activeTab === 'refunds' && (
                   <div className="glass-card p-6 rounded-2xl border border-border/50">
                     <RefundRequestList />

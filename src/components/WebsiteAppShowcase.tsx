@@ -63,7 +63,17 @@ const WebsiteAppShowcase = () => {
               <span className="app-phone-glow" aria-hidden="true" />
               <span className="app-phone-notch" aria-hidden="true" />
               <div className="app-phone-screen">
-                <img src="/android.png" alt={t('showcase.mobileLabel')} loading="lazy" decoding="async" />
+                <picture>
+                  <source srcSet="/android.webp" type="image/webp" />
+                  <img
+                    src="/android.png"
+                    alt={t('showcase.mobileLabel')}
+                    loading="lazy"
+                    decoding="async"
+                    width={1080}
+                    height={2424}
+                  />
+                </picture>
               </div>
             </div>
           </div>

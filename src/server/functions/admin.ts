@@ -1,9 +1,8 @@
 import { createServerFn } from '@tanstack/react-start'
 import { db } from '../db/client'
-import { templates, template_downloads, site_settings, orders, reviews, profiles, user, user_roles, audit_log } from '../db/schema'
+import { templates, template_downloads, site_settings, orders, reviews, profiles, user, user_roles } from '../db/schema'
 import { eq, desc, inArray } from 'drizzle-orm'
 import { requireAdmin, isAdmin, requireUser } from '../admin'
-import { logAudit } from '../audit'
 import { z } from 'zod'
 
 const templateInputSchema = z.object({
@@ -58,7 +57,7 @@ export const adminListTemplates = createServerFn({ method: 'GET' }).handler(asyn
 export const adminSaveTemplate = createServerFn({ method: 'POST' })
   .validator((data: unknown) => templateInputSchema.parse(data))
   .handler(async ({ data }) => {
-    const admin = await requireAdmin()
+    await requireAdmin()
     const shared = {
       title: data.title,
       description: data.description ?? null,
@@ -90,7 +89,6 @@ export const adminSaveTemplate = createServerFn({ method: 'POST' })
             set: { source_file_url: data.source_file_url },
           })
       }
-      await logAudit({ action: 'template.update', entityType: 'template', entityId: data.id, actor: admin, metadata: { title: data.title } })
       return { success: true }
     }
     const [row] = await db
@@ -100,16 +98,14 @@ export const adminSaveTemplate = createServerFn({ method: 'POST' })
     if (data.source_file_url) {
       await db.insert(template_downloads).values({ template_id: row.id, source_file_url: data.source_file_url })
     }
-    await logAudit({ action: 'template.create', entityType: 'template', entityId: row.id, actor: admin, metadata: { title: data.title } })
     return { success: true }
   })
 
 export const adminDeleteTemplate = createServerFn({ method: 'POST' })
   .validator((id: unknown) => idSchema.parse(id))
   .handler(async ({ data: id }) => {
-    const admin = await requireAdmin()
+    await requireAdmin()
     await db.delete(templates).where(eq(templates.id, id))
-    await logAudit({ action: 'template.delete', entityType: 'template', entityId: id, actor: admin })
     return { success: true }
   })
 
@@ -121,18 +117,16 @@ export const adminListOrders = createServerFn({ method: 'GET' }).handler(async (
 export const adminUpdateOrderStatus = createServerFn({ method: 'POST' })
   .validator((v: unknown) => orderStatusSchema.parse(v))
   .handler(async ({ data }) => {
-    const admin = await requireAdmin()
+    await requireAdmin()
     await db.update(orders).set({ status: data.status, updated_at: new Date() }).where(eq(orders.id, data.orderId))
-    await logAudit({ action: 'order.status', entityType: 'order', entityId: data.orderId, actor: admin, metadata: { status: data.status } })
     return { success: true }
   })
 
 export const adminDeleteOrder = createServerFn({ method: 'POST' })
   .validator((id: unknown) => idSchema.parse(id))
   .handler(async ({ data: id }) => {
-    const admin = await requireAdmin()
+    await requireAdmin()
     await db.delete(orders).where(eq(orders.id, id))
-    await logAudit({ action: 'order.delete', entityType: 'order', entityId: id, actor: admin })
     return { success: true }
   })
 
@@ -144,18 +138,16 @@ export const adminListReviews = createServerFn({ method: 'GET' }).handler(async 
 export const adminUpdateReviewStatus = createServerFn({ method: 'POST' })
   .validator((v: unknown) => reviewStatusSchema.parse(v))
   .handler(async ({ data }) => {
-    const admin = await requireAdmin()
+    await requireAdmin()
     await db.update(reviews).set({ status: data.status, updated_at: new Date() }).where(eq(reviews.id, data.id))
-    await logAudit({ action: 'review.status', entityType: 'review', entityId: data.id, actor: admin, metadata: { status: data.status } })
     return { success: true }
   })
 
 export const adminDeleteReview = createServerFn({ method: 'POST' })
   .validator((id: unknown) => idSchema.parse(id))
   .handler(async ({ data: id }) => {
-    const admin = await requireAdmin()
+    await requireAdmin()
     await db.delete(reviews).where(eq(reviews.id, id))
-    await logAudit({ action: 'review.delete', entityType: 'review', entityId: id, actor: admin })
     return { success: true }
   })
 
@@ -178,18 +170,16 @@ export const adminListReviewsWithDetails = createServerFn({ method: 'GET' }).han
 export const adminUpdateReviewsStatus = createServerFn({ method: 'POST' })
   .validator((v: unknown) => bulkReviewStatusSchema.parse(v))
   .handler(async ({ data }) => {
-    const admin = await requireAdmin()
+    await requireAdmin()
     await db.update(reviews).set({ status: data.status, updated_at: new Date() }).where(inArray(reviews.id, data.ids))
-    await logAudit({ action: 'review.bulkStatus', entityType: 'review', entityId: null, actor: admin, metadata: { ids: data.ids, status: data.status } })
     return { success: true }
   })
 
 export const adminDeleteReviews = createServerFn({ method: 'POST' })
   .validator((ids: unknown) => idsSchema.parse(ids))
   .handler(async ({ data: ids }) => {
-    const admin = await requireAdmin()
+    await requireAdmin()
     await db.delete(reviews).where(inArray(reviews.id, ids))
-    await logAudit({ action: 'review.bulkDelete', entityType: 'review', entityId: null, actor: admin, metadata: { ids } })
     return { success: true }
   })
 
@@ -270,12 +260,5 @@ export const adminSetUserRole = createServerFn({ method: 'POST' })
 
     await db.delete(user_roles).where(eq(user_roles.user_id, data.userId))
     await db.insert(user_roles).values({ user_id: data.userId, role: data.role })
-    await logAudit({ action: 'user.role', entityType: 'user', entityId: data.userId, actor: admin, metadata: { role: data.role } })
     return { success: true }
   })
-
-export const adminListAuditLog = createServerFn({ method: 'GET' }).handler(async () => {
-  await requireAdmin()
-  const rows = await db.select().from(audit_log).orderBy(desc(audit_log.created_at)).limit(200)
-  return rows as any
-})

@@ -67,6 +67,9 @@ const CategoryCard = ({ category, index }: { category: typeof categoriesData[0];
                 src={t.image_url || '/placeholder.svg'}
                 alt={t.title}
                 loading="lazy"
+                decoding="async"
+                width={1200}
+                height={900}
                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
             </Link>
           ))}

@@ -83,7 +83,15 @@ export function R2ImageUpload({ value, onChange }: R2ImageUploadProps) {
 
       {value ? (
         <div className="relative w-full h-48 rounded-xl overflow-hidden border border-border/50 group">
-          <img src={value} alt="Preview" className="w-full h-full object-cover" />
+          <img
+            src={value}
+            alt="Uploaded image preview"
+            loading="lazy"
+            decoding="async"
+            width={640}
+            height={480}
+            className="w-full h-full object-cover"
+          />
           <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
             <Button
               type="button"

@@ -94,6 +94,9 @@ const ThemeCard = ({ template, index = 0 }: { template: Template; index?: number
               src={template.image_url}
               alt={template.title}
               loading="lazy"
+              decoding="async"
+              width={1200}
+              height={750}
               onError={() => setImgOk(false)}
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />

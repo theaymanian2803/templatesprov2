@@ -117,6 +117,9 @@ const ShopProductCard = ({ template, query, cardView }: ShopProductCardProps) =>
               src={template.image_url || '/placeholder.svg'}
               alt={template.title}
               loading="lazy"
+              decoding="async"
+              width={1200}
+              height={750}
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
             <span className="absolute top-3 left-3 flex items-center gap-2">
@@ -187,6 +190,9 @@ const ShopProductCard = ({ template, query, cardView }: ShopProductCardProps) =>
             src={template.image_url || '/placeholder.svg'}
             alt={template.title}
             loading="lazy"
+            decoding="async"
+            width={1200}
+            height={750}
             className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         </div>

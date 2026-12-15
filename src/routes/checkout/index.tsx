@@ -462,6 +462,10 @@ const Checkout = () => {
                         <img
                           src={item.image}
                           alt={item.title}
+                          loading="lazy"
+                          decoding="async"
+                          width={64}
+                          height={48}
                           className="w-16 h-12 object-cover rounded-lg"
                         />
                         <div className="flex-1 min-w-0">

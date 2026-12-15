@@ -46,6 +46,10 @@ export const TemplateList = ({ templates, onEdit, onDelete, isDeleting }: Templa
                 <img
                   src={template.image_url}
                   alt={template.title}
+                  loading="lazy"
+                  decoding="async"
+                  width={48}
+                  height={48}
                   className="w-12 h-12 object-cover rounded-lg"
                   onError={(e) => {
                     (e.target as HTMLImageElement).src = "/placeholder.svg";

@@ -3,7 +3,6 @@ import { db } from '../db/client'
 import { landing_sections } from '../db/schema'
 import { eq, asc } from 'drizzle-orm'
 import { requireAdmin } from '../admin'
-import { logAudit } from '../audit'
 import { LANDING_SECTIONS } from '../../lib/landingSections'
 import { z } from 'zod'
 
@@ -53,18 +52,11 @@ const updateSectionSchema = z.object({
 export const adminUpdateLandingSection = createServerFn({ method: 'POST' })
   .validator((v: unknown) => updateSectionSchema.parse(v))
   .handler(async ({ data }) => {
-    const admin = await requireAdmin()
+    await requireAdmin()
     await db
       .update(landing_sections)
       .set({ ...data.updates, updated_at: new Date() })
       .where(eq(landing_sections.id, data.id))
-    await logAudit({
-      action: 'landing.update',
-      entityType: 'landing_section',
-      entityId: data.id,
-      actor: admin,
-      metadata: { fields: Object.keys(data.updates) },
-    })
     return { success: true }
   })
 
@@ -79,7 +71,7 @@ const addSectionSchema = z.object({
 export const adminAddLandingSection = createServerFn({ method: 'POST' })
   .validator((v: unknown) => addSectionSchema.parse(v))
   .handler(async ({ data }) => {
-    const admin = await requireAdmin()
+    await requireAdmin()
     const rows = await db.select({ sort_order: landing_sections.sort_order }).from(landing_sections)
     const nextOrder = rows.reduce((max, r) => Math.max(max, r.sort_order), -1) + 1
     const [row] = await db
@@ -94,20 +86,13 @@ export const adminAddLandingSection = createServerFn({ method: 'POST' })
         config: { ...(data.config ?? {}), type: data.type },
       })
       .returning()
-    await logAudit({
-      action: 'landing.add',
-      entityType: 'landing_section',
-      entityId: row.id,
-      actor: admin,
-      metadata: { type: data.type },
-    })
     return { success: true, id: row.id }
   })
 
 export const adminDeleteLandingSection = createServerFn({ method: 'POST' })
   .validator((v: unknown) => z.object({ id: z.string().min(1) }).parse(v))
   .handler(async ({ data }) => {
-    const admin = await requireAdmin()
+    await requireAdmin()
     const [row] = await db
       .select({ section_key: landing_sections.section_key })
       .from(landing_sections)
@@ -120,13 +105,6 @@ export const adminDeleteLandingSection = createServerFn({ method: 'POST' })
       throw new Error('Built-in sections cannot be deleted — hide them instead')
     }
     await db.delete(landing_sections).where(eq(landing_sections.id, data.id))
-    await logAudit({
-      action: 'landing.delete',
-      entityType: 'landing_section',
-      entityId: data.id,
-      actor: admin,
-      metadata: { sectionKey: row.section_key },
-    })
     return { success: true }
   })
 
@@ -135,7 +113,7 @@ const reorderSchema = z.object({ ids: z.array(z.string().min(1)).min(1) })
 export const adminReorderLandingSections = createServerFn({ method: 'POST' })
   .validator((v: unknown) => reorderSchema.parse(v))
   .handler(async ({ data }) => {
-    const admin = await requireAdmin()
+    await requireAdmin()
     await Promise.all(
       data.ids.map((id, index) =>
         db
@@ -144,12 +122,5 @@ export const adminReorderLandingSections = createServerFn({ method: 'POST' })
           .where(eq(landing_sections.id, id)),
       ),
     )
-    await logAudit({
-      action: 'landing.reorder',
-      entityType: 'landing_section',
-      entityId: null,
-      actor: admin,
-      metadata: { ids: data.ids },
-    })
     return { success: true }
   })

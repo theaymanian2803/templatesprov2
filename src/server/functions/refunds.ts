@@ -3,7 +3,6 @@ import { db } from '../db/client'
 import { refund_requests, orders } from '../db/schema'
 import { eq, and, desc, inArray } from 'drizzle-orm'
 import { requireAdmin, requireUser, isAdmin } from '../admin'
-import { logAudit } from '../audit'
 import { refundPayPalOrder } from './paypal'
 import { z } from 'zod'
 
@@ -60,7 +59,7 @@ export const updateRefundRequest = createServerFn({ method: 'POST' })
       .parse(v),
   )
   .handler(async ({ data }) => {
-    const admin = await requireAdmin()
+    await requireAdmin()
 
     // When approving, actually refund the money via PayPal and mark the order
     // refunded before recording the decision. If the PayPal refund fails we
@@ -84,7 +83,6 @@ export const updateRefundRequest = createServerFn({ method: 'POST' })
       .update(refund_requests)
       .set({ status: data.status, admin_notes: data.adminNotes ?? null, updated_at: new Date() })
       .where(eq(refund_requests.id, data.id))
-    await logAudit({ action: 'refund.status', entityType: 'refund', entityId: data.id, actor: admin, metadata: { status: data.status } })
     return { success: true }
   })
 
@@ -109,8 +107,7 @@ export const adminListRefundRequestsWithDetails = createServerFn({ method: 'GET'
 export const adminDeleteRefundRequest = createServerFn({ method: 'POST' })
   .validator((v: unknown) => idSchema.parse(v))
   .handler(async ({ data: id }) => {
-    const admin = await requireAdmin()
+    await requireAdmin()
     await db.delete(refund_requests).where(eq(refund_requests.id, id))
-    await logAudit({ action: 'refund.delete', entityType: 'refund', entityId: id, actor: admin })
     return { success: true }
   })

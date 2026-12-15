@@ -8,7 +8,6 @@ import {
   LayoutDashboard,
   Download,
   Users,
-  History,
   Mail,
   Settings,
   PanelsTopLeft,
@@ -38,7 +37,6 @@ const managementItems = [
   { title: "Users", value: "users", icon: Users },
   { title: "Newsletter", value: "newsletter", icon: Mail },
   { title: "Settings", value: "settings", icon: Settings },
-  { title: "Audit log", value: "audit", icon: History },
 ];
 
 interface AdminSidebarProps {

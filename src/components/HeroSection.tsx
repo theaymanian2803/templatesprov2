@@ -183,10 +183,12 @@ const HeroSection = ({ overrides }: { overrides?: HeroOverrides } = {}) => {
                   ) : (
                     <img
                       src={webImage}
-                      alt=""
+                      alt="Website template preview"
                       loading="eager"
                       decoding="async"
-                      {...({ fetchpriority: 'high' } as Record<string, string>)}
+                      fetchPriority="high"
+                      width={1440}
+                      height={900}
                       draggable={false}
                       onError={() => setFailedImgs((prev) => ({ ...prev, web: true }))}
                     />
@@ -200,15 +202,23 @@ const HeroSection = ({ overrides }: { overrides?: HeroOverrides } = {}) => {
                   {failedImgs['phone'] ? (
                     <span className="phone-fallback" />
                   ) : (
-                    <img
-                      className="phone-screen-img"
-                      src={phoneImage}
-                      alt=""
-                      loading="eager"
-                      decoding="async"
-                      draggable={false}
-                      onError={() => setFailedImgs((prev) => ({ ...prev, phone: true }))}
-                    />
+                    <picture>
+                      {phoneImage === '/android.png' && (
+                        <source srcSet="/android.webp" type="image/webp" />
+                      )}
+                      <img
+                        className="phone-screen-img"
+                        src={phoneImage}
+                        alt="Android app preview"
+                        loading="eager"
+                        decoding="async"
+                        fetchPriority="high"
+                        width={1080}
+                        height={2424}
+                        draggable={false}
+                        onError={() => setFailedImgs((prev) => ({ ...prev, phone: true }))}
+                      />
+                    </picture>
                   )}
                 </div>
               </div>

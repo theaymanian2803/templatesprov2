@@ -3,7 +3,6 @@ import { db } from '../db/client'
 import { coupons } from '../db/schema'
 import { eq, desc } from 'drizzle-orm'
 import { requireAdmin } from '../admin'
-import { logAudit } from '../audit'
 import { z } from 'zod'
 
 export const listCoupons = createServerFn({ method: 'GET' }).handler(async () => {
@@ -26,7 +25,7 @@ export const createCoupon = createServerFn({ method: 'POST' })
       .parse(v),
   )
   .handler(async ({ data }) => {
-    const admin = await requireAdmin()
+    await requireAdmin()
     const [row] = await db
       .insert(coupons)
       .values({
@@ -39,25 +38,22 @@ export const createCoupon = createServerFn({ method: 'POST' })
         expires_at: data.expires_at ? new Date(data.expires_at) : null,
       })
       .returning()
-    await logAudit({ action: 'coupon.create', entityType: 'coupon', entityId: row.id, actor: admin, metadata: { code: row.code } })
     return row
   })
 
 export const deleteCoupon = createServerFn({ method: 'POST' })
   .validator((v: unknown) => z.string().min(1).parse(v))
   .handler(async ({ data: id }) => {
-    const admin = await requireAdmin()
+    await requireAdmin()
     await db.delete(coupons).where(eq(coupons.id, id))
-    await logAudit({ action: 'coupon.delete', entityType: 'coupon', entityId: id, actor: admin })
     return { success: true }
   })
 
 export const toggleCoupon = createServerFn({ method: 'POST' })
   .validator((v: unknown) => z.object({ id: z.string().min(1), is_active: z.boolean() }).parse(v))
   .handler(async ({ data }) => {
-    const admin = await requireAdmin()
+    await requireAdmin()
     await db.update(coupons).set({ is_active: data.is_active }).where(eq(coupons.id, data.id))
-    await logAudit({ action: 'coupon.toggle', entityType: 'coupon', entityId: data.id, actor: admin, metadata: { is_active: data.is_active } })
     return { success: true }
   })
 

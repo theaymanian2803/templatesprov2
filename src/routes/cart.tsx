@@ -50,6 +50,10 @@ const Cart = () => {
                       <img
                         src={item.image}
                         alt={item.title}
+                        loading="lazy"
+                        decoding="async"
+                        width={128}
+                        height={96}
                         className="w-32 h-24 object-cover rounded-lg"
                       />
                     </Link>

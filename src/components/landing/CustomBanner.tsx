@@ -28,7 +28,11 @@ const CustomBanner = ({ section }: CustomBannerProps) => {
         {section.image_url && (
           <img
             src={section.image_url}
-            alt={section.title}
+            alt={section.title || t('landing.customBannerImageAlt', { defaultValue: 'Custom banner background' })}
+            loading="lazy"
+            decoding="async"
+            width={1920}
+            height={1080}
             className="absolute inset-0 w-full h-full object-cover"
           />
         )}
