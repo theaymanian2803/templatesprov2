@@ -7,6 +7,7 @@ import HeroSection from '@/components/HeroSection'
 import Navbar from '@/components/Navbar'
 import PricingSection from '@/components/PricingSection'
 import PromoBanner from '@/components/PromoBanner'
+import RealEstateThemes from '@/components/RealEstateThemes'
 import ReviewsSection from '@/components/ReviewsSection'
 import SpaThemes from '@/components/SpaThemes'
 import TemplatesSection from '@/components/TemplatesSection'
@@ -36,6 +37,7 @@ const BUILT_IN: Record<string, ComponentType> = {
   deployment: DeploymentSection,
   reviews: ReviewsSection,
   spa: SpaThemes,
+  realestate: RealEstateThemes,
 }
 
 const renderSection = (section: LandingSection) => {

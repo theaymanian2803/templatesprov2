@@ -245,6 +245,14 @@ export default {
       'Des templates calmes et élégants pour les entreprises de bien-être, de beauté et de spa — avec un code propre qui vous appartient.',
     viewAll: 'Voir tous les thèmes spa',
   },
+  realestate: {
+    badge: 'Catégorie immobilier',
+    title1: 'Immobilier',
+    title2: '& agences',
+    subtitle:
+      'Des templates élégants pour les agences, annonces et projets immobiliers — avec un code propre qui vous appartient.',
+    viewAll: 'Voir tous les thèmes immobilier',
+  },
   reviews: {
     badge: 'Ce que disent les acheteurs',
     title1: 'Approuvé par des',

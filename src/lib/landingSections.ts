@@ -22,6 +22,7 @@ export const LANDING_SECTIONS: LandingSectionDefinition[] = [
   { key: 'deployment', label: 'How deployment works' },
   { key: 'reviews', label: 'Reviews' },
   { key: 'spa', label: 'Spa & wellness' },
+  { key: 'realestate', label: 'Real estate' },
 ]
 
 export const LANDING_SECTION_KEYS = LANDING_SECTIONS.map((s) => s.key)

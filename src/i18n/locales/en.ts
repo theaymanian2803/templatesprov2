@@ -245,6 +245,14 @@ export default {
       'Calm, elegant templates for wellness, beauty, and spa businesses — with clean code you own.',
     viewAll: 'View all spa themes',
   },
+  realestate: {
+    badge: 'Real estate category',
+    title1: 'Real',
+    title2: 'Estate',
+    subtitle:
+      'Property, agency, and listing templates for real estate businesses — with clean code you own.',
+    viewAll: 'View all real estate themes',
+  },
   reviews: {
     badge: 'What buyers say',
     title1: 'Trusted by',
