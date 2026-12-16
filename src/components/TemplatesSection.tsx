@@ -4,7 +4,7 @@ import { Link } from '@/lib/router'
 import { useTranslation } from 'react-i18next'
 import { useTemplates, useCategories } from '@/hooks/useTemplates'
 import ThemeCard, { ThemeCardSkeleton } from '@/components/ThemeCard'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight } from '@/components/ui/icons'
 
 const TemplatesSection = () => {
   const { data: categories } = useCategories()

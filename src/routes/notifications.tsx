@@ -10,7 +10,7 @@ import {
   useMarkNotificationRead,
   useMyNotifications,
 } from '@/hooks/useNotifications'
-import { Bell, Crown, Package, Rocket } from 'lucide-react'
+import { Bell, Crown, Package, Rocket } from '@/components/ui/icons'
 import { format } from 'date-fns'
 import { useTranslation } from 'react-i18next'
 import { Link } from '@/lib/router'

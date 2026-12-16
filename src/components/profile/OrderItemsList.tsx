@@ -4,7 +4,7 @@ import { useToast } from '@/hooks/use-toast'
 import { getOrderItemsWithDownloads } from '@/server/functions/dashboard'
 import { getDirectDownloadUrl } from '@/lib/utils'
 import { useQuery } from '@tanstack/react-query'
-import { Download, FileArchive, Loader2 } from 'lucide-react'
+import { Download, FileArchive, Loader2 } from '@/components/ui/icons'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 

@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { AlertTriangle, RotateCcw, Home } from 'lucide-react'
+import { AlertTriangle, RotateCcw, Home } from '@/components/ui/icons'
 import { useTranslation } from 'react-i18next'
 import { Link } from '@/lib/router'
 import { Button } from '@/components/ui/button'

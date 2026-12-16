@@ -34,7 +34,7 @@ import { Template, useAdminTemplates } from '@/hooks/useTemplates'
 import { adminSaveTemplate, adminDeleteTemplate } from '@/server/functions/admin'
 import { getOrderWithItems } from '@/server/functions/orders'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { DollarSign, Loader2, MonitorSmartphone, Package, Plus, Search, ShieldAlert } from 'lucide-react'
+import { DollarSign, Loader2, MonitorSmartphone, Package, Plus, Search, ShieldAlert } from '@/components/ui/icons'
 import { useEffect, useState } from 'react'
 import { useNavigate } from '@/lib/router'
 

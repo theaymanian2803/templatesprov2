@@ -1,7 +1,7 @@
 import { Link } from "@/lib/router";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { HelpCircle, MessageCircle, FileText } from "lucide-react";
+import { HelpCircle, MessageCircle, FileText } from '@/components/ui/icons';
 import { useTranslation } from "react-i18next";
 
 const SupportCard = () => {

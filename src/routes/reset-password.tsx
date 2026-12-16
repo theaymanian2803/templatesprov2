@@ -9,7 +9,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Lock, ArrowRight, Loader2, CheckCircle, Eye, EyeOff } from "lucide-react";
+import { Lock, ArrowRight, Loader2, CheckCircle, Eye, EyeOff } from '@/components/ui/icons';
 import { z } from "zod";
 
 const ResetPassword = () => {

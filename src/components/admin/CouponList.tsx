@@ -31,7 +31,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { Plus, Trash2, Loader2, Tag } from "lucide-react";
+import { Plus, Trash2, Loader2, Tag } from '@/components/ui/icons';
 import { useToast } from "@/hooks/use-toast";
 import { format } from "date-fns";
 

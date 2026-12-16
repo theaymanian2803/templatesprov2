@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { ArrowRight, BadgeCheck, Download, Loader2, ShoppingBag } from 'lucide-react'
+import { ArrowRight, BadgeCheck, Download, Loader2, ShoppingBag } from '@/components/ui/icons'
 import { Button } from '@/components/ui/button'
 import { Link } from '@/lib/router'
 import { formatPrice } from '@/lib/format'

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { ArrowRight, MonitorSmartphone } from 'lucide-react'
+import { ArrowRight, MonitorSmartphone } from '@/components/ui/icons'
 import { Link } from '@/lib/router'
 
 const WEBSITE_PREVIEW_URL = 'https://animalsfoodprotemplates.unccode.site/'

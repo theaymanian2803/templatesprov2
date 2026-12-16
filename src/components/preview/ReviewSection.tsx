@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Star, Trash2, MessageSquare, Clock } from "lucide-react";
+import { Star, Trash2, MessageSquare, Clock } from '@/components/ui/icons';
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -49,9 +49,10 @@ const StarRating = ({
           onClick={() => onRate?.(star)}
         >
           <Star
+            weight={star <= (hover || rating) ? "fill" : "duotone"}
             className={`${size} transition-colors ${
               star <= (hover || rating)
-                ? "fill-yellow-400 text-yellow-400"
+                ? "text-yellow-400"
                 : "text-muted-foreground/30"
             }`}
           />

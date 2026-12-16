@@ -38,7 +38,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog'
 import { R2ImageUpload } from '@/components/admin/R2ImageUpload'
-import { ArrowDown, ArrowUp, Eye, EyeOff, LayoutDashboard, Loader2, Pencil, Plus, Save, Trash2 } from 'lucide-react'
+import { ArrowDown, ArrowUp, Eye, EyeOff, LayoutDashboard, Loader2, Pencil, Plus, Save, Trash2 } from '@/components/ui/icons'
 import {
   ADDABLE_SECTION_TYPES,
   LANDING_SECTION_KEYS,

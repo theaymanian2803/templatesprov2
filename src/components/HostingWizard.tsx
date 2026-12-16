@@ -21,7 +21,7 @@ import {
   Upload,
   Crown,
   MessageCircle,
-} from "lucide-react";
+} from '@/components/ui/icons';
 import { useToast } from "@/hooks/use-toast";
 import { useTranslation } from "react-i18next";
 import { WHATSAPP_NUMBER } from "@/lib/site";

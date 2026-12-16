@@ -27,7 +27,7 @@ import {
   Crown,
   Check,
   MessageCircle,
-} from "lucide-react";
+} from '@/components/ui/icons';
 import { useTranslation } from "react-i18next";
 
 declare global {

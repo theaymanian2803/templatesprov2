@@ -3,7 +3,7 @@ import { listContacts, markContactRead, deleteContact } from "@/server/functions
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, Trash2, Mail, MailOpen, Eye } from "lucide-react";
+import { Loader2, Trash2, Mail, MailOpen, Eye } from '@/components/ui/icons';
 import {
   Table,
   TableBody,

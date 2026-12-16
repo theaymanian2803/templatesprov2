@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Check, ChevronDown, Globe } from 'lucide-react'
+import { Check, ChevronDown, Globe } from '@/components/ui/icons'
 import { setLanguage, type Lang } from '@/i18n'
 import {
   DropdownMenu,

@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Switch } from '@/components/ui/switch'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Loader2, Save, Server } from 'lucide-react'
+import { Loader2, Save, Server } from '@/components/ui/icons'
 
 interface HostingPlatformsSetting {
   pro_service?: { enabled?: boolean; price?: number }

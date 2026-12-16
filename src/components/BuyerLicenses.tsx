@@ -6,7 +6,7 @@ import { useMyLicenses, useMyPendingLicenses } from '@/hooks/useLicenses'
 import { claimMyLicenses } from '@/server/functions/licenses'
 import { useQueryClient } from '@tanstack/react-query'
 import { useAuth } from '@/contexts/AuthContext'
-import { KeyRound, Copy, Loader2, RefreshCw } from 'lucide-react'
+import { KeyRound, Copy, Loader2, RefreshCw } from '@/components/ui/icons'
 import { useTranslation } from 'react-i18next'
 
 const BuyerLicenses = () => {

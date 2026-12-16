@@ -11,7 +11,7 @@ import {
   Mail,
   Settings,
   PanelsTopLeft,
-} from "lucide-react";
+} from '@/components/ui/icons';
 import {
   Sidebar,
   SidebarContent,

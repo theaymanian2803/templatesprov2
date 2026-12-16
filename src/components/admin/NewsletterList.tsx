@@ -23,7 +23,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog'
-import { Loader2, Search, Trash2, Mail } from 'lucide-react'
+import { Loader2, Search, Trash2, Mail } from '@/components/ui/icons'
 import { format } from 'date-fns'
 
 interface Subscriber {

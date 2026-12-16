@@ -16,7 +16,7 @@ import {
 } from '@/components/ui/pagination'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Template, useSearchCatalog } from '@/hooks/useTemplates'
-import { Filter, LayoutGrid, List, Search, SlidersHorizontal, X } from 'lucide-react'
+import { Filter, LayoutGrid, List, Search, SlidersHorizontal, X } from '@/components/ui/icons'
 import { useTranslation } from 'react-i18next'
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from '@/lib/router'

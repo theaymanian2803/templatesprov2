@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ChevronDown, ChevronUp, ExternalLink, Loader2, X } from 'lucide-react'
+import { ChevronDown, ChevronUp, ExternalLink, Loader2, X } from '@/components/ui/icons'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 

@@ -7,7 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { submitContact } from "@/server/functions/contact";
-import { Loader2, Send } from "lucide-react";
+import { Loader2, Send } from '@/components/ui/icons';
 import { z } from "zod";
 
 interface ContactModalProps {

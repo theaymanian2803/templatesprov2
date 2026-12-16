@@ -1,4 +1,4 @@
-import { Check, Sparkles } from "lucide-react";
+import { Check, Sparkles } from '@/components/ui/icons';
 import { useTranslation } from "react-i18next";
 
 interface TemplateFeaturesProps {

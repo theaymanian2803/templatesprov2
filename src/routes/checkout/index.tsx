@@ -20,7 +20,7 @@ import {
   ShieldCheck,
   Tag,
   X,
-} from 'lucide-react'
+} from '@/components/ui/icons'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from '@/lib/router'
 import { useQueryClient } from '@tanstack/react-query'

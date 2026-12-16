@@ -31,7 +31,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog'
-import { Loader2, Search, Users } from 'lucide-react'
+import { Loader2, Search, Users } from '@/components/ui/icons'
 import { format } from 'date-fns'
 
 type Role = 'admin' | 'moderator' | 'user'

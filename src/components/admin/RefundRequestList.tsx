@@ -30,7 +30,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Search, Loader2, Eye, CheckCircle2, XCircle, Clock, Trash2 } from "lucide-react";
+import { Search, Loader2, Eye, CheckCircle2, XCircle, Clock, Trash2 } from '@/components/ui/icons';
 import { format } from "date-fns";
 import {
   AlertDialog,

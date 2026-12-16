@@ -1,6 +1,6 @@
 import { useState, useCallback, forwardRef, type ComponentPropsWithoutRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { MessageCircle, X } from "lucide-react";
+import { MessageCircle, X } from '@/components/ui/icons';
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
 import { WHATSAPP_NUMBER } from "@/lib/site";

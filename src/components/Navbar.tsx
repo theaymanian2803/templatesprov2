@@ -47,7 +47,7 @@ import {
   Settings,
   User,
   X,
-} from 'lucide-react'
+} from '@/components/ui/icons'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from '@/lib/router'
 import { useTranslation } from 'react-i18next'

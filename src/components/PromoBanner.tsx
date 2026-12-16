@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { ArrowRight, Check } from 'lucide-react'
+import { ArrowRight, Check } from '@/components/ui/icons'
 import { useNavigate } from '@/lib/router'
 import { useTranslation } from 'react-i18next'
 import { useCart } from '@/contexts/CartContext'

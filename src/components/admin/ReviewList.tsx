@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { adminListReviewsWithDetails, adminUpdateReviewsStatus, adminDeleteReviews } from "@/server/functions/admin";
 import { useToast } from "@/hooks/use-toast";
-import { Star, Trash2, Search, Loader2, CheckCircle, XCircle, Clock } from "lucide-react";
+import { Star, Trash2, Search, Loader2, CheckCircle, XCircle, Clock } from '@/components/ui/icons';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -292,7 +292,11 @@ export const ReviewList = () => {
                     <TableCell>
                       <div className="flex gap-0.5">
                         {[1, 2, 3, 4, 5].map((s) => (
-                          <Star key={s} className={`w-3.5 h-3.5 ${s <= review.rating ? "fill-yellow-400 text-yellow-400" : "text-muted-foreground/30"}`} />
+                          <Star
+                            key={s}
+                            weight={s <= review.rating ? "fill" : "duotone"}
+                            className={`w-3.5 h-3.5 ${s <= review.rating ? "text-yellow-400" : "text-muted-foreground/30"}`}
+                          />
                         ))}
                       </div>
                     </TableCell>

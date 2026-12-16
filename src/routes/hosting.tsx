@@ -10,7 +10,7 @@ import {
   Rocket,
   Server,
   ShieldCheck,
-} from 'lucide-react'
+} from '@/components/ui/icons'
 
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'

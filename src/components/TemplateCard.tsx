@@ -1,5 +1,5 @@
 import { useCart } from '@/contexts/CartContext'
-import { ArrowRight, Download, ShoppingCart, Star } from 'lucide-react'
+import { ArrowRight, Download, ShoppingCart, Star } from '@/components/ui/icons'
 import { toast } from 'sonner'
 import { Link, useNavigate } from '@/lib/router'
 import { useTranslation } from 'react-i18next'
@@ -169,7 +169,7 @@ const TemplateCard = ({
           <div className="flex items-center justify-between mt-3 pt-3 border-t border-border/50">
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
               <span className="flex items-center gap-1 font-semibold text-foreground">
-                <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                <Star weight="fill" className="w-3.5 h-3.5 text-amber-400" />
                 {displayRating.toFixed(1)}
               </span>
               <span className="text-border">·</span>

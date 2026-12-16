@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Twitter, Instagram, Linkedin, Github, Youtube, Mail, Loader2 } from 'lucide-react'
+import { Twitter, Instagram, Linkedin, Github, Youtube, Mail, Loader2 } from '@/components/ui/icons'
 import { Link } from '@/lib/router'
 import { useTranslation } from 'react-i18next'
 import { useToast } from '@/hooks/use-toast'

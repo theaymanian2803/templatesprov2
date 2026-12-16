@@ -4,7 +4,7 @@ import type { Order } from "@/hooks/useOrders";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ShoppingBag, Package, ChevronDown, ChevronUp } from "lucide-react";
+import { ShoppingBag, Package, ChevronDown, ChevronUp } from '@/components/ui/icons';
 import RefundButton from "./RefundButton";
 import { format } from "date-fns";
 import OrderItemsList from "./OrderItemsList";

@@ -16,7 +16,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Heart, Search, ArrowUpDown, Filter, Loader2 } from "lucide-react";
+import { Heart, Search, ArrowUpDown, Filter, Loader2 } from '@/components/ui/icons';
 import { useTranslation } from "react-i18next";
 
 type SortOption = "newest" | "price-low" | "price-high" | "rating" | "popular";

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowRight, ShoppingCart, Star } from 'lucide-react'
+import { ArrowRight, ShoppingCart, Star } from '@/components/ui/icons'
 import { Link, useNavigate } from '@/lib/router'
 import { toast } from 'sonner'
 import { useTranslation } from 'react-i18next'
@@ -127,11 +127,12 @@ const ThemeCard = ({ template, index = 0 }: { template: Template; index?: number
               {Array.from({ length: 5 }).map((_, s) => (
                 <Star
                   key={s}
+                  weight={s < rating ? 'fill' : 'duotone'}
                   className={`w-3 h-3 ${
                     s < Math.floor(rating)
-                      ? 'fill-[#e85a2d] text-[#e85a2d]'
+                      ? 'text-[#e85a2d]'
                       : rating % 1 !== 0 && s === Math.floor(rating)
-                      ? 'fill-[#e85a2d]/50 text-[#e85a2d]'
+                      ? 'text-[#e85a2d]/50'
                       : 'text-[#EAEAEA]'
                   }`}
                 />

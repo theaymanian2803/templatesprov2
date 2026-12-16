@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowRight, Building2 } from 'lucide-react'
+import { ArrowRight, Building2 } from '@/components/ui/icons'
 import { Link } from '@/lib/router'
 import { useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'

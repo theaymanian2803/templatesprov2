@@ -8,7 +8,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
-import { MessageCircle, HelpCircle, FileText, Shield, CreditCard, Headphones } from "lucide-react";
+import { MessageCircle, HelpCircle, FileText, Shield, CreditCard, Headphones } from '@/components/ui/icons';
 import { Link } from "@/lib/router";
 import { useTranslation } from "react-i18next";
 import { seoHead } from "@/lib/site";

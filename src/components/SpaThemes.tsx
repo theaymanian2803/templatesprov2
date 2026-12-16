@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { ArrowRight, Sparkles } from 'lucide-react'
+import { ArrowRight, Sparkles } from '@/components/ui/icons'
 import { Link } from '@/lib/router'
 import { useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'

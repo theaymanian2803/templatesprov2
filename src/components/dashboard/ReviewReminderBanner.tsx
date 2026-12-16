@@ -1,7 +1,7 @@
 import { Link } from "@/lib/router";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Star, ArrowRight } from "lucide-react";
+import { Star, ArrowRight } from '@/components/ui/icons';
 import { useTranslation } from "react-i18next";
 import type { PurchasedTemplate } from "@/hooks/useDashboard";
 

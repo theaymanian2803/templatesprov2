@@ -1,6 +1,6 @@
 import { Link } from '@/lib/router'
 import { motion } from 'framer-motion'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight } from '@/components/ui/icons'
 import { useTranslation } from 'react-i18next'
 import { useTemplates } from '@/hooks/useTemplates'
 

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Star, Quote, MapPin } from 'lucide-react'
+import { Star, Quote, MapPin } from '@/components/ui/icons'
 import { useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
 import { listTemplates } from '@/server/functions/templates'
@@ -251,11 +251,12 @@ const ReviewsSection = () => {
                       {Array.from({ length: 5 }).map((_, s) => (
                         <Star
                           key={s}
+                          weight={s < review.rating ? 'fill' : 'duotone'}
                           className={`w-4 h-4 ${
                             s < Math.floor(review.rating)
-                              ? 'fill-[#e85a2d] text-[#e85a2d]'
+                              ? 'text-[#e85a2d]'
                               : review.rating % 1 !== 0 && s === Math.floor(review.rating)
-                              ? 'fill-[#e85a2d]/50 text-[#e85a2d]'
+                              ? 'text-[#e85a2d]/50'
                               : 'text-[#EAEAEA]'
                           }`}
                         />
@@ -286,9 +287,10 @@ const ReviewsSection = () => {
                             {Array.from({ length: 5 }).map((_, s) => (
                               <Star
                                 key={s}
+                                weight={s < review.rating ? 'fill' : 'duotone'}
                                 className={`w-2.5 h-2.5 ${
                                   s < Math.floor(review.rating)
-                                    ? 'fill-[#e85a2d] text-[#e85a2d]'
+                                    ? 'text-[#e85a2d]'
                                     : 'text-[#EAEAEA]'
                                 }`}
                               />

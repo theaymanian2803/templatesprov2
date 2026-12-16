@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button'
 import { useToast } from '@/hooks/use-toast'
 import { getR2UploadUrl } from '@/server/functions/r2'
-import { CheckCircle2, ExternalLink, Loader2, UploadCloud, X } from 'lucide-react'
+import { CheckCircle2, ExternalLink, Loader2, UploadCloud, X } from '@/components/ui/icons'
 import { useRef, useState } from 'react'
 
 interface R2FileUploadProps {

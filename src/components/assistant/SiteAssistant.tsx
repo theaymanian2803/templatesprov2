@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Bot, Loader2, Send, Sparkles, X } from 'lucide-react'
+import { Bot, Loader2, Send, Sparkles, X } from '@/components/ui/icons'
 
 import type { ChatTurn } from '@/lib/chat'
 

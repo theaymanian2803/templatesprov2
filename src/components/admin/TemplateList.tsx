@@ -2,7 +2,7 @@ import { Template } from "@/hooks/useTemplates";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { Edit, Trash2, Star, ExternalLink } from "lucide-react";
+import { Edit, Trash2, Star, ExternalLink } from '@/components/ui/icons';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -85,7 +85,7 @@ export const TemplateList = ({ templates, onEdit, onDelete, isDeleting }: Templa
               <TableCell className="text-center">{template.download_count ?? 0}</TableCell>
               <TableCell className="text-center">
                 <span className="inline-flex items-center gap-1">
-                  <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                  <Star weight="fill" className="w-4 h-4 text-yellow-400" />
                   {template.rating.toFixed(1)}
                 </span>
               </TableCell>

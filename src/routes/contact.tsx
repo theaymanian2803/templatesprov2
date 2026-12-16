@@ -23,7 +23,7 @@ import {
   MessageSquare,
   Phone,
   Send,
-} from 'lucide-react'
+} from '@/components/ui/icons'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from '@/lib/router'

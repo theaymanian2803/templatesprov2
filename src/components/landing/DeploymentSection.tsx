@@ -10,7 +10,7 @@ import {
   ListOrdered,
   Rocket,
   Server,
-} from 'lucide-react'
+} from '@/components/ui/icons'
 import { Button } from '@/components/ui/button'
 import { Link } from '@/lib/router'
 import { getSetupAvailability } from '@/server/functions/setup-availability'

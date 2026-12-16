@@ -1,6 +1,6 @@
 import { topTemplates } from '@/data/topTemplates'
 import { useTemplates } from '@/hooks/useTemplates'
-import { ArrowRight, Search, Sparkles } from 'lucide-react'
+import { ArrowRight, Search, Sparkles } from '@/components/ui/icons'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from '@/lib/router'

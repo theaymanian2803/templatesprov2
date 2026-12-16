@@ -21,11 +21,18 @@ Restrained. A warm off-white ground carries the page. The orange accent appears 
 
 ## Typography
 
-- Display (h1–h2, hero, section titles): **Playfair Display**, serif — editorial and refined. Headings are balanced (`text-wrap: balance`).
-- Body / UI: Inter (incumbent system), with `text-wrap: pretty` on paragraphs.
-- h3–h6 stay in Inter for a clean interface voice.
-- Arabic uses Amiri (display) and Cairo (body).
-- Never use mono for display in this world; the tech-neon default is the rut.
+- Display (h1–h2, hero, section titles): **Bricolage Grotesque** — a contemporary grotesque with optical size and width axes. Set at weight 700, balanced (`text-wrap: balance`), tracked tight (`-0.025em`; hero `-0.032em`). It gives the marketplace a studio voice instead of the editorial-serif default.
+- Body / UI: **Hanken Grotesk**, humanist sans — open apertures and a warmer tone than Inter, still clean at 14–16px. `text-wrap: pretty` on paragraphs, 1.55 line height on the base.
+- Numbers, URLs and code-adjacent labels: **JetBrains Mono** (`font-mono`).
+- h3–h6 stay in Hanken Grotesk for a clean interface voice.
+- The hero's second line is Hanken Grotesk italic in the accent orange.
+- Arabic uses Amiri (display) and Cairo (body), unchanged.
+- Never use mono for display in this world.
+
+## Icons
+
+- One family: **Phosphor Icons** (`@phosphor-icons/react`), drawn as `duotone` by default so an icon reads as an outline with a soft fill rather than a thin stroke.
+- Exported through `src/components/ui/icons.tsx` under the names the app already uses. Call sites can override the weight (`weight="fill"` for an earned star, favourite heart, or selected dot).
 
 ## Layout devices
 

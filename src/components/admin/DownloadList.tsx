@@ -4,7 +4,7 @@ import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { Download, Inbox } from 'lucide-react'
+import { Download, Inbox } from '@/components/ui/icons'
 
 const formatDate = (value: string | number | Date) => {
   try {

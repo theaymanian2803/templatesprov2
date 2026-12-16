@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Check, Crown } from "lucide-react";
+import { Check, Crown } from '@/components/ui/icons';
 import { useCart } from "@/contexts/CartContext";
 import { useNavigate } from "@/lib/router";
 import { ALL_ACCESS_PRICE } from "@/hooks/useAllAccessPass";

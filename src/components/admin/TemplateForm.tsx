@@ -6,7 +6,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { Template } from '@/hooks/useTemplates'
 import { adminFeatureRows, adminFeaturesText } from '@/lib/adminFeatures'
 import { adminGetTemplateDownloadUrl } from '@/server/functions/admin'
-import { Loader2, Plus, X } from 'lucide-react'
+import { Loader2, Plus, X } from '@/components/ui/icons'
 import { useEffect, useState } from 'react'
 import { z } from 'zod'
 

@@ -6,7 +6,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
-import { Loader2, RotateCcw, CheckCircle2, Clock, XCircle } from "lucide-react";
+import { Loader2, RotateCcw, CheckCircle2, Clock, XCircle } from '@/components/ui/icons';
 import { useTranslation } from "react-i18next";
 import {
   Dialog,

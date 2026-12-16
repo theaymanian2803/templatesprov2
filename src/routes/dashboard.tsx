@@ -23,7 +23,7 @@ import {
   Clock,
   MessageSquare,
   Rocket,
-} from "lucide-react";
+} from '@/components/ui/icons';
 import TemplateCard from "@/components/TemplateCard";
 import ReviewReminderBanner from "@/components/dashboard/ReviewReminderBanner";
 import HostingWizard from "@/components/HostingWizard";
