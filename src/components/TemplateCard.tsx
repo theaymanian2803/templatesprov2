@@ -126,14 +126,14 @@ const TemplateCard = ({
           <div className="absolute inset-0 bg-foreground/55 opacity-0 group-hover:opacity-100 transition-opacity duration-300 hidden sm:flex items-center justify-center gap-3 backdrop-blur-[2px]">
             <button
               onClick={handleReadMore}
-              className="inline-flex items-center gap-2 px-4 h-10 rounded-lg bg-background text-foreground text-sm font-semibold shadow-md hover:bg-primary hover:text-primary-foreground active:scale-95 transition-all">
+              className="btn-brand inline-flex items-center gap-2 px-4 h-10 rounded-lg text-sm font-semibold active:scale-95">
               <ArrowRight className="w-4 h-4" />
               {t('card.readMore')}
             </button>
             <button
               onClick={handleAddToCart}
               aria-label={isInCart(id) ? t('card.inCart') : t('card.addToCart')}
-              className="w-10 h-10 rounded-lg bg-primary text-primary-foreground flex items-center justify-center shadow-md hover:bg-primary/90 active:scale-95 transition-all">
+              className="btn-brand w-10 h-10 rounded-lg flex items-center justify-center active:scale-95">
               <ShoppingCart className="w-4 h-4" />
             </button>
           </div>
@@ -188,14 +188,14 @@ const TemplateCard = ({
           <div className="flex sm:hidden items-center gap-2 mt-3">
             <button
               onClick={handleReadMore}
-              className="inline-flex flex-1 items-center justify-center gap-2 h-10 rounded-lg border border-border/70 text-sm font-semibold text-foreground hover:bg-primary hover:text-primary-foreground active:scale-95 transition-all">
+              className="btn-brand-outline inline-flex flex-1 items-center justify-center gap-2 h-10 rounded-lg text-sm font-semibold active:scale-95">
               <ArrowRight className="w-4 h-4" />
               {t('card.readMore')}
             </button>
             <button
               onClick={handleAddToCart}
               aria-label={isInCart(id) ? t('card.inCart') : t('card.addToCart')}
-              className="w-10 h-10 rounded-lg bg-primary text-primary-foreground flex items-center justify-center active:scale-95 transition-all">
+              className="btn-brand w-10 h-10 rounded-lg flex items-center justify-center active:scale-95">
               <ShoppingCart className="w-4 h-4" />
             </button>
           </div>

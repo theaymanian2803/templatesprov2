@@ -146,7 +146,7 @@ const Templates = () => {
               )}
               <button
                 type="submit"
-                className="h-12 px-8 bg-green-600 text-white font-semibold text-sm hover:bg-green-700 transition-colors flex items-center gap-2">
+                className="btn-brand h-12 px-8 font-semibold text-sm flex items-center gap-2">
                 <Search className="w-4 h-4" />
                 {t('templatesPage.search')}
               </button>
@@ -184,12 +184,12 @@ const Templates = () => {
               <div className="flex items-center gap-1 border border-gray-300 rounded overflow-hidden">
                 <button
                   onClick={() => setViewMode('list')}
-                  className={`p-2 transition-colors ${viewMode === 'list' ? 'bg-gray-900 text-white' : 'text-gray-500 hover:bg-gray-100'}`}>
+                  className={`p-2 transition-colors ${viewMode === 'list' ? 'bg-gradient-to-b from-[#d95427] to-[#a93410] text-white' : 'text-gray-500 hover:bg-[#fff2ea] hover:text-[#b83d18]'}`}>
                   <List className="w-4 h-4" />
                 </button>
                 <button
                   onClick={() => setViewMode('grid')}
-                  className={`p-2 transition-colors ${viewMode === 'grid' ? 'bg-gray-900 text-white' : 'text-gray-500 hover:bg-gray-100'}`}>
+                  className={`p-2 transition-colors ${viewMode === 'grid' ? 'bg-gradient-to-b from-[#d95427] to-[#a93410] text-white' : 'text-gray-500 hover:bg-[#fff2ea] hover:text-[#b83d18]'}`}>
                   <LayoutGrid className="w-4 h-4" />
                 </button>
               </div>
@@ -200,7 +200,7 @@ const Templates = () => {
                     key={opt}
                     onClick={() => setSortBy(opt)}
                     className={`px-3 py-1.5 text-xs font-medium transition-colors ${
-                      sortBy === opt ? 'bg-gray-900 text-white' : 'bg-white text-gray-700 hover:bg-gray-100'
+                      sortBy === opt ? 'bg-gradient-to-b from-[#d95427] to-[#a93410] text-white' : 'bg-white text-gray-700 hover:bg-[#fff2ea] hover:text-[#b83d18]'
                     }`}>
                     {opt === 'best_match' ? t('templatesPage.sortBestMatch') : opt === 'best_sellers' ? t('templatesPage.sortBestSellers') : opt === 'newest' ? t('templatesPage.sortNewest') : opt === 'best_rated' ? t('templatesPage.sortBestRated') : opt === 'trending' ? t('templatesPage.sortTrending') : t('templatesPage.sortPrice')}
                   </button>
@@ -222,7 +222,7 @@ const Templates = () => {
                 {hasActiveFilters && (
                   <button
                     onClick={clearAll}
-                    className="mt-4 w-full py-2 text-sm font-medium text-orange-500 border border-orange-300 rounded hover:bg-orange-50 transition-colors">
+                    className="btn-brand-outline mt-4 w-full py-2 text-sm font-medium rounded">
                     {t('templatesPage.clearAllFilters')}
                   </button>
                 )}
@@ -235,13 +235,13 @@ const Templates = () => {
                 {t('templatesPage.itemsIn', { count: totalCount })}{' '}
                 <button
                   onClick={() => setFilters({ ...filters, category: null })}
-                  className="text-orange-500 hover:underline">
+                  className="text-[#b83d18] hover:underline">
                   {t('templatesPage.allCategories')}
                 </button>
                 {filters.category && <> / <span className="text-gray-900">{filters.category}</span></>}
                 {searchQuery && <> <span className="text-gray-500">{t('templatesPage.termWithQuery', { query: searchQuery })}</span></>}
                 {hasActiveFilters && (
-                  <button onClick={clearAll} className="ml-2 text-orange-500 hover:underline">
+                  <button onClick={clearAll} className="ml-2 text-[#b83d18] hover:underline">
                     {t('templatesPage.clearAll')}
                   </button>
                 )}
@@ -362,13 +362,13 @@ const Templates = () => {
             {hasActiveFilters && (
               <button
                 onClick={clearAll}
-                className="w-full mt-3 py-2 text-sm font-medium text-orange-500 border border-orange-300 rounded hover:bg-orange-50 transition-colors">
+                className="btn-brand-outline w-full mt-3 py-2 text-sm font-medium rounded">
                 {t('templatesPage.clearAllFilters')}
               </button>
             )}
             <Button
               onClick={() => setMobileFiltersOpen(false)}
-              className="w-full mt-4 h-11 font-semibold bg-green-600 hover:bg-green-700">
+              className="w-full mt-4 h-11 font-semibold">
               {t('templatesPage.showResults', { count: totalCount })}
             </Button>
           </div>

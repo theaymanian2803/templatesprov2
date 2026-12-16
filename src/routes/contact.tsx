@@ -254,7 +254,7 @@ const Contact = () => {
                   <Button
                     type="submit"
                     size="lg"
-                    className="w-full gap-2 bg-orange-500 text-white hover:bg-orange-600 font-semibold"
+                    className="w-full gap-2 font-semibold"
                     disabled={isSubmitting}>
                     {isSubmitting ? (
                       <>{t('contact.sending')}</>
@@ -359,7 +359,7 @@ const Contact = () => {
                 href={`https://www.openstreetmap.org/?mlat=${LOCATION.lat}&mlon=${LOCATION.lng}#map=${LOCATION.zoom}/${LOCATION.lat}/${LOCATION.lng}`}
                 target="_blank"
                 rel="noopener noreferrer">
-                <Button variant="outline" size="sm" className="gap-2 border-gray-300 text-gray-700 hover:border-orange-300">
+                <Button variant="outline" size="sm" className="gap-2">
                   <MapPin className="w-4 h-4" /> {t('contact.directions')}
                 </Button>
               </a>

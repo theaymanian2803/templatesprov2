@@ -62,7 +62,7 @@ const ChatBubble = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.9 }}
             transition={{ type: "spring", stiffness: 300, damping: 25 }}
-            className="absolute bottom-16 right-0 w-[360px] max-w-[calc(100vw-2rem)] rounded-2xl border border-border/50 bg-card shadow-2xl overflow-hidden"
+            className="absolute bottom-16 right-0 w-[360px] max-w-[calc(100vw-2rem)] rounded-2xl border border-border/50 bg-card shadow-[0_8px_24px_-12px_rgba(17,17,17,0.18)] overflow-hidden"
           >
             {/* Header */}
             <div className="bg-primary px-5 py-4 flex items-center gap-3">
@@ -108,7 +108,7 @@ const ChatBubble = () => {
                 <Button
                   type="button"
                   onClick={handleOpenWhatsAppChat}
-                  className="w-full rounded-xl bg-green-600 hover:bg-green-700 text-white gap-2"
+                  className="w-full rounded-xl gap-2"
                   aria-label={t('chat.openChat')}
                 >
                   <WhatsAppIcon />
@@ -125,7 +125,7 @@ const ChatBubble = () => {
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         onClick={() => (isOpen ? handleClose() : setIsOpen(true))}
-        className="w-14 h-14 rounded-full bg-primary text-primary-foreground shadow-lg flex items-center justify-center hover:shadow-xl transition-shadow"
+        className="btn-brand w-14 h-14 rounded-full flex items-center justify-center"
       >
         <AnimatePresence mode="wait">
           {isOpen ? (

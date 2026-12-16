@@ -15,7 +15,9 @@
 - Google sign-in fixed and working (console updated to `redirect_uri: http://localhost:8080/api/auth/callback/google`).
 
 ## Pending
-- (none currently — Google sign-in resolved)
+- Custom buttons: later add dedicated custom button components/variants on top of the global brand button system (`.btn-brand`, `.btn-brand-outline`, `.btn-brand-soft`).
+- Tomorrow — Button decorations: add interior customization for buttons — dot patterns, curved shapes, and image/texture layers (pointer-events-none absolute/pseudo-element layers inside the button, label at relative z-10), then apply selected treatments to key CTAs.
+- Google sign-in is working (redirect URI: `http://localhost:8080/api/auth/callback/google`).
 
 ## Config reference
 - Credentials live in `.env` (gitignored): `BETTER_AUTH_URL=http://localhost:8080`, Google OAuth client ID/secret, Turso DB URL/token.

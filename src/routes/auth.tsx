@@ -205,7 +205,7 @@ const Auth = () => {
                 </p>
                 <Button
                   variant="outline"
-                  className="gap-2 border-gray-300 text-gray-700 hover:border-orange-300"
+                  className="gap-2"
                   onClick={() => {
                     setIsForgotPassword(false);
                     setResetEmailSent(false);
@@ -265,7 +265,7 @@ const Auth = () => {
                 <Button
                   type="submit"
                   size="lg"
-                  className="w-full gap-2 bg-orange-500 text-white hover:bg-orange-600 font-semibold"
+                  className="w-full gap-2 font-semibold"
                   disabled={isLoading}
                 >
                   {isLoading ? (
@@ -325,7 +325,7 @@ const Auth = () => {
               type="button"
               onClick={handleGoogleSignIn}
               disabled={googleLoading}
-              className="w-full flex items-center justify-center gap-3 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50 hover:border-gray-400 transition-colors disabled:opacity-60"
+              className="btn-brand-outline w-full flex items-center justify-center gap-3 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors disabled:opacity-60"
             >
               {googleLoading ? (
                 <Loader2 className="w-5 h-5 animate-spin" />
@@ -426,7 +426,7 @@ const Auth = () => {
               <Button
                 type="submit"
                 size="lg"
-                className="w-full gap-2 bg-orange-500 text-white hover:bg-orange-600 font-semibold"
+                className="w-full gap-2 font-semibold"
                 disabled={isLoading}
               >
                 {isLoading ? (

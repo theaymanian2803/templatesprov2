@@ -1,5 +1,4 @@
-import { motion } from 'framer-motion'
-import { ArrowRight, Check } from '@/components/ui/icons'
+import { ArrowRight, Check, Crown } from '@/components/ui/icons'
 import { useNavigate } from '@/lib/router'
 import { useTranslation } from 'react-i18next'
 import { useCart } from '@/contexts/CartContext'
@@ -20,121 +19,110 @@ const PromoBanner = () => {
     navigate('/checkout')
   }
 
+  // The Pass surface stays glassy but uses the shared brand button palette.
   return (
-    <section className="relative overflow-hidden paper-lines text-[#111111] py-20 md:py-24">
-      {/* subtle warm atmospheric light from the right */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(90% 70% at 100% 50%, rgba(239,122,82,0.04) 0%, rgba(239,122,82,0) 55%), radial-gradient(60% 50% at 0% 100%, rgba(232,90,45,0.03) 0%, rgba(251,251,250,0) 60%)',
-        }}
-      />
+    <section className="relative overflow-hidden py-20 text-[#111111] md:py-28">
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[#FBFBFA]" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute left-[8%] top-16 h-72 w-72 rounded-full bg-[#F6C8B4]/40 blur-3xl" />
+        <div className="absolute right-[6%] top-8 h-96 w-96 rounded-full bg-[#E85A2D]/10 blur-3xl" />
+        <div className="absolute bottom-0 left-1/2 h-64 w-[50rem] -translate-x-1/2 rounded-full bg-[#F2D9C9]/50 blur-3xl" />
+      </div>
 
       <div className="relative container mx-auto">
-        <div className="flex flex-col lg:flex-row items-center gap-14 max-w-7xl mx-auto">
-          {/* Left: pitch */}
-          <div className="flex-1">
-            <motion.span
-              initial={false}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="inline-flex items-center gap-2 rounded-full border border-[#ef7a52]/20 bg-[#ef7a52]/5 px-3 py-1.5 mb-6 text-[11px] font-medium tracking-wide text-[#e85a2d]">
-              {t('promo.badge')}
-            </motion.span>
-            <motion.h2
-              initial={false}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="font-slab font-bold text-3xl md:text-5xl text-[#111111] leading-[1.05] tracking-tight mb-5">
-              {t('promo.title1')}
-              <br />
-              <span className="text-[#e85a2d]">{t('promo.title2')}</span>
-            </motion.h2>
-            <motion.p
-              initial={false}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.08 }}
-              className="text-[#787774] text-base mb-7 leading-[1.7] max-w-md">
-              {t('promo.subtitle')}
-            </motion.p>
+        <div className="mx-auto mb-10 max-w-2xl text-center md:mb-12">
+          <h2 className="font-slab text-3xl font-bold leading-[1.05] tracking-tight md:text-5xl">
+            {t('promo.title1')}
+            <span className="block text-[#e85a2d]">{t('promo.title2')}</span>
+          </h2>
+          <p className="mx-auto mt-5 max-w-xl text-base leading-[1.7] text-[#6f6a64] md:text-lg">
+            {t('promo.subtitle')}
+          </p>
+        </div>
 
-            <motion.ul
-              initial={false}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.16 }}
-              className="grid grid-cols-2 gap-x-6 gap-y-2.5 mb-9 max-w-md">
-              {inclusions.map((inc) => (
-                <li key={inc} className="flex items-center gap-2 text-sm text-[#2F3437]">
-                  <Check className="w-4 h-4 text-[#e85a2d] shrink-0" />
-                  {inc}
-                </li>
-              ))}
-            </motion.ul>
+        <div className="relative mx-auto max-w-5xl">
+          <div
+            aria-hidden
+            className="absolute -inset-x-8 -top-10 bottom-0 rounded-[3rem] bg-gradient-to-br from-[#FFE7DA]/40 via-white/20 to-[#F2E4DC]/30 blur-2xl"
+          />
 
-            <motion.div
-              initial={false}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.24 }}
-              className="flex items-center gap-5">
-              <button
-                onClick={handleGetPass}
-                className="inline-flex items-center gap-2 px-8 py-3.5 bg-[#e85a2d] text-white font-semibold text-sm rounded-lg hover:bg-[#d94523] transition-colors shadow-[0_0_30px_-8px_rgba(232,90,45,0.3)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e85a2d]/50 cursor-pointer">
-                {t('promo.startNow')}
-                <ArrowRight className="w-4 h-4" />
-              </button>
-              <div className="flex items-baseline gap-1.5">
-                <span className="font-slab text-3xl font-bold text-[#111111]">$300</span>
-                <span className="text-xs text-[#787774]">{t('promo.oneTime')}</span>
-              </div>
-            </motion.div>
-          </div>
-
-          {/* Right: a single lit price-card artifact */}
-          <motion.div
-            initial={false}
-            whileInView={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="flex-1 relative w-full max-w-sm mx-auto lg:mr-0">
+          <div className="relative overflow-hidden rounded-[2rem] border border-white/80 bg-white/55 shadow-[0_4px_16px_-8px_rgba(55,38,26,0.12),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-2xl">
             <div
               aria-hidden
-              className="absolute -inset-8 rounded-[2rem] blur-2xl opacity-50"
-              style={{
-                background:
-                  'radial-gradient(55% 55% at 70% 30%, rgba(239,122,82,0.08) 0%, rgba(239,122,82,0) 70%)',
-              }}
+              className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/70 via-white/25 to-transparent"
             />
-            <div className="relative rounded-2xl border border-[#EAEAEA] bg-white backdrop-blur-sm p-7 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.06),0_0_0_1px_rgba(239,122,82,0.04)]">
-              <div className="flex items-center justify-between mb-5">
-                {t('promo.allAccess')}
-                <span className="text-[11px] text-[#787774] font-mono">{t('promo.lifetime')}</span>
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#ef7a52]/15 blur-3xl"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -bottom-28 -left-20 h-64 w-64 rounded-full bg-[#F7D8C7]/60 blur-3xl"
+            />
+
+            <div className="relative grid gap-0 md:grid-cols-[1.35fr_0.95fr]">
+              <div className="p-6 sm:p-8 lg:p-10">
+                <div className="mb-6 flex flex-wrap items-center gap-3">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[#e85a2d]/20 bg-white/70 px-3.5 py-1.5 text-xs font-semibold text-[#b83d18] backdrop-blur">
+                    <Crown className="h-3.5 w-3.5" />
+                    {t('promo.badge')}
+                  </span>
+                  <span className="inline-flex items-center rounded-full border border-white/80 bg-white/50 px-3 py-1.5 font-mono text-[11px] font-medium tracking-wide text-[#6f6a64] backdrop-blur">
+                    {t('promo.lifetime')}
+                  </span>
+                </div>
+
+                <p className="font-slab text-2xl font-bold leading-tight tracking-tight text-[#111111] sm:text-[1.75rem]">
+                  {t('promo.ownCatalog')}
+                </p>
+
+                <div className="my-6 h-px bg-gradient-to-r from-[#e85a2d]/20 via-[#111111]/10 to-transparent" />
+
+                <ul className="grid gap-3 sm:grid-cols-2 sm:gap-x-5">
+                  {inclusions.map((inc) => (
+                    <li
+                      key={inc}
+                      className="flex items-start gap-3 rounded-2xl border border-white/70 bg-white/45 px-3.5 py-3 text-sm font-medium text-[#2F3437] backdrop-blur-sm"
+                    >
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#e85a2d] to-[#c4471f] text-white">
+                        <Check className="h-3 w-3" weight="bold" />
+                      </span>
+                      <span className="leading-snug">{inc}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <p className="font-slab text-4xl font-bold text-[#111111] mb-1">$300</p>
-              <p className="text-sm text-[#787774] mb-6">{t('promo.ownCatalog')}</p>
-              <div className="h-px bg-[#EAEAEA] mb-5" />
-              <ul className="flex flex-col gap-3 mb-7">
-                {inclusions.map((inc) => (
-                  <li key={inc} className="flex items-center gap-3 text-sm text-[#2F3437]">
-                    <span className="w-5 h-5 rounded-full bg-[#ef7a52]/10 flex items-center justify-center shrink-0">
-                      <Check className="w-3 h-3 text-[#e85a2d]" />
+
+              <div className="relative flex flex-col justify-between border-t border-white/70 bg-gradient-to-br from-white/65 via-white/40 to-[#fff3ec]/65 p-6 backdrop-blur-xl sm:p-8 md:border-l md:border-t-0 rtl:md:border-l-0 rtl:md:border-r lg:p-9">
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-sm font-semibold text-[#111111]">{t('promo.allAccess')}</span>
+                    <span
+                      aria-hidden="true"
+                      className="h-2 w-2 rounded-full bg-[#e85a2d]"
+                    />
+                  </div>
+                  <div className="mt-6 flex items-end gap-2">
+                    <span className="font-slab text-5xl font-bold leading-none tracking-tight text-[#111111] sm:text-[3.4rem]">
+                      $300
                     </span>
-                    {inc}
-                  </li>
-                ))}
-              </ul>
-              <button
-                onClick={handleGetPass}
-                className="flex w-full items-center justify-center gap-2 py-3.5 bg-[#e85a2d] text-white font-semibold text-sm rounded-lg hover:bg-[#d94523] transition-colors shadow-[0_0_30px_-8px_rgba(232,90,45,0.3)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e85a2d]/50 cursor-pointer">
-                {t('promo.getAccess')}
-                <ArrowRight className="w-4 h-4" />
-              </button>
+                  </div>
+                  <p className="mt-2 text-sm text-[#6f6a64]">{t('promo.oneTime')}</p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleGetPass}
+                  className="btn-brand group mt-8 inline-flex min-h-[3.25rem] w-full items-center justify-center gap-2.5 rounded-2xl px-5 py-3.5 text-sm font-semibold hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c4471f]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-white/60 sm:text-base"
+                >
+                  <span>{t('promo.getAccess')}</span>
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5">
+                    <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
+                  </span>
+                </button>
+              </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

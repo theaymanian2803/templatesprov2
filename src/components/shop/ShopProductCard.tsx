@@ -157,18 +157,18 @@ const ShopProductCard = ({ template, query, cardView }: ShopProductCardProps) =>
             <div className="flex items-center gap-2 mt-auto">
               <button
                 onClick={handleAddToCart}
-                className={`w-9 h-9 shrink-0 rounded border flex items-center justify-center transition-colors ${
-                  inCart
-                    ? 'bg-orange-500 text-white border-orange-500'
-                    : 'bg-white text-gray-700 border-gray-300 hover:border-orange-500 hover:text-orange-500'
+                className={`w-9 h-9 shrink-0 rounded flex items-center justify-center transition-colors ${
+                  inCart ? 'btn-brand' : 'btn-brand-outline'
                 }`}>
                 <ShoppingCart className="w-4 h-4" />
               </button>
               <button
+                type="button"
                 onClick={handleReadMore}
-                className="flex-1 h-9 rounded border border-orange-500 text-orange-500 font-semibold text-xs flex items-center justify-center gap-1 hover:bg-orange-500 hover:text-white transition-colors">
-                <ArrowRight className="w-3 h-3" />
-                {t('shopCard.readMore')}
+                aria-label={t('shopCard.readMore')}
+                title={t('shopCard.readMore')}
+                className="btn-brand w-9 h-9 shrink-0 rounded flex items-center justify-center">
+                <ArrowRight className="w-4 h-4 rtl:rotate-180" />
               </button>
             </div>
           </div>
@@ -220,7 +220,7 @@ const ShopProductCard = ({ template, query, cardView }: ShopProductCardProps) =>
       </div>
 
       {/* Actions & Price */}
-      <div className="md:w-[200px] shrink-0 p-5 flex flex-col border-t md:border-t-0 md:border-l border-gray-200 bg-gray-50">
+      <div className="md:w-[168px] shrink-0 p-5 flex flex-col border-t md:border-t-0 md:border-l border-gray-200 bg-gray-50">
         <div className="flex items-center justify-end gap-2 mb-4">
           <button
             onClick={handleFavorite}
@@ -252,21 +252,21 @@ const ShopProductCard = ({ template, query, cardView }: ShopProductCardProps) =>
           <div className="text-xs text-gray-400 mt-2">{t('shopCard.lastUpdated', { date: formatDate(template.updated_at) })}</div>
         </div>
 
-        <div className="flex items-center gap-2 mt-auto">
+        <div className="flex items-center justify-end gap-2 mt-auto">
           <button
             onClick={handleAddToCart}
-            className={`w-10 h-10 shrink-0 rounded border flex items-center justify-center transition-colors ${
-              inCart
-                ? 'bg-orange-500 text-white border-orange-500'
-                : 'bg-white text-gray-700 border-gray-300 hover:border-orange-500 hover:text-orange-500'
+            className={`w-10 h-10 shrink-0 rounded flex items-center justify-center transition-colors ${
+              inCart ? 'btn-brand' : 'btn-brand-outline'
             }`}>
             <ShoppingCart className="w-4 h-4" />
           </button>
           <button
+            type="button"
             onClick={handleReadMore}
-            className="flex-1 h-10 rounded border-2 border-orange-500 text-orange-500 font-semibold text-sm flex items-center justify-center gap-1.5 hover:bg-orange-500 hover:text-white transition-colors">
-            <ArrowRight className="w-3.5 h-3.5" />
-            {t('shopCard.readMore')}
+            aria-label={t('shopCard.readMore')}
+            title={t('shopCard.readMore')}
+            className="btn-brand w-10 h-10 shrink-0 rounded flex items-center justify-center">
+            <ArrowRight className="w-4 h-4 rtl:rotate-180" />
           </button>
         </div>
       </div>

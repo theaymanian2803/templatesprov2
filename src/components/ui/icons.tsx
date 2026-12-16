@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react'
 import {
+  Armchair as PhArmchair,
   ArrowCounterClockwise as PhArrowCounterClockwise,
   ArrowDown as PhArrowDown,
   ArrowLeft as PhArrowLeft,
@@ -49,6 +50,7 @@ import {
   FileArchive as PhFileArchive,
   FileText as PhFileText,
   FloppyDisk as PhFloppyDisk,
+  Flower as PhFlower,
   Funnel as PhFunnel,
   Gear as PhGear,
   GithubLogo as PhGithubLogo,
@@ -72,6 +74,7 @@ import {
   Package as PhPackage,
   Palette as PhPalette,
   PaperPlaneRight as PhPaperPlaneRight,
+  PawPrint as PhPawPrint,
   PencilSimple as PhPencilSimple,
   Phone as PhPhone,
   Play as PhPlay,
@@ -99,6 +102,7 @@ import {
   Tag as PhTag,
   Target as PhTarget,
   Terminal as PhTerminal,
+  TShirt as PhTShirt,
   Trash as PhTrash,
   Tray as PhTray,
   TwitterLogo as PhTwitterLogo,
@@ -130,6 +134,7 @@ const withDuotone = (Base: PhosphorIcon): ComponentType<IconProps> => {
 
 export const AlertTriangle = withDuotone(PhWarning)
 export const ArrowDown = withDuotone(PhArrowDown)
+export const Armchair = withDuotone(PhArmchair)
 export const ArrowLeft = withDuotone(PhArrowLeft)
 export const ArrowRight = withDuotone(PhArrowRight)
 export const ArrowUp = withDuotone(PhArrowUp)
@@ -170,6 +175,7 @@ export const FileCheck = withDuotone(PhCertificate)
 export const FileQuestion = withDuotone(PhQuestion)
 export const FileText = withDuotone(PhFileText)
 export const Filter = withDuotone(PhFunnel)
+export const Flower = withDuotone(PhFlower)
 export const Github = withDuotone(PhGithubLogo)
 export const Globe = withDuotone(PhGlobe)
 export const Headphones = withDuotone(PhHeadphones)
@@ -201,6 +207,7 @@ export const Monitor = withDuotone(PhDesktop)
 export const MonitorSmartphone = withDuotone(PhDevices)
 export const MoreHorizontal = withDuotone(PhDotsThree)
 export const Package = withDuotone(PhPackage)
+export const PawPrint = withDuotone(PhPawPrint)
 export const Palette = withDuotone(PhPalette)
 export const PanelLeft = withDuotone(PhSidebarSimple)
 export const PanelsTopLeft = withDuotone(PhBrowsers)
@@ -232,6 +239,7 @@ export const Tag = withDuotone(PhTag)
 export const Target = withDuotone(PhTarget)
 export const Terminal = withDuotone(PhTerminal)
 export const Trash2 = withDuotone(PhTrash)
+export const TShirt = withDuotone(PhTShirt)
 export const Twitter = withDuotone(PhTwitterLogo)
 export const Upload = withDuotone(PhUploadSimple)
 export const UploadCloud = withDuotone(PhCloudArrowUp)

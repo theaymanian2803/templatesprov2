@@ -55,7 +55,7 @@ const PurchasePanel = ({
           <Button
             onClick={onDownload}
             disabled={downloading}
-            className="w-full gap-2 border-none bg-[#e85a2d] text-white hover:bg-[#ef7a52]"
+            className="w-full gap-2"
           >
             {downloading ? (
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -67,7 +67,7 @@ const PurchasePanel = ({
         ) : (
           <Button
             onClick={onBuy}
-            className="w-full gap-2 border-none bg-blue-600 text-white hover:bg-blue-700"
+            className="w-full gap-2"
           >
             <ShoppingBag className="h-4 w-4" aria-hidden="true" />
             {action === 'free' ? t('preview.getForFree') : t('preview.buyFor', { price })}

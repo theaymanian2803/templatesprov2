@@ -68,7 +68,7 @@ const TemplatePreviewFrame = ({ url, title, imageUrl, onFullscreen }: TemplatePr
   const iframeTitle = t('preview.previewTitle', { title })
 
   const controlsCard = (
-    <div className="w-full rounded-2xl border border-[#e8e4df] bg-white/95 p-4 shadow-[0_18px_50px_-18px_rgba(17,17,17,0.4)] backdrop-blur-md sm:p-5">
+    <div className="w-full rounded-2xl border border-[#e8e4df] bg-white/95 p-4 shadow-[0_4px_16px_-8px_rgba(17,17,17,0.12)] backdrop-blur-md sm:p-5">
       <p className="mb-3 text-center text-[13px] font-medium leading-5 text-[#55514c] sm:text-sm">
         {t('preview.previewFullscreenHint')}
       </p>
@@ -85,7 +85,7 @@ const TemplatePreviewFrame = ({ url, title, imageUrl, onFullscreen }: TemplatePr
           aria-label={t('preview.deviceDesktop')}
           className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border px-3 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e85a2d] focus-visible:ring-offset-2 ${
             device === 'desktop'
-              ? 'border-[#e85a2d] bg-[#fff4ef] text-[#e85a2d] shadow-[0_4px_12px_-6px_rgba(232,90,45,0.5)]'
+              ? 'border-[#c4471f] bg-[#fff2ea] text-[#b83d18]'
               : 'border-[#ece7e1] bg-[#faf9f7] text-[#55514c] hover:border-[#d9d2ca] hover:text-[#111111]'
           }`}
         >
@@ -99,7 +99,7 @@ const TemplatePreviewFrame = ({ url, title, imageUrl, onFullscreen }: TemplatePr
           aria-label={t('preview.deviceMobile')}
           className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border px-3 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e85a2d] focus-visible:ring-offset-2 ${
             device === 'phone'
-              ? 'border-[#e85a2d] bg-[#fff4ef] text-[#e85a2d] shadow-[0_4px_12px_-6px_rgba(232,90,45,0.5)]'
+              ? 'border-[#c4471f] bg-[#fff2ea] text-[#b83d18]'
               : 'border-[#ece7e1] bg-[#faf9f7] text-[#55514c] hover:border-[#d9d2ca] hover:text-[#111111]'
           }`}
         >
@@ -111,7 +111,7 @@ const TemplatePreviewFrame = ({ url, title, imageUrl, onFullscreen }: TemplatePr
       <button
         type="button"
         onClick={onFullscreen}
-        className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#e85a2d] to-[#f07842] px-5 py-3 text-sm font-bold text-white shadow-[0_10px_24px_-10px_rgba(232,90,45,0.8)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-10px_rgba(232,90,45,0.75)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e85a2d] focus-visible:ring-offset-2 active:translate-y-0 sm:text-base"
+        className="btn-brand inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c4471f] focus-visible:ring-offset-2 active:translate-y-0 sm:text-base"
       >
         <Maximize2 className="h-4 w-4" aria-hidden="true" />
         {t('preview.showFullscreen')}
@@ -120,7 +120,7 @@ const TemplatePreviewFrame = ({ url, title, imageUrl, onFullscreen }: TemplatePr
   )
 
   return (
-    <section className="relative flex h-[440px] min-w-0 flex-col overflow-hidden rounded-2xl border border-[#e8e4df] bg-[#f7f5f2] shadow-[0_18px_50px_-28px_rgba(17,17,17,0.35)] sm:h-[520px] lg:h-[560px]">
+    <section className="relative flex h-[440px] min-w-0 flex-col overflow-hidden rounded-2xl border border-[#e8e4df] bg-[#f7f5f2] shadow-[0_4px_16px_-8px_rgba(17,17,17,0.12)] sm:h-[520px] lg:h-[560px]">
       <div className="flex h-12 shrink-0 items-center gap-3 border-b border-[#eae6e1] bg-white/90 px-4">
         <span className="flex shrink-0 gap-1.5" aria-hidden="true">
           <span className="h-2.5 w-2.5 rounded-full bg-[#ff6058]" />
@@ -153,7 +153,7 @@ const TemplatePreviewFrame = ({ url, title, imageUrl, onFullscreen }: TemplatePr
           >
             {device === 'desktop' ? (
               <div
-                className="absolute left-0 top-0 overflow-hidden rounded-xl border border-black/10 bg-white shadow-[0_20px_50px_-24px_rgba(17,17,17,0.45)]"
+                className="absolute left-0 top-0 overflow-hidden rounded-xl border border-black/10 bg-white shadow-[0_8px_20px_-12px_rgba(17,17,17,0.18)]"
                 style={{
                   width: `${DESKTOP_VIEWPORT.width}px`,
                   height: `${DESKTOP_VIEWPORT.height}px`,
@@ -171,7 +171,7 @@ const TemplatePreviewFrame = ({ url, title, imageUrl, onFullscreen }: TemplatePr
               </div>
             ) : (
               <div
-                className="absolute left-0 top-0 overflow-hidden rounded-[48px] border-[12px] border-[#171717] bg-[#171717] shadow-[0_24px_55px_-20px_rgba(17,17,17,0.55)]"
+                className="absolute left-0 top-0 overflow-hidden rounded-[48px] border-[12px] border-[#171717] bg-[#171717] shadow-[0_8px_20px_-12px_rgba(17,17,17,0.22)]"
                 style={{
                   width: `${PHONE_SHELL.width}px`,
                   height: `${PHONE_SHELL.height}px`,

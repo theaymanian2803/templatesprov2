@@ -292,9 +292,9 @@ const Checkout = () => {
               )}
               <div className="flex flex-wrap gap-4 justify-center">
                 <Link to="/downloads">
-                  <Button className="bg-orange-500 text-white hover:bg-orange-600 font-semibold">{t('checkout.viewDownloads')}</Button>
+                  <Button className="font-semibold">{t('checkout.viewDownloads')}</Button>
                 </Link>
-                <Button variant="outline" className="gap-2 border-gray-300 text-gray-700 hover:border-orange-300" onClick={() => setHostingOpen(true)}>
+                <Button variant="outline" className="gap-2" onClick={() => setHostingOpen(true)}>
                   <Rocket className="w-4 h-4" /> {t('checkout.host')}
                 </Button>
                 <Link to="/templates">
@@ -361,7 +361,7 @@ const Checkout = () => {
 
                     <Button
                       size="lg"
-                      className="w-full bg-orange-500 text-white hover:bg-orange-600 font-semibold"
+                      className="w-full font-semibold"
                       onClick={handleClaimFreeOrder}
                       disabled={isClaiming || isLoading}>
                       {isClaiming ? (
@@ -516,8 +516,7 @@ const Checkout = () => {
                         variant="outline"
                         size="sm"
                         onClick={handleApplyCoupon}
-                        disabled={validateCoupon.isPending || !couponCode.trim()}
-                        className="border-gray-300 text-gray-700 hover:border-orange-300">
+                        disabled={validateCoupon.isPending || !couponCode.trim()}>
                         {validateCoupon.isPending ? (
                           <Loader2 className="w-4 h-4 animate-spin" />
                         ) : (

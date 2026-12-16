@@ -51,11 +51,11 @@ html[lang='ar'] [class*='font-display'] {
 
     --radius: 0.75rem;
 
-    --shadow-sm: 0 1px 3px 0 hsla(20, 10%, 8%, 0.04);
-    --shadow-md: 0 4px 16px -4px hsla(20, 10%, 8%, 0.06);
-    --shadow-lg: 0 12px 40px -8px hsla(20, 10%, 8%, 0.08);
-    --shadow-glow-primary: 0 8px 32px -8px hsla(16, 60%, 55%, 0.15);
-    --shadow-glow-accent: 0 8px 32px -8px hsla(20, 50%, 50%, 0.15);
+    --shadow-sm: 0 1px 2px 0 hsla(20, 10%, 8%, 0.03);
+    --shadow-md: 0 2px 8px -4px hsla(20, 10%, 8%, 0.05);
+    --shadow-lg: 0 6px 18px -10px hsla(20, 10%, 8%, 0.08);
+    --shadow-glow-primary: 0 2px 8px -4px hsla(16, 60%, 40%, 0.16);
+    --shadow-glow-accent: 0 2px 8px -4px hsla(16, 60%, 40%, 0.16);
 
     --glass-bg: hsla(40, 20%, 98%, 0.85);
     --glass-border: hsla(40, 10%, 91%, 0.8);
@@ -106,6 +106,54 @@ html[lang='ar'] [class*='font-display'] {
     background: var(--glass-bg);
     backdrop-filter: blur(20px);
     border: 1px solid var(--glass-border);
+  }
+
+  /* Shared brand button system: the shadcn Button and custom CTA buttons.
+     Uses the hero button palette: deep burnt-orange gradient + white text. */
+  .btn-brand {
+    color: #ffffff;
+    background-color: #c4471f;
+    background-image: linear-gradient(180deg, #d95427 0%, #c4471f 48%, #a93410 100%);
+    border: 1px solid rgba(160, 52, 20, 0.45);
+    box-shadow: 0 1px 2px rgba(120, 40, 14, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease, background-color 0.2s ease;
+  }
+
+  .btn-brand:hover {
+    background-image: linear-gradient(180deg, #d65a2f 0%, #c94a22 48%, #b33a14 100%);
+    box-shadow: 0 2px 6px rgba(120, 40, 14, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+    filter: saturate(1.03);
+  }
+
+  .btn-brand:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 2px rgba(120, 40, 14, 0.16), inset 0 1px 2px rgba(90, 30, 10, 0.12);
+  }
+
+  .btn-brand-outline {
+    color: #8f2f10;
+    background: rgba(255, 253, 250, 0.72);
+    border: 1px solid rgba(196, 71, 31, 0.36);
+    box-shadow: 0 1px 2px rgba(120, 40, 14, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .btn-brand-outline:hover {
+    color: #7d290d;
+    background: #fff2ea;
+    border-color: rgba(196, 71, 31, 0.58);
+  }
+
+  .btn-brand-soft {
+    color: #8f2f10;
+    background: #fff2ea;
+    border: 1px solid rgba(232, 90, 45, 0.24);
+    box-shadow: 0 1px 2px rgba(120, 40, 14, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  }
+
+  .btn-brand-soft:hover {
+    background: #ffe7da;
   }
 
   .gradient-text-primary {
@@ -281,6 +329,18 @@ html[lang='ar'] [class*='font-display'] {
 .accent-dash { position: absolute; height: 1px; background: linear-gradient(90deg, transparent, rgba(239, 122, 82, .28), transparent); }
 .accent-dash--one { width: 120px; top: 28%; left: 8%; }
 .accent-dash--two { width: 160px; top: 18%; right: 10%; background: linear-gradient(90deg, transparent, rgba(124, 105, 183, .22), transparent); }
+
+html[lang='ar'] .hero-title {
+  font-family: 'Amiri', Georgia, serif;
+  letter-spacing: 0;
+  line-height: 1.22;
+}
+
+html[lang='ar'] .hero-accent {
+  font-family: 'Amiri', 'Hanken Grotesk', sans-serif;
+  font-style: normal;
+  letter-spacing: 0;
+}
 
 .hero-badge {
   display: inline-flex;
@@ -529,7 +589,7 @@ html[lang='ar'] .hero-copy p span:last-child {
   --ds-scale: 1;
   position: relative;
   width: calc(400px * var(--ds-scale));
-  height: calc(560px * var(--ds-scale));
+  height: calc(620px * var(--ds-scale));
   margin: 0 auto;
   will-change: transform;
 }
@@ -552,8 +612,8 @@ html[lang='ar'] .hero-copy p span:last-child {
   width: 250px;
   border-radius: 14px;
   background: #fff;
-  border: 1px solid #e7e4e0;
-  box-shadow: 0 30px 60px -32px rgba(0,0,0,.3);
+  border: 1px solid rgba(255, 255, 255, .85);
+  box-shadow: 0 8px 20px -12px rgba(55, 38, 26, .22), inset 0 1px 0 rgba(255, 255, 255, .9);
   overflow: hidden;
   transform: rotate(-7deg);
   z-index: 1;
@@ -587,7 +647,7 @@ html[lang='ar'] .hero-copy p span:last-child {
   border-radius: 46px;
   padding: 9px;
   background: #1b1a18;
-  box-shadow: 0 44px 84px -32px rgba(20,18,16,.55), inset 0 0 0 1px rgba(255,255,255,.08);
+  box-shadow: 0 12px 26px -16px rgba(20, 18, 16, .34), inset 0 0 0 1px rgba(255, 255, 255, .08);
   transform: rotate(3deg);
   z-index: 2;
   transition: transform .5s cubic-bezier(.2,.8,.2,1);

@@ -31,7 +31,7 @@ const Cart = () => {
                 {t('cart.emptyDesc')}
               </p>
               <Link to="/templates">
-                <Button className="bg-orange-500 text-white hover:bg-orange-600 font-semibold gap-2">
+                <Button className="font-semibold gap-2">
                   {t('cart.browse')}
                   <ArrowRight className="w-4 h-4" />
                 </Button>
@@ -79,7 +79,7 @@ const Cart = () => {
 
                 <Button
                   onClick={clearCart}
-                  className="bg-orange-500 text-white hover:bg-orange-600 font-semibold"
+                  className="font-semibold"
                 >
                   {t('cart.clear')}
                 </Button>
@@ -106,7 +106,7 @@ const Cart = () => {
                   </div>
 
                   <Link to="/checkout">
-                    <Button className="w-full bg-orange-500 text-white hover:bg-orange-600 font-semibold gap-2">
+                    <Button className="w-full font-semibold gap-2">
                       {t('cart.checkout')}
                       <ArrowRight className="w-4 h-4" />
                     </Button>

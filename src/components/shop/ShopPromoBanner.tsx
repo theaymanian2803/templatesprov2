@@ -30,7 +30,7 @@ const ShopPromoBanner = () => {
         </div>
         <button
           onClick={handleGetAllTemplates}
-          className="shrink-0 inline-flex items-center gap-2 h-11 px-6 rounded-lg bg-gray-900 text-white font-semibold text-sm hover:bg-gray-800 transition-colors group whitespace-nowrap cursor-pointer">
+          className="btn-brand shrink-0 inline-flex items-center gap-2 h-11 px-6 rounded-lg font-semibold text-sm group whitespace-nowrap cursor-pointer">
           {t('shopPromo.cta')}
           <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
         </button>

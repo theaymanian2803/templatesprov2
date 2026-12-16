@@ -63,7 +63,7 @@ const FAQ = () => {
               <a
                 key={category.id}
                 href={`#${category.id}`}
-                className="flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100 hover:bg-orange-50 hover:text-orange-500 transition-colors"
+                className="flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100 hover:bg-[#fff2ea] hover:text-[#b83d18] transition-colors"
               >
                 <category.icon className="w-4 h-4" />
                 <span className="font-medium text-sm text-gray-700">{category.title}</span>
@@ -125,12 +125,12 @@ const FAQ = () => {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link to="/contact">
-                <Button size="lg" className="gap-2 bg-orange-500 text-white hover:bg-orange-600 font-semibold">
+                <Button size="lg" className="gap-2 font-semibold">
                   <MessageCircle className="w-5 h-5" />
                   {t('faq.ctaSupport')}
                 </Button>
               </Link>
-              <Button variant="outline" size="lg" className="border-gray-300 text-gray-700 hover:border-orange-300">
+              <Button variant="outline" size="lg">
                 {t('faq.ctaLiveChat')}
               </Button>
             </div>

@@ -209,7 +209,7 @@ const TemplatePreview = () => {
                     alt={t('preview.previewImageAlt', { title: template.title })}
                     loading="eager"
                     decoding="async"
-                    fetchPriority="high"
+                    {...{ fetchpriority: 'high' }}
                     width={1200}
                     height={800}
                     className="h-full w-full object-cover"

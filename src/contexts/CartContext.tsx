@@ -26,18 +26,30 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 const CART_STORAGE_KEY = "template-marketplace-cart";
 
 export const CartProvider = ({ children }: { children: ReactNode }) => {
-  const [items, setItems] = useState<CartItem[]>(() => {
-    if (typeof window !== "undefined") {
-      const stored = localStorage.getItem(CART_STORAGE_KEY);
-      return stored ? JSON.parse(stored) : [];
-    }
-    return [];
-  });
+  // Render the same empty cart on the server and during the hydration pass.
+  // Reading localStorage in the initializer makes the first client render
+  // differ from the SSR markup whenever a cart is already stored.
+  const [items, setItems] = useState<CartItem[]>([]);
+  const [storageReady, setStorageReady] = useState(false);
   const [isAllAccess, setIsAllAccess] = useState(false);
 
   useEffect(() => {
+    try {
+      const stored = localStorage.getItem(CART_STORAGE_KEY);
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (Array.isArray(parsed)) setItems(parsed);
+      }
+    } catch {
+      // Ignore corrupted storage and start with an empty cart.
+    }
+    setStorageReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!storageReady) return;
     localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
-  }, [items]);
+  }, [items, storageReady]);
 
   const addToCart = (item: CartItem) => {
     if (isAllAccess) setIsAllAccess(false);

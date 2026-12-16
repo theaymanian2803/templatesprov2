@@ -204,7 +204,7 @@ const Navbar = () => {
         <div className="relative z-10 flex items-center justify-between h-16 gap-4">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2.5 shrink-0">
-            <div className="w-9 h-9 rounded-lg bg-[#e85a2d] flex items-center justify-center shadow-[0_0_20px_-4px_rgba(232,90,45,0.6)]">
+            <div className="w-9 h-9 rounded-lg bg-[#e85a2d] flex items-center justify-center">
               <span className="text-white font-extrabold text-lg">U</span>
             </div>
             <span className="font-slab font-bold text-xl text-[#111111] tracking-tight hidden sm:block">
@@ -229,7 +229,7 @@ const Navbar = () => {
               </button>
               {openMegaMenu === 'browse' && (
                 <div
-                  className="fixed top-16 left-0 right-0 z-50 border-b border-[#EAEAEA] bg-white shadow-[0_12px_40px_-8px_rgba(0,0,0,0.08)]"
+                  className="fixed top-16 left-0 right-0 z-50 border-b border-[#EAEAEA] bg-white shadow-[0_4px_16px_-8px_rgba(0,0,0,0.12)]"
                   onMouseEnter={() => openMega('browse')}
                   onMouseLeave={closeMega}>
                   <div className="max-w-[1400px] mx-auto px-8 py-6 grid grid-cols-3 gap-8">
@@ -263,7 +263,7 @@ const Navbar = () => {
                       <MegaMenuItem icon={Download} title={t('nav.myDownloads')} desc={t('nav.myDownloadsDesc')} to="/downloads" onClick={() => setOpenMegaMenu(null)} />
                       <MegaMenuItem icon={Heart} title={t('nav.myFavorites')} desc={t('nav.myFavoritesDesc')} to="/favorites" onClick={() => setOpenMegaMenu(null)} />
                       <MegaMenuItem icon={ShoppingCart} title={t('nav.shoppingCart')} desc={t('nav.itemsInCart', { count: totalItems })} to="/cart" onClick={() => setOpenMegaMenu(null)} />
-                      <div className="mt-3 ml-3 mr-3 p-4 rounded-lg bg-[#e85a2d] text-white">
+                      <div className="btn-brand mt-3 ml-3 mr-3 p-4 rounded-lg">
                         <button
                           type="button"
                           onClick={handlePassClick}
@@ -273,7 +273,7 @@ const Navbar = () => {
                             {t('nav.allAccessPass')}
                           </p>
                           <p className="text-xs text-white/80 mt-1">{t('nav.unlimitedDownloads300')}</p>
-                          <p className="mt-2 inline-flex items-center gap-1 rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-[#e85a2d] transition-colors group-hover:bg-[#FFF4EF]">
+                          <p className="mt-2 inline-flex items-center gap-1 rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-[#b83d18] transition-colors group-hover:bg-[#FFF4EF]">
                             {allAccessPass ? t('nav.viewDownloads') : t('nav.getPass')}
                             <ArrowRight className="w-3 h-3 rtl:rotate-180" />
                           </p>
@@ -300,7 +300,7 @@ const Navbar = () => {
               </button>
               {openMegaMenu === 'company' && (
                 <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 z-50">
-                  <div className="w-[340px] bg-white border border-[#EAEAEA] rounded-xl shadow-[0_12px_40px_-8px_rgba(0,0,0,0.08)] p-4">
+                  <div className="w-[340px] bg-white border border-[#EAEAEA] rounded-xl shadow-[0_4px_16px_-8px_rgba(0,0,0,0.12)] p-4">
                     <MegaMenuItem icon={Users} title={t('nav.aboutUs')} desc={t('nav.aboutUsDesc')} to="/about" onClick={() => setOpenMegaMenu(null)} />
                     <MegaMenuItem icon={Cloud} title={t('nav.hosting')} desc={t('nav.hostingDesc')} to="/hosting" onClick={() => setOpenMegaMenu(null)} />
                     <MegaMenuItem icon={Mail} title={t('nav.contactUs')} desc={t('nav.contactUsDesc')} to="/contact" onClick={() => setOpenMegaMenu(null)} />
@@ -333,7 +333,7 @@ const Navbar = () => {
               </button>
               {openMegaMenu === 'legal' && (
                 <div
-                  className="fixed top-16 left-0 right-0 z-50 border-b border-[#EAEAEA] bg-white shadow-[0_12px_40px_-8px_rgba(0,0,0,0.08)]"
+                  className="fixed top-16 left-0 right-0 z-50 border-b border-[#EAEAEA] bg-white shadow-[0_4px_16px_-8px_rgba(0,0,0,0.12)]"
                   onMouseEnter={() => openMega('legal')}
                   onMouseLeave={closeMega}>
                   <div className="max-w-[1400px] mx-auto px-8 py-6 grid grid-cols-3 gap-8">
@@ -356,13 +356,13 @@ const Navbar = () => {
                       </div>
                     </div>
                     <div>
-                      <div className="mt-3 ml-3 mr-3 p-4 rounded-lg bg-[#e85a2d] text-white">
+                      <div className="btn-brand-soft mt-3 ml-3 mr-3 p-4 rounded-lg">
                         <p className="text-sm font-bold font-slab">{t('sidebar.contactSupport')}</p>
-                        <p className="text-xs text-white/80 mt-1">{t('nav.contactSupportDesc')}</p>
+                        <p className="text-xs text-[#b83d18]/75 mt-1">{t('nav.contactSupportDesc')}</p>
                         <Link
                           to="/contact"
                           onClick={() => setOpenMegaMenu(null)}
-                          className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-[#e85a2d] transition-colors hover:bg-[#FFF4EF]">
+                          className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-white/80 px-3 py-1.5 text-xs font-bold text-[#b83d18] transition-colors hover:bg-white">
                           {t('nav.contactUs')}
                           <ArrowRight className="w-3 h-3 rtl:rotate-180" />
                         </Link>
@@ -413,7 +413,7 @@ const Navbar = () => {
                 </Link>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="icon" className="rounded-full hover:bg-[#F5F4F0] text-[#2F3437] hover:text-[#111111]">
+                    <Button variant="ghost" size="icon" className="rounded-full">
                       <User className="w-[18px] h-[18px]" />
                     </Button>
                   </DropdownMenuTrigger>
@@ -475,7 +475,7 @@ const Navbar = () => {
                 </Link>
                 <div className="w-px h-7 bg-[#EAEAEA] mx-1" />
                 <Link to="/auth">
-                  <Button variant="ghost" size="sm" className="font-semibold text-[#2F3437] hover:text-[#111111] hover:bg-[#F5F4F0]">
+                  <Button variant="ghost" size="sm" className="font-semibold">
                     {t('nav.signIn')}
                   </Button>
                 </Link>
@@ -525,7 +525,7 @@ const Navbar = () => {
           <div
             id="mobile-menu"
             aria-labelledby="mobile-menu-toggle"
-            className="lg:hidden fixed inset-x-0 top-16 bottom-0 z-40 animate-fade-up border-t border-[#EAEAEA] bg-[#FBFBFA] shadow-[0_16px_40px_-12px_rgba(0,0,0,0.12)] px-4 pt-1 pb-20 overflow-y-auto overscroll-contain no-scrollbar">
+            className="lg:hidden fixed inset-x-0 top-16 bottom-0 z-40 animate-fade-up border-t border-[#EAEAEA] bg-[#FBFBFA] shadow-[0_4px_16px_-8px_rgba(0,0,0,0.12)] px-4 pt-1 pb-20 overflow-y-auto overscroll-contain no-scrollbar">
             <div className="flex flex-col gap-1">
               {/* Browse section */}
               <p className="text-[11px] font-bold text-[#787774]/70 uppercase tracking-widest px-3 mt-3 mb-1">{t('nav.browse')}</p>
@@ -542,13 +542,13 @@ const Navbar = () => {
                   setIsOpen(false)
                   handlePassClick()
                 }}
-                className="mt-3 mx-3 p-4 rounded-lg bg-[#e85a2d] text-white text-left cursor-pointer">
+                className="btn-brand mt-3 mx-3 p-4 rounded-lg text-left cursor-pointer">
                 <p className="text-sm font-bold font-slab flex items-center gap-1.5">
                   <Crown className="w-4 h-4" />
-                  {t('nav.allAccessPass')} – ${ALL_ACCESS_PRICE}
+                  {t('nav.allAccessPass')} — ${ALL_ACCESS_PRICE}
                 </p>
                 <p className="text-xs text-white/80 mt-1">{t('nav.unlimitedDownloads300')}</p>
-                <span className="mt-2 inline-flex items-center gap-1 rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-[#e85a2d]">
+                <span className="mt-2 inline-flex items-center gap-1 rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-[#b83d18]">
                   {allAccessPass ? t('nav.viewDownloads') : t('nav.getPass')}
                   <ArrowRight className="w-3 h-3 rtl:rotate-180" />
                 </span>
@@ -595,7 +595,7 @@ const Navbar = () => {
                 {user ? (
                   <>
                     <Link to="/dashboard" onClick={() => setIsOpen(false)}>
-                      <Button variant="outline" size="sm" className="w-full border-[#EAEAEA] bg-transparent text-[#111111] hover:bg-[#F5F4F0] hover:text-[#111111]">
+                      <Button variant="outline" size="sm" className="w-full">
                         <LayoutDashboard className="w-4 h-4 mr-2" />
                         {t('nav.dashboard')}
                       </Button>
@@ -614,7 +614,7 @@ const Navbar = () => {
                   </>
                 ) : (
                   <Link to="/auth" className="w-full" onClick={() => setIsOpen(false)}>
-                    <Button size="sm" className="w-full font-semibold bg-[#e85a2d] text-white hover:bg-[#ef7a52]">
+                    <Button size="sm" className="w-full font-semibold">
                       {t('nav.signIn')}
                     </Button>
                   </Link>

@@ -120,7 +120,7 @@ const DeploymentSection = () => {
         </motion.div>
 
         {/* Live queue strip — real numbers from the same read the product page uses. */}
-        <div className="mb-10 overflow-hidden rounded-2xl border border-black/[0.07] bg-white/85 shadow-[0_18px_40px_-32px_rgba(17,17,17,0.45)]">
+        <div className="mb-10 overflow-hidden rounded-2xl border border-black/[0.07] bg-white/85 shadow-[0_4px_16px_-10px_rgba(17,17,17,0.12)]">
           <div className="grid grid-cols-2 divide-y divide-black/[0.06] sm:grid-cols-4 sm:divide-x sm:divide-y-0 rtl:sm:divide-x-reverse">
             {stats.map((stat) => (
               <div key={stat.label} className="flex items-start gap-3 px-5 py-4">
@@ -143,7 +143,7 @@ const DeploymentSection = () => {
           {steps.map((step, index) => (
             <li
               key={step.title}
-              className="relative flex flex-col rounded-2xl border border-black/[0.07] bg-white/85 p-5 shadow-[0_10px_30px_-26px_rgba(17,17,17,0.5)]"
+              className="relative flex flex-col rounded-2xl border border-black/[0.07] bg-white/85 p-5 shadow-[0_2px_8px_-6px_rgba(17,17,17,0.12)]"
             >
               <div className="flex items-center justify-between gap-2">
                 <span

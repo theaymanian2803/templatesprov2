@@ -56,10 +56,10 @@ const TemplatesSection = () => {
               <button
                 key={tab}
                 onClick={() => setActiveCategory(tab === allCategories ? null : tab)}
-                className={`px-5 py-2.5 rounded-full text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e85a2d]/40 ${
+                className={`px-5 py-2.5 rounded-full text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c4471f]/40 ${
                   active
-                    ? 'bg-[#e85a2d] text-white'
-                    : 'bg-white text-[#111111] border border-[#EAEAEA] hover:border-[#e85a2d]/40 hover:text-[#e85a2d]'
+                    ? 'btn-brand'
+                    : 'bg-white text-[#111111] border border-[#EAEAEA] hover:border-[#c4471f]/40 hover:text-[#b83d18]'
                 }`}>
                 {tab}
               </button>
@@ -84,7 +84,7 @@ const TemplatesSection = () => {
           className="text-center mt-10">
           <Link
             to="/templates"
-            className="inline-flex items-center gap-2 px-8 py-3.5 border border-[#EAEAEA] text-[#111111] font-semibold text-sm rounded-lg hover:bg-[#F5F4F0] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e85a2d]/40">
+            className="btn-brand-outline inline-flex items-center gap-2 px-8 py-3.5 font-semibold text-sm rounded-lg hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c4471f]/45">
             {t('templatesSection.viewMore')}
             <ArrowUpRight className="w-4 h-4" />
           </Link>

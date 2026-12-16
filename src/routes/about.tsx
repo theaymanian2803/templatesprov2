@@ -101,13 +101,13 @@ const AboutUs = () => {
 
             <motion.div variants={fadeUp} custom={3} className="flex flex-wrap gap-4 justify-center">
               <Link to="/templates">
-                <Button className="gap-2 text-base px-8 bg-orange-500 text-white hover:bg-orange-600 font-semibold">
+                <Button className="gap-2 text-base px-8 font-semibold">
                   {t('about.heroPrimary')}
                   <ArrowRight className="w-5 h-5" />
                 </Button>
               </Link>
               <Link to="/contact">
-                <Button variant="outline" className="text-base px-8 border-gray-300 text-gray-700 hover:bg-gray-50 hover:border-orange-300">
+                <Button variant="outline" className="text-base px-8">
                   {t('about.heroSecondary')}
                 </Button>
               </Link>
@@ -275,13 +275,13 @@ const AboutUs = () => {
               </motion.p>
               <motion.div variants={fadeUp} custom={2} className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link to="/templates">
-                  <Button size="lg" className="bg-white text-orange-500 hover:bg-white/90 gap-2 text-base px-8 font-semibold">
+                  <Button size="lg" className="gap-2 text-base px-8 font-semibold">
                     {t('about.ctaPrimary')}
                     <ArrowRight className="w-5 h-5" />
                   </Button>
                 </Link>
                 <Link to="/contact">
-                  <Button size="lg" variant="outline" className="border-white/30 text-white hover:bg-white/10 text-base px-8">
+                  <Button size="lg" variant="outline" className="text-base px-8">
                     {t('about.ctaSecondary')}
                   </Button>
                 </Link>

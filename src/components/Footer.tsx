@@ -6,25 +6,25 @@ import { useToast } from '@/hooks/use-toast'
 import { subscribeToNewsletter } from '@/server/functions/newsletter'
 
 const footerLinkKeys: Record<string, { key: string; to: string }[]> = {
-  footerBrowse: [
+  'footer.browse': [
     { key: 'footer.allTemplates', to: '/templates' },
     { key: 'footer.featuredThemes', to: '/templates?featured=true' },
     { key: 'footer.bestSellers', to: '/templates?sort=bestsellers' },
     { key: 'footer.newestItems', to: '/templates?sort=newest' },
   ],
-  footerCompany: [
+  'footer.company': [
     { key: 'footer.aboutUs', to: '/about' },
     { key: 'footer.hosting', to: '/hosting' },
     { key: 'footer.contactUs', to: '/contact' },
     { key: 'footer.faq', to: '/faq' },
   ],
-  footerHelpLegal: [
+  'footer.helpLegal': [
     { key: 'footer.helpCenter', to: '/faq' },
     { key: 'footer.license', to: '/license' },
     { key: 'footer.refunds', to: '/refunds' },
     { key: 'footer.privacyPolicy', to: '/privacy' },
   ],
-  footerAccount: [
+  'footer.account': [
     { key: 'footer.dashboard', to: '/dashboard' },
     { key: 'footer.myDownloads', to: '/downloads' },
     { key: 'footer.favorites', to: '/favorites' },
@@ -72,7 +72,7 @@ const Footer = () => {
           {/* Brand Column */}
           <div className="lg:col-span-2">
             <Link to="/" className="flex items-center gap-2.5 mb-4">
-              <div className="w-9 h-9 rounded-lg bg-[#e85a2d] flex items-center justify-center shadow-[0_0_24px_-4px_rgba(232,90,45,0.6)]">
+              <div className="w-9 h-9 rounded-lg bg-[#e85a2d] flex items-center justify-center">
                 <span className="text-white font-extrabold text-lg">U</span>
               </div>
               <span className="font-slab font-bold text-xl text-[#111111] tracking-tight">Unccodestore</span>
@@ -147,7 +147,7 @@ const Footer = () => {
               <button
                 type="submit"
                 disabled={isSubscribing}
-                className="h-11 px-6 rounded-lg bg-[#e85a2d] text-white font-semibold text-sm hover:bg-[#ef7a52] transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e85a2d]/50 disabled:opacity-60 inline-flex items-center gap-2">
+                className="btn-brand h-11 px-6 rounded-lg font-semibold text-sm whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c4471f]/50 disabled:opacity-60 inline-flex items-center gap-2">
                 {isSubscribing && <Loader2 className="w-4 h-4 animate-spin" />}
                 {t('footer.subscribe')}
               </button>

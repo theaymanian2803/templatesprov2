@@ -34,7 +34,7 @@ const ReviewReminderBanner = ({ templates }: ReviewReminderBannerProps) => {
           </div>
         </div>
         <Link to={`/template/${first.template_id}`}>
-          <Button size="sm" variant="outline" className="gap-1 border-accent/30 text-accent hover:bg-accent/10">
+          <Button size="sm" variant="outline" className="gap-1">
             {t('reviewReminder.cta')} <ArrowRight className="w-3 h-3" />
           </Button>
         </Link>

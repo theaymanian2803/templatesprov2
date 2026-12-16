@@ -117,7 +117,7 @@ const Downloads = () => {
                 </p>
               </div>
               <Link to="/templates">
-                <Button size="sm" className="bg-white text-[#e85a2d] hover:bg-[#FFF4EF] font-semibold shrink-0">
+                <Button size="sm" className="font-semibold shrink-0">
                   {t('downloads.browseCatalog')}
                 </Button>
               </Link>
@@ -196,7 +196,7 @@ const Downloads = () => {
                     <div className="flex items-center gap-2 shrink-0">
                       {!item.has_review && (
                         <Link to={`/template/${item.template_id}`}>
-                          <Button variant="ghost" size="sm" className="gap-1 text-accent">
+                          <Button variant="ghost" size="sm" className="gap-1">
                             <Star className="w-3 h-3" /> {t('downloads.review')}
                           </Button>
                         </Link>

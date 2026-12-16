@@ -168,7 +168,7 @@ export function SiteAssistant() {
                     key={suggestion}
                     type="button"
                     onClick={() => void send(suggestion)}
-                    className="rounded-full border border-border/60 px-3 py-1.5 text-left text-xs text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground"
+                    className="rounded-full border border-border/60 px-3 py-1.5 text-left text-xs text-muted-foreground transition-colors hover:border-[#c4471f]/50 hover:text-[#b83d18]"
                   >
                     {suggestion}
                   </button>
@@ -202,7 +202,7 @@ export function SiteAssistant() {
             <button
               type="submit"
               disabled={pending || !input.trim()}
-              className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground disabled:opacity-40"
+              className="btn-brand flex h-10 w-10 items-center justify-center rounded-xl disabled:opacity-40"
               aria-label={t('assistant.send')}
             >
               <Send className="h-4 w-4" />
@@ -218,7 +218,7 @@ export function SiteAssistant() {
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
-        className="flex h-14 items-center gap-2 rounded-full bg-primary px-4 text-primary-foreground shadow-xl transition-transform hover:scale-105"
+        className="btn-brand flex h-14 items-center gap-2 rounded-full px-4 transition-transform hover:scale-105"
         aria-label={t('assistant.launcher')}
       >
         <Sparkles className="h-5 w-5" />
