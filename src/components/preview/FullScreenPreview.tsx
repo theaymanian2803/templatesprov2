@@ -8,6 +8,7 @@ interface FullScreenPreviewProps {
   url: string
   title: string
   open: boolean
+  mode?: 'desktop' | 'phone'
   onClose: () => void
 }
 
@@ -22,37 +23,137 @@ interface FullScreenPreviewProps {
   so the embedded site can never take the parent page away.
 */
 
-const FullScreenPreview = ({ url, title, open, onClose }: FullScreenPreviewProps) => {
+const PHONE_VIEWPORT = { width: 390, height: 844 }
+const PHONE_SHELL = { width: 414, height: 900 }
+
+const FullScreenPreview = ({ url, title, open, mode = 'desktop', onClose }: FullScreenPreviewProps) => {
   const { t } = useTranslation()
   const [loaded, setLoaded] = useState(false)
+  const [slowLoading, setSlowLoading] = useState(false)
   const [controlsVisible, setControlsVisible] = useState(true)
+  const [phoneScale, setPhoneScale] = useState(0.5)
   const reduceMotion = useReducedMotion()
   const loadTimer = useRef<number | undefined>(undefined)
+  const dialogRef = useRef<HTMLDivElement>(null)
+  const closeButtonRef = useRef<HTMLButtonElement>(null)
 
   // Escape to close + lock body scroll while open
   useEffect(() => {
     if (!open) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    const originalOverflow = document.body.style.overflow
+    const getFocusableElements = () =>
+      Array.from(
+        dialogRef.current?.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])',
+        ) ?? [],
+      ).filter(
+        (element) =>
+          !element.closest('[aria-hidden="true"]') &&
+          window.getComputedStyle(element).visibility !== 'hidden',
+      )
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        onClose()
+        return
+      }
+      if (event.key !== 'Tab') return
+
+      const focusableElements = getFocusableElements()
+      const first = focusableElements[0]
+      const last = focusableElements[focusableElements.length - 1]
+      if (!first || !last) {
+        event.preventDefault()
+        closeButtonRef.current?.focus()
+        return
+      }
+
+      const focusOutsideDialog = !dialogRef.current?.contains(document.activeElement)
+      if (event.shiftKey && (document.activeElement === first || focusOutsideDialog)) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && (document.activeElement === last || focusOutsideDialog)) {
+        event.preventDefault()
+        first.focus()
+      }
     }
+
+    const onFocusIn = (event: FocusEvent) => {
+      if (!dialogRef.current?.contains(event.target as Node)) closeButtonRef.current?.focus()
+    }
+
     window.addEventListener('keydown', onKey)
-    const original = document.body.style.overflow
+    document.addEventListener('focusin', onFocusIn)
     document.body.style.overflow = 'hidden'
+    closeButtonRef.current?.focus()
     return () => {
       window.removeEventListener('keydown', onKey)
-      document.body.style.overflow = original
+      document.removeEventListener('focusin', onFocusIn)
+      document.body.style.overflow = originalOverflow
+      if (previousFocus?.isConnected) previousFocus.focus()
     }
-  }, [open, onClose])
+  }, [open, onClose, mode])
 
   // reset the loading state each time the modal opens, with a safety timeout
   useEffect(() => {
     if (!open) return
     setLoaded(false)
-    loadTimer.current = window.setTimeout(() => setLoaded(true), 8000)
+    setSlowLoading(false)
+    loadTimer.current = window.setTimeout(() => setSlowLoading(true), 8000)
     return () => {
       if (loadTimer.current !== undefined) clearTimeout(loadTimer.current)
     }
-  }, [open, url])
+  }, [open, url, mode])
+
+  useEffect(() => {
+    if (!open || mode !== 'phone') return
+
+    const updateScale = () => {
+      const availableWidth = Math.max(0, window.innerWidth - 32)
+      const availableHeight = Math.max(0, window.innerHeight - 96)
+      setPhoneScale(
+        Math.min(
+          1,
+          availableWidth / PHONE_SHELL.width,
+          availableHeight / PHONE_SHELL.height,
+        ),
+      )
+    }
+
+    updateScale()
+    window.addEventListener('resize', updateScale)
+    return () => window.removeEventListener('resize', updateScale)
+  }, [open, mode])
+
+  const handleIframeLoad = () => {
+    if (loadTimer.current !== undefined) clearTimeout(loadTimer.current)
+    loadTimer.current = undefined
+    setLoaded(true)
+    setSlowLoading(false)
+  }
+
+  const loadingStatus = !loaded && (
+    <div
+      role="status"
+      aria-live="polite"
+      className="flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-xl border border-[#EAEAEA] bg-white/95 px-4 py-3 text-center text-sm font-medium text-[#55514c] shadow-lg backdrop-blur-md"
+    >
+      <Loader2 className="h-5 w-5 shrink-0 animate-spin text-[#e85a2d]" aria-hidden="true" />
+      <span>{t(slowLoading ? 'previewUi.fsLoadingSlow' : 'previewUi.fsLoading')}</span>
+      {slowLoading && (
+        <a
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-[#b83d18] underline underline-offset-2"
+          onClick={(event) => event.stopPropagation()}
+        >
+          {t('previewUi.fsOpenTab')}
+        </a>
+      )}
+    </div>
+  )
 
   return (
     <AnimatePresence>
@@ -62,32 +163,112 @@ const FullScreenPreview = ({ url, title, open, onClose }: FullScreenPreviewProps
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
-          className="fixed inset-0 z-[100] bg-white"
+          className={cn(
+            'fixed inset-0 z-[100]',
+            mode === 'phone'
+              ? 'flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm'
+              : 'bg-white',
+          )}
           role="dialog"
           aria-modal="true"
-          aria-label={t('previewUi.fsAria', { title })}
+          aria-label={t(mode === 'phone' ? 'previewUi.fsPhoneAria' : 'previewUi.fsAria', { title })}
+          ref={dialogRef}
           onClick={onClose}>
-          {/* inner layer stops the backdrop click from firing while the site is interactive */}
-          <div className="absolute inset-0" onClick={(e) => e.stopPropagation()}>
-            {!loaded && (
-              <div className="absolute inset-0 z-10 flex items-center justify-center bg-white">
-                <Loader2 className="h-8 w-8 animate-spin text-[#e85a2d]" />
+          {mode === 'desktop' ? (
+            <div className="absolute inset-0" onClick={(event) => event.stopPropagation()}>
+              {loadingStatus && (
+                <div className="absolute inset-0 z-10 flex items-center justify-center bg-white/90 p-4">
+                  {loadingStatus}
+                </div>
+              )}
+              <motion.iframe
+                initial={false}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                src={url}
+                title={t('previewUi.fsIframeTitle', { title })}
+                className="h-full w-full border-none bg-white"
+                sandbox="allow-scripts allow-same-origin allow-forms"
+                onLoad={handleIframeLoad}
+              />
+            </div>
+          ) : (
+            <div
+              className="relative z-10 flex max-h-full min-w-0 flex-col items-center"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <div className="mb-3 flex w-full max-w-[414px] items-center justify-between gap-3 rounded-xl border border-white/15 bg-white/95 px-4 py-2.5 shadow-lg">
+                <h2 className="min-w-0 flex-1 truncate text-sm font-semibold text-[#171717] sm:text-base">
+                  {title}
+                </h2>
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={t('previewUi.fsOpenTab')}
+                  title={t('previewUi.fsOpenTab')}
+                  onClick={(event) => event.stopPropagation()}
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#111111] transition-colors hover:bg-black/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e85a2d]/50"
+                >
+                  <ExternalLink className="h-4 w-4" />
+                </a>
+                <button
+                  type="button"
+                  ref={closeButtonRef}
+                  onClick={(event) => {
+                    event.stopPropagation()
+                    onClose()
+                  }}
+                  aria-label={t('previewUi.fsClose')}
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#111111] transition-colors hover:bg-black/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e85a2d]/50"
+                >
+                  <X className="h-4 w-4" />
+                </button>
               </div>
-            )}
-            <motion.iframe
-              initial={false}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              src={url}
-              title={t('previewUi.fsIframeTitle', { title })}
-              className="h-full w-full border-none bg-white"
-              sandbox="allow-scripts allow-same-origin allow-forms"
-              onLoad={() => setLoaded(true)}
-            />
-          </div>
+
+              <div
+                className="relative shrink-0"
+                style={{
+                  width: `${PHONE_SHELL.width * phoneScale}px`,
+                  height: `${PHONE_SHELL.height * phoneScale}px`,
+                }}
+              >
+                <div
+                  className="absolute left-0 top-0 overflow-hidden rounded-[48px] border-[12px] border-[#171717] bg-[#171717] shadow-[0_24px_70px_-20px_rgba(0,0,0,0.65)]"
+                  style={{
+                    width: `${PHONE_SHELL.width}px`,
+                    height: `${PHONE_SHELL.height}px`,
+                    transform: `scale(${phoneScale})`,
+                    transformOrigin: 'top left',
+                  }}
+                >
+                  <span
+                    className="pointer-events-none absolute left-1/2 top-[11px] z-10 h-1.5 w-16 -translate-x-1/2 rounded-full bg-black"
+                    aria-hidden="true"
+                  />
+                  <motion.iframe
+                    initial={false}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                    src={url}
+                    title={t('previewUi.fsPhoneIframeTitle', { title })}
+                    className="absolute left-0 top-6 block border-0 bg-white"
+                    style={{ width: `${PHONE_VIEWPORT.width}px`, height: `${PHONE_VIEWPORT.height}px` }}
+                    sandbox="allow-scripts allow-same-origin allow-forms"
+                    onLoad={handleIframeLoad}
+                  />
+                </div>
+                {loadingStatus && (
+                  <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center p-6">
+                    <div className="pointer-events-auto">{loadingStatus}</div>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
 
           {/* control dock – vertical capsule, running parallel to the viewport height */}
-          <motion.div
+          {mode === 'desktop' && <motion.div
             className="absolute top-1/2 z-20"
             style={{ left: 'calc(env(safe-area-inset-left, 0px) + 1rem)' }}
             initial={false}
@@ -145,7 +326,7 @@ const FullScreenPreview = ({ url, title, open, onClose }: FullScreenPreviewProps
               {/* close button */}
               <button
                 type="button"
-                autoFocus
+                ref={closeButtonRef}
                 onClick={(e) => {
                   e.stopPropagation()
                   onClose()
@@ -189,7 +370,7 @@ const FullScreenPreview = ({ url, title, open, onClose }: FullScreenPreviewProps
               )}>
               <ChevronUp className="h-4 w-4" />
             </button>
-          </motion.div>
+          </motion.div>}
         </motion.div>
       )}
     </AnimatePresence>

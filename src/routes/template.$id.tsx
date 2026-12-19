@@ -35,7 +35,18 @@ const TemplatePreview = () => {
   const { toast } = useToast()
   const { t } = useTranslation()
   const [previewOpen, setPreviewOpen] = useState(false)
+  const [previewMode, setPreviewMode] = useState<'desktop' | 'phone'>('desktop')
   const [downloading, setDownloading] = useState(false)
+
+  const openDesktopPreview = () => {
+    setPreviewMode('desktop')
+    setPreviewOpen(true)
+  }
+
+  const openPhonePreview = () => {
+    setPreviewMode('phone')
+    setPreviewOpen(true)
+  }
 
   const { data: downloadInfo } = useQuery({
     queryKey: ['template-download-url', id, user?.id],
@@ -200,7 +211,8 @@ const TemplatePreview = () => {
                   url={liveUrl}
                   title={template.title}
                   imageUrl={template.image_url || undefined}
-                  onFullscreen={() => setPreviewOpen(true)}
+                  onFullscreen={openDesktopPreview}
+                  onMobilePreview={openPhonePreview}
                 />
               ) : (
                 <div className="h-[440px] w-full overflow-hidden rounded-xl border border-border bg-muted shadow-sm sm:h-[520px] lg:h-[560px]">
@@ -260,6 +272,7 @@ const TemplatePreview = () => {
           url={liveUrl}
           title={template.title}
           open={previewOpen}
+          mode={previewMode}
           onClose={() => setPreviewOpen(false)}
         />
       )}

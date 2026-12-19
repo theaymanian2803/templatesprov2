@@ -1,4 +1,4 @@
-import { Maximize2, Monitor, Smartphone } from '@/components/ui/icons'
+import { Loader2, Maximize2, Monitor, Smartphone } from '@/components/ui/icons'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -7,22 +7,33 @@ interface TemplatePreviewFrameProps {
   title: string
   imageUrl?: string
   onFullscreen: () => void
+  onMobilePreview: () => void
 }
 
-type Device = 'desktop' | 'phone'
-
 const DESKTOP_VIEWPORT = { width: 1440, height: 900 }
-const PHONE_VIEWPORT = { width: 390, height: 844 }
-const PHONE_SHELL = { width: 414, height: 900 }
-const SIDE_BY_SIDE_MIN_WIDTH = 560
-const SIDE_BY_SIDE_CONTROLS_WIDTH = 300
-const STACKED_CONTROLS_RESERVE = 196
 
-const TemplatePreviewFrame = ({ url, title, imageUrl, onFullscreen }: TemplatePreviewFrameProps) => {
+const TemplatePreviewFrame = ({
+  url,
+  title,
+  imageUrl,
+  onFullscreen,
+  onMobilePreview,
+}: TemplatePreviewFrameProps) => {
   const { t } = useTranslation()
   const viewportRef = useRef<HTMLDivElement>(null)
-  const [device, setDevice] = useState<Device>('desktop')
+  const loadTimer = useRef<number | undefined>(undefined)
   const [availableSize, setAvailableSize] = useState({ width: 0, height: 0 })
+  const [loaded, setLoaded] = useState(false)
+  const [slowLoading, setSlowLoading] = useState(false)
+
+  useEffect(() => {
+    setLoaded(false)
+    setSlowLoading(false)
+    loadTimer.current = window.setTimeout(() => setSlowLoading(true), 8000)
+    return () => {
+      if (loadTimer.current !== undefined) window.clearTimeout(loadTimer.current)
+    }
+  }, [url])
 
   useEffect(() => {
     const viewport = viewportRef.current
@@ -44,27 +55,15 @@ const TemplatePreviewFrame = ({ url, title, imageUrl, onFullscreen }: TemplatePr
     return () => observer.disconnect()
   }, [])
 
-  const isPhone = device === 'phone'
-  const frameSize = isPhone ? PHONE_SHELL : DESKTOP_VIEWPORT
-  const sideBySide = isPhone && availableSize.width >= SIDE_BY_SIDE_MIN_WIDTH
-  const stackedPhone = isPhone && !sideBySide
   const padding = availableSize.width >= 640 ? 20 : 12
-  const usableWidth = Math.max(
-    0,
-    availableSize.width -
-      padding * 2 -
-      (sideBySide ? SIDE_BY_SIDE_CONTROLS_WIDTH + 20 : 0),
-  )
-  const usableHeight = Math.max(
-    0,
-    availableSize.height - padding * 2 - (stackedPhone ? STACKED_CONTROLS_RESERVE : 0),
-  )
+  const usableWidth = Math.max(0, availableSize.width - padding * 2)
+  const usableHeight = Math.max(0, availableSize.height - padding * 2)
   const scale =
     usableWidth > 0 && usableHeight > 0
-      ? Math.min(usableWidth / frameSize.width, usableHeight / frameSize.height)
+      ? Math.min(usableWidth / DESKTOP_VIEWPORT.width, usableHeight / DESKTOP_VIEWPORT.height)
       : 0.5
-  const frameWidth = frameSize.width * scale
-  const frameHeight = frameSize.height * scale
+  const frameWidth = DESKTOP_VIEWPORT.width * scale
+  const frameHeight = DESKTOP_VIEWPORT.height * scale
   const iframeTitle = t('preview.previewTitle', { title })
 
   const controlsCard = (
@@ -80,28 +79,18 @@ const TemplatePreviewFrame = ({ url, title, imageUrl, onFullscreen }: TemplatePr
       >
         <button
           type="button"
-          onClick={() => setDevice('desktop')}
-          aria-pressed={device === 'desktop'}
+          aria-pressed="true"
           aria-label={t('preview.deviceDesktop')}
-          className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border px-3 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e85a2d] focus-visible:ring-offset-2 ${
-            device === 'desktop'
-              ? 'border-[#c4471f] bg-[#fff2ea] text-[#b83d18]'
-              : 'border-[#ece7e1] bg-[#faf9f7] text-[#55514c] hover:border-[#d9d2ca] hover:text-[#111111]'
-          }`}
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#c4471f] bg-[#fff2ea] px-3 text-sm font-semibold text-[#b83d18] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e85a2d] focus-visible:ring-offset-2"
         >
           <Monitor className="h-4 w-4" aria-hidden="true" />
           <span>{t('preview.deviceDesktopLabel')}</span>
         </button>
         <button
           type="button"
-          onClick={() => setDevice('phone')}
-          aria-pressed={device === 'phone'}
+          onClick={onMobilePreview}
           aria-label={t('preview.deviceMobile')}
-          className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border px-3 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e85a2d] focus-visible:ring-offset-2 ${
-            device === 'phone'
-              ? 'border-[#c4471f] bg-[#fff2ea] text-[#b83d18]'
-              : 'border-[#ece7e1] bg-[#faf9f7] text-[#55514c] hover:border-[#d9d2ca] hover:text-[#111111]'
-          }`}
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#ece7e1] bg-[#faf9f7] px-3 text-sm font-semibold text-[#55514c] transition-colors hover:border-[#d9d2ca] hover:text-[#111111] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e85a2d] focus-visible:ring-offset-2"
         >
           <Smartphone className="h-4 w-4" aria-hidden="true" />
           <span>{t('preview.devicePhoneLabel')}</span>
@@ -142,70 +131,65 @@ const TemplatePreviewFrame = ({ url, title, imageUrl, onFullscreen }: TemplatePr
           />
         )}
 
-        <div
-          className="relative z-0 flex h-full w-full items-center justify-center gap-5 p-3 sm:p-5"
-          style={stackedPhone ? { paddingBottom: `${STACKED_CONTROLS_RESERVE}px` } : undefined}
-        >
+        <div className="relative z-0 flex h-full w-full items-center justify-center gap-5 p-3 sm:p-5">
           <div
             data-testid="preview-scaled-frame"
             className="relative z-0 shrink-0"
             style={{ width: `${frameWidth}px`, height: `${frameHeight}px` }}
           >
-            {device === 'desktop' ? (
-              <div
-                className="absolute left-0 top-0 overflow-hidden rounded-xl border border-black/10 bg-white shadow-[0_8px_20px_-12px_rgba(17,17,17,0.18)]"
-                style={{
-                  width: `${DESKTOP_VIEWPORT.width}px`,
-                  height: `${DESKTOP_VIEWPORT.height}px`,
-                  transform: `scale(${scale})`,
-                  transformOrigin: 'top left',
+            <div
+              className="absolute left-0 top-0 overflow-hidden rounded-xl border border-black/10 bg-white shadow-[0_8px_20px_-12px_rgba(17,17,17,0.18)]"
+              style={{
+                width: `${DESKTOP_VIEWPORT.width}px`,
+                height: `${DESKTOP_VIEWPORT.height}px`,
+                transform: `scale(${scale})`,
+                transformOrigin: 'top left',
+              }}
+            >
+              <iframe
+                src={url}
+                title={iframeTitle}
+                className="block border-0 bg-white"
+                style={{ width: `${DESKTOP_VIEWPORT.width}px`, height: `${DESKTOP_VIEWPORT.height}px` }}
+                sandbox="allow-scripts allow-same-origin allow-forms"
+                onLoad={() => {
+                  if (loadTimer.current !== undefined) window.clearTimeout(loadTimer.current)
+                  loadTimer.current = undefined
+                  setLoaded(true)
+                  setSlowLoading(false)
                 }}
-              >
-                <iframe
-                  src={url}
-                  title={iframeTitle}
-                  className="block border-0 bg-white"
-                  style={{ width: `${DESKTOP_VIEWPORT.width}px`, height: `${DESKTOP_VIEWPORT.height}px` }}
-                  sandbox="allow-scripts allow-same-origin allow-forms"
-                />
-              </div>
-            ) : (
-              <div
-                className="absolute left-0 top-0 overflow-hidden rounded-[48px] border-[12px] border-[#171717] bg-[#171717] shadow-[0_8px_20px_-12px_rgba(17,17,17,0.22)]"
-                style={{
-                  width: `${PHONE_SHELL.width}px`,
-                  height: `${PHONE_SHELL.height}px`,
-                  transform: `scale(${scale})`,
-                  transformOrigin: 'top left',
-                }}
-              >
-                <span
-                  className="pointer-events-none absolute left-1/2 top-[11px] z-10 h-1.5 w-16 -translate-x-1/2 rounded-full bg-black"
-                  aria-hidden="true"
-                />
-                <iframe
-                  src={url}
-                  title={iframeTitle}
-                  className="absolute left-0 top-6 block border-0 bg-white"
-                  style={{ width: `${PHONE_VIEWPORT.width}px`, height: `${PHONE_VIEWPORT.height}px` }}
-                  sandbox="allow-scripts allow-same-origin allow-forms"
-                />
-              </div>
-            )}
+              />
+            </div>
           </div>
 
-          {sideBySide && <div className="w-[300px] shrink-0">{controlsCard}</div>}
         </div>
 
-        {!sideBySide && (
-          <div
-            className={`pointer-events-none absolute inset-0 z-10 flex justify-center p-3 sm:p-5 ${
-              stackedPhone ? 'items-end' : 'items-center'
-            }`}
-          >
-            <div className="pointer-events-auto w-full max-w-[330px]">{controlsCard}</div>
+        {!loaded && (
+          <div className="pointer-events-none absolute inset-x-3 top-3 z-20 flex justify-center">
+            <div
+              role="status"
+              aria-live="polite"
+              className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-[#e8e4df] bg-white/95 px-3 py-2 text-center text-xs font-medium text-[#55514c] shadow-md backdrop-blur-md sm:px-4 sm:text-sm"
+            >
+              <Loader2 className="h-4 w-4 shrink-0 animate-spin text-[#e85a2d]" aria-hidden="true" />
+              <span>{t(slowLoading ? 'previewUi.fsLoadingSlow' : 'previewUi.fsLoading')}</span>
+              {slowLoading && (
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pointer-events-auto font-semibold text-[#b83d18] underline underline-offset-2"
+                >
+                  {t('previewUi.fsOpenTab')}
+                </a>
+              )}
+            </div>
           </div>
         )}
+
+        <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center p-3 sm:p-5">
+          <div className="pointer-events-auto w-full max-w-[330px]">{controlsCard}</div>
+        </div>
       </div>
     </section>
   )
