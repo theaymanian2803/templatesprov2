@@ -197,6 +197,7 @@ export default {
     title1: 'Des catégories,',
     title2: 'pensées',
     title3: 'avec intention.',
+    subtitle: 'Des solutions et ressources sélectionnées pour créer, lancer et développer vos projets digitaux.',
     wpThemes: 'SaaS',
     wpThemesDesc: 'Tableaux de bord d\'administration et applis produit',
     ecommerce: 'E-commerce',

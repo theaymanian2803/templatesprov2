@@ -197,6 +197,7 @@ export default {
     title1: 'Categories,',
     title2: 'curated',
     title3: 'with intent.',
+    subtitle: 'Selected solutions and resources to create, launch, and grow your digital projects.',
     wpThemes: 'SaaS',
     wpThemesDesc: 'Admin dashboards and product apps',
     ecommerce: 'E-Commerce',
