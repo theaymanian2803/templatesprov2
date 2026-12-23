@@ -1,10 +1,12 @@
 import { useQuery } from "@tanstack/react-query"
 import { listTemplates, listTemplatesPaginated, getTemplate, getCategories, searchCatalog } from "@/server/functions/templates"
 import { adminListTemplates } from "@/server/functions/admin"
+import type { TemplateSnapshot } from "@/lib/snapshot"
 
 export interface Template {
   id: string; title: string; description: string | null; admin_description?: string | null; category: string
   price: number; extended_price: number | null; image_url: string
+  snapshot?: TemplateSnapshot | null
   rating: number; sales: number; review_count?: number
   featured: boolean; features: string[]; demo_url: string | null
   source_file_url?: string | null; youtube_id: string | null; license_product?: string | null; created_at: Date; updated_at: Date
@@ -30,7 +32,7 @@ export const useTemplatesPaginated = (options?: UseTemplatesOptions) => {
 export const useTemplate = (id: string) => {
   return useQuery({
     queryKey: ["template", id],
-    queryFn: async () => getTemplate({ data: id }),
+    queryFn: async () => (await getTemplate({ data: id })) as Template | null,
     enabled: !!id,
   })
 }

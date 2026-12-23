@@ -1,4 +1,5 @@
 import { useCart } from '@/contexts/CartContext'
+import FreeGiftBadge from '@/components/FreeGiftBadge'
 import { ArrowRight, Download, ShoppingCart, Star } from '@/components/ui/icons'
 import { toast } from 'sonner'
 import { Link, useNavigate } from '@/lib/router'
@@ -101,11 +102,7 @@ const TemplateCard = ({
 
           {/* Category tag */}
           <div className="absolute top-3 left-3 flex items-center gap-2">
-            {isFree && (
-              <span className="px-2 py-1 rounded-md bg-emerald-500 text-white text-[10px] font-bold uppercase tracking-wide shadow-sm">
-                {t('card.free', { defaultValue: 'Free' })}
-              </span>
-            )}
+            {isFree && <FreeGiftBadge />}
             <span className="px-2.5 py-1 rounded-md bg-background/90 backdrop-blur-sm text-xs font-semibold text-foreground border border-border/50 shadow-sm">
               {category || 'Template'}
             </span>

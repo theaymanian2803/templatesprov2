@@ -23,6 +23,9 @@ export default {
     uncategorized: 'Uncategorized',
     showResults_one: 'Show {{count}} result',
     showResults_other: 'Show {{count}} results',
+    listView: 'List view',
+    gridView: 'Grid view',
+    clearSearch: 'Clear search',
   },
   filters: {
     category: 'Category',
@@ -45,6 +48,7 @@ export default {
   },
   shopCard: {
     readMore: 'Read more',
+    free: 'Free',
     alreadyInCart: 'Already in your cart',
     addedToCart: 'Added to cart',
     template: 'Template',

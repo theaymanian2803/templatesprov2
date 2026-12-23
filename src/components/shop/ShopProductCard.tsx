@@ -1,5 +1,6 @@
 import { useCart } from '@/contexts/CartContext'
 import { useFavorites } from '@/contexts/FavoritesContext'
+import FreeGiftBadge from '@/components/FreeGiftBadge'
 import { ArrowRight, Heart, ShoppingCart, Star } from '@/components/ui/icons'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
@@ -123,11 +124,7 @@ const ShopProductCard = ({ template, query, cardView }: ShopProductCardProps) =>
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
             <span className="absolute top-3 left-3 flex items-center gap-2">
-              {isFree && (
-                <span className="px-2 py-1 rounded bg-emerald-500 text-white text-[10px] font-bold uppercase tracking-wide">
-                  {t('shopCard.free', { defaultValue: 'Free' })}
-                </span>
-              )}
+              {isFree && <FreeGiftBadge />}
               <span className="px-2 py-1 rounded bg-white/90 backdrop-blur-sm text-[11px] font-semibold text-gray-900 border border-gray-200">
                 {template.category || t('shopCard.template')}
               </span>
@@ -183,6 +180,7 @@ const ShopProductCard = ({ template, query, cardView }: ShopProductCardProps) =>
       {/* Thumbnail */}
       <Link to={`/template/${template.id}`} className="relative md:w-[280px] shrink-0 block overflow-hidden bg-gray-100">
         <div className="relative w-full aspect-[16/10] md:aspect-auto md:h-full">
+          {isFree && <FreeGiftBadge className="absolute left-3 top-3 z-10" />}
           <img
             src={template.image_url || '/placeholder.svg'}
             alt={template.title}

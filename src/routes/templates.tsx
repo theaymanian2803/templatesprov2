@@ -120,6 +120,21 @@ const Templates = () => {
 
   const hasActiveFilters = filters.category || searchQuery.trim() || filters.minPrice || filters.maxPrice || filters.onSale || filters.sales.length > 0 || filters.rating !== null
 
+  // Mobile filter drawer: Escape closes it and the page behind cannot scroll.
+  useEffect(() => {
+    if (!mobileFiltersOpen) return
+    const previousOverflow = document.body.style.overflow
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileFiltersOpen(false)
+    }
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [mobileFiltersOpen])
+
   return (
     <main className="min-h-screen bg-white">
       <Navbar />
@@ -139,8 +154,9 @@ const Templates = () => {
               {searchQuery && (
                 <button
                   type="button"
+                  aria-label={t('templatesPage.clearSearch', { defaultValue: 'Clear search' })}
                   onClick={() => setSearchQuery('')}
-                  className="px-3 text-gray-400 hover:text-gray-600">
+                  className="px-3 py-2 text-gray-400 hover:text-gray-600">
                   <X className="w-4 h-4" />
                 </button>
               )}
@@ -159,11 +175,11 @@ const Templates = () => {
           </div>
 
           {/* Filter & Refine header */}
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-4 border-b border-gray-200 mb-6">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between pb-4 border-b border-gray-200 mb-6">
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setMobileFiltersOpen(true)}
-                className="lg:hidden flex items-center gap-2 px-4 py-2 border border-gray-300 rounded text-sm font-medium text-gray-700 hover:bg-gray-50">
+                className="lg:hidden inline-flex shrink-0 items-center gap-2 whitespace-nowrap px-4 py-2 border border-gray-300 rounded text-sm font-medium text-gray-700 hover:bg-gray-50">
                 <Filter className="w-4 h-4" />
                 {t('templatesPage.filterRefine')}
                 {hasActiveFilters && (
@@ -178,28 +194,36 @@ const Templates = () => {
               </span>
             </div>
 
-            <div className="flex items-center gap-4">
-              <span className="text-xs text-gray-500 hidden md:block">{t('templatesPage.priceDisclaimer')}</span>
+            <div className="flex w-full min-w-0 flex-wrap items-center gap-3 lg:w-auto lg:flex-nowrap">
+              <span className="text-xs text-gray-500 hidden xl:block">{t('templatesPage.priceDisclaimer')}</span>
               {/* View toggle */}
-              <div className="flex items-center gap-1 border border-gray-300 rounded overflow-hidden">
+              <div className="flex shrink-0 items-center gap-1 border border-gray-300 rounded overflow-hidden">
                 <button
-                  onClick={() => setViewMode('list')}
-                  className={`p-2 transition-colors ${viewMode === 'list' ? 'bg-gradient-to-b from-[#d95427] to-[#a93410] text-white' : 'text-gray-500 hover:bg-[#fff2ea] hover:text-[#b83d18]'}`}>
-                  <List className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={() => setViewMode('grid')}
-                  className={`p-2 transition-colors ${viewMode === 'grid' ? 'bg-gradient-to-b from-[#d95427] to-[#a93410] text-white' : 'text-gray-500 hover:bg-[#fff2ea] hover:text-[#b83d18]'}`}>
-                  <LayoutGrid className="w-4 h-4" />
-                </button>
+                type="button"
+                aria-pressed={viewMode === 'list'}
+                aria-label={t('templatesPage.listView', { defaultValue: 'List view' })}
+                onClick={() => setViewMode('list')}
+                className={`p-2 transition-colors ${viewMode === 'list' ? 'bg-gradient-to-b from-[#d95427] to-[#a93410] text-white' : 'text-gray-500 hover:bg-[#fff2ea] hover:text-[#b83d18]'}`}>
+                <List className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                aria-pressed={viewMode === 'grid'}
+                aria-label={t('templatesPage.gridView', { defaultValue: 'Grid view' })}
+                onClick={() => setViewMode('grid')}
+                className={`p-2 transition-colors ${viewMode === 'grid' ? 'bg-gradient-to-b from-[#d95427] to-[#a93410] text-white' : 'text-gray-500 hover:bg-[#fff2ea] hover:text-[#b83d18]'}`}>
+                <LayoutGrid className="w-4 h-4" />
+              </button>
               </div>
               {/* Sort buttons */}
-              <div className="flex items-center gap-1 border border-gray-300 rounded overflow-hidden">
+              <div className="flex w-full min-w-0 flex-wrap items-center gap-1 rounded border border-gray-300 sm:w-auto sm:flex-1 lg:flex-none lg:flex-nowrap">
                 {(['best_match', 'best_sellers', 'newest', 'best_rated', 'trending', 'price'] as SortOption[]).map((opt) => (
                   <button
                     key={opt}
+                    type="button"
+                    aria-pressed={sortBy === opt}
                     onClick={() => setSortBy(opt)}
-                    className={`px-3 py-1.5 text-xs font-medium transition-colors ${
+                    className={`shrink-0 whitespace-nowrap px-3 py-1.5 text-xs font-medium transition-colors ${
                       sortBy === opt ? 'bg-gradient-to-b from-[#d95427] to-[#a93410] text-white' : 'bg-white text-gray-700 hover:bg-[#fff2ea] hover:text-[#b83d18]'
                     }`}>
                     {opt === 'best_match' ? t('templatesPage.sortBestMatch') : opt === 'best_sellers' ? t('templatesPage.sortBestSellers') : opt === 'newest' ? t('templatesPage.sortNewest') : opt === 'best_rated' ? t('templatesPage.sortBestRated') : opt === 'trending' ? t('templatesPage.sortTrending') : t('templatesPage.sortPrice')}
@@ -234,8 +258,9 @@ const Templates = () => {
                 <span className="font-bold text-gray-900">{totalCount}</span>{' '}
                 {t('templatesPage.itemsIn', { count: totalCount })}{' '}
                 <button
+                  type="button"
                   onClick={() => setFilters({ ...filters, category: null })}
-                  className="text-[#b83d18] hover:underline">
+                  className="inline-flex min-h-6 items-center py-1 -my-1 text-[#b83d18] hover:underline">
                   {t('templatesPage.allCategories')}
                 </button>
                 {filters.category && <> / <span className="text-gray-900">{filters.category}</span></>}
@@ -250,17 +275,17 @@ const Templates = () => {
               {isLoading ? (
                 <div className="flex flex-col gap-4">
                   {Array.from({ length: 5 }).map((_, i) => (
-                    <div key={i} className="flex bg-white border border-gray-200 rounded-lg p-4 gap-4">
-                      <Skeleton className="w-[280px] aspect-[16/10] rounded" />
+                    <div key={i} className="flex flex-col md:flex-row bg-white border border-gray-200 rounded-lg p-4 gap-4">
+                      <Skeleton className="w-full md:w-[280px] aspect-[16/10] rounded shrink-0" />
                       <div className="flex-1 space-y-3">
                         <Skeleton className="h-5 w-2/3" />
                         <Skeleton className="h-4 w-1/3" />
                         <Skeleton className="h-4 w-1/2" />
                         <Skeleton className="h-4 w-3/5" />
                       </div>
-                      <div className="w-[200px] space-y-3">
-                        <Skeleton className="h-6 w-16 ml-auto" />
-                        <Skeleton className="h-4 w-20 ml-auto" />
+                      <div className="w-full md:w-[200px] space-y-3 shrink-0">
+                        <Skeleton className="h-6 w-16 md:ml-auto" />
+                        <Skeleton className="h-4 w-20 md:ml-auto" />
                         <Skeleton className="h-10 w-full" />
                       </div>
                     </div>
@@ -348,13 +373,18 @@ const Templates = () => {
           className="fixed inset-0 z-[60] lg:hidden bg-black/50"
           onClick={() => setMobileFiltersOpen(false)}>
           <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={t('templatesPage.filterRefine')}
             className="absolute top-0 left-0 h-full w-80 max-w-[85vw] bg-white p-5 overflow-y-auto"
             onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-4 pb-3 border-b border-gray-200">
               <h2 className="font-bold text-gray-900">{t('templatesPage.filterRefine')}</h2>
               <button
+                type="button"
+                aria-label={t('common.close', { defaultValue: 'Close' })}
                 onClick={() => setMobileFiltersOpen(false)}
-                className="w-8 h-8 rounded flex items-center justify-center hover:bg-gray-100">
+                className="w-9 h-9 rounded flex items-center justify-center hover:bg-gray-100">
                 <X className="w-5 h-5" />
               </button>
             </div>

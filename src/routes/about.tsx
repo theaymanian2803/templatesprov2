@@ -134,7 +134,7 @@ const AboutUs = () => {
       </section>
 
       {/* ── Mission ── */}
-      <section className="py-24">
+      <section className="py-24 overflow-hidden">
         <div className="container mx-auto">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }}>
@@ -147,7 +147,7 @@ const AboutUs = () => {
               <motion.div variants={fadeUp} custom={2} className="space-y-4 text-gray-500 text-lg leading-[1.7]">
                 {missionParagraphs.map((p, i) => <p key={i}>{p}</p>)}
               </motion.div>
-              <motion.div variants={fadeUp} custom={3} className="mt-8 flex items-center gap-6">
+              <motion.div variants={fadeUp} custom={3} className="mt-8 flex flex-wrap items-center gap-4 sm:gap-6">
                 {awards.map((award, i) => (
                   <div key={i} className="flex items-center gap-3">
                     {i === 0 ? <Award className="w-8 h-8 text-orange-500" /> : <Shield className="w-8 h-8 text-orange-500" />}
@@ -155,7 +155,7 @@ const AboutUs = () => {
                       <div className="font-bold text-gray-900">{award.title}</div>
                       <div className="text-sm text-gray-500">{award.subtitle}</div>
                     </div>
-                    {i < awards.length - 1 && <div className="w-px h-10 bg-gray-200 ml-6" />}
+                    {i < awards.length - 1 && <div className="hidden sm:block w-px h-10 bg-gray-200 ml-2 sm:ml-6" />}
                   </div>
                 ))}
               </motion.div>
@@ -163,7 +163,7 @@ const AboutUs = () => {
 
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={2} className="relative">
               <div className="relative rounded-xl overflow-hidden shadow-lg">
-                <img src={MISSION_IMAGE_URL} alt={t('about.missionImageAlt')} loading="lazy" decoding="async" width={700} height={500} className="w-full h-[450px] object-cover" />
+                <img src={MISSION_IMAGE_URL} alt={t('about.missionImageAlt')} loading="lazy" decoding="async" width={700} height={500} className="w-full h-[280px] sm:h-[360px] lg:h-[450px] object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
               </div>
               <div className="absolute -bottom-6 -right-6 w-32 h-32 rounded-xl bg-orange-100 blur-2xl" />

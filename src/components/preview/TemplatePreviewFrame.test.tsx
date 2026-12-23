@@ -7,10 +7,126 @@ import frComponents from '@/i18n/locales/fr.components'
 import arComponents from '@/i18n/locales/ar.components'
 import TemplatePreviewFrame from './TemplatePreviewFrame'
 
+const snapshot = {
+  avif: { w720: 'https://cdn.test/snap-720.avif', w1440: 'https://cdn.test/snap-1440.avif' },
+  webp: { w720: 'https://cdn.test/snap-720.webp', w1440: 'https://cdn.test/snap-1440.webp' },
+  width: 1440,
+  height: 900,
+}
+
 describe('TemplatePreviewFrame', () => {
   afterEach(() => {
     vi.useRealTimers()
     vi.restoreAllMocks()
+  })
+
+  it('renders a static picture snapshot instead of the live iframe', () => {
+    const { container } = render(
+      <TemplatePreviewFrame
+        url="https://example.com"
+        title="My Template"
+        imageUrl="/preview.jpg"
+        snapshot={snapshot}
+        onFullscreen={vi.fn()}
+        onMobilePreview={vi.fn()}
+      />,
+    )
+
+    expect(screen.queryByTitle(/My Template/)).not.toBeInTheDocument()
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
+    const img = screen.getByRole('img', { name: /My Template/ })
+    expect(img).toHaveAttribute('src', snapshot.webp.w1440)
+    expect(img).toHaveAttribute(
+      'srcset',
+      `${snapshot.webp.w720} 720w, ${snapshot.webp.w1440} 1440w`,
+    )
+    expect(img).toHaveAttribute('width', '1440')
+    expect(img).toHaveAttribute('height', '900')
+    const avif = container.querySelector('source[type="image/avif"]')
+    const webp = container.querySelector('source[type="image/webp"]')
+    expect(avif).toHaveAttribute(
+      'srcset',
+      `${snapshot.avif.w720} 720w, ${snapshot.avif.w1440} 1440w`,
+    )
+    expect(webp).toHaveAttribute(
+      'srcset',
+      `${snapshot.webp.w720} 720w, ${snapshot.webp.w1440} 1440w`,
+    )
+  })
+
+  it('reveals a snapshot that finished loading before hydration', () => {
+    vi.spyOn(window.HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(true)
+    vi.spyOn(window.HTMLImageElement.prototype, 'naturalWidth', 'get').mockReturnValue(1440)
+    render(
+      <TemplatePreviewFrame
+        url="https://example.com"
+        title="My Template"
+        imageUrl="/preview.jpg"
+        snapshot={snapshot}
+        onFullscreen={vi.fn()}
+        onMobilePreview={vi.fn()}
+      />,
+    )
+
+    expect(screen.getByRole('img', { name: /My Template/ }).className).toContain('opacity-100')
+  })
+
+  it('crossfades the snapshot in after it loads', () => {
+    render(
+      <TemplatePreviewFrame
+        url="https://example.com"
+        title="My Template"
+        imageUrl="/preview.jpg"
+        snapshot={snapshot}
+        onFullscreen={vi.fn()}
+        onMobilePreview={vi.fn()}
+      />,
+    )
+
+    const img = screen.getByRole('img', { name: /My Template/ })
+    expect(img.className).toContain('opacity-0')
+    fireEvent.load(img)
+    expect(img.className).toContain('opacity-100')
+  })
+
+  it('falls back to the live iframe when the snapshot fails to load', () => {
+    render(
+      <TemplatePreviewFrame
+        url="https://example.com"
+        title="My Template"
+        imageUrl="/preview.jpg"
+        snapshot={snapshot}
+        onFullscreen={vi.fn()}
+        onMobilePreview={vi.fn()}
+      />,
+    )
+
+    fireEvent.error(screen.getByRole('img', { name: /My Template/ }))
+
+    expect(screen.getByTitle(/My Template/)).toHaveStyle({ width: '1440px', height: '900px' })
+    expect(screen.getByRole('status')).toHaveTextContent('Le site web est en cours de chargement')
+  })
+
+  it('keeps desktop, phone, and fullscreen controls working with a snapshot', () => {
+    const onFullscreen = vi.fn()
+    const onMobilePreview = vi.fn()
+    render(
+      <TemplatePreviewFrame
+        url="https://example.com"
+        title="My Template"
+        imageUrl="/preview.jpg"
+        snapshot={snapshot}
+        onFullscreen={onFullscreen}
+        onMobilePreview={onMobilePreview}
+      />,
+    )
+
+    expect(screen.getByRole('button', { name: 'Aperçu bureau' })).toHaveAttribute('aria-pressed', 'true')
+    fireEvent.click(screen.getByRole('button', { name: 'Aperçu mobile' }))
+    fireEvent.click(screen.getByRole('button', { name: /Voir en plein/ }))
+
+    expect(onMobilePreview).toHaveBeenCalledTimes(1)
+    expect(onFullscreen).toHaveBeenCalledTimes(1)
   })
 
   it('shows the fullscreen hint and a prominent fullscreen action', () => {

@@ -9,25 +9,65 @@ interface R2ImageUploadProps {
   onChange: (url: string) => void
 }
 
+const MAX_IMAGE_SIDE = 1200
+const WEBP_QUALITY = 0.8
+
+// Resize + compress to WebP in the browser so template thumbnails stay small
+// (~100-250 KB instead of multi-MB PNGs) before they ever reach R2.
+async function optimizeImage(file: File): Promise<File> {
+  const objectUrl = URL.createObjectURL(file)
+  try {
+    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const el = new Image()
+      el.onload = () => resolve(el)
+      el.onerror = () => reject(new Error('Could not read image'))
+      el.src = objectUrl
+    })
+
+    const scale = Math.min(1, MAX_IMAGE_SIDE / Math.max(img.naturalWidth, img.naturalHeight))
+    const width = Math.max(1, Math.round(img.naturalWidth * scale))
+    const height = Math.max(1, Math.round(img.naturalHeight * scale))
+
+    const canvas = document.createElement('canvas')
+    canvas.width = width
+    canvas.height = height
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return file
+    ctx.drawImage(img, 0, 0, width, height)
+
+    const blob = await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob((b) => resolve(b), 'image/webp', WEBP_QUALITY),
+    )
+    if (!blob || blob.size >= file.size) return file
+    return new File([blob], 'image.webp', { type: 'image/webp' })
+  } catch {
+    return file
+  } finally {
+    URL.revokeObjectURL(objectUrl)
+  }
+}
+
 export function R2ImageUpload({ value, onChange }: R2ImageUploadProps) {
   const [isUploading, setIsUploading] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
   const { toast } = useToast()
 
   const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0]
-    if (!file) return
+    const inputFile = event.target.files?.[0]
+    if (!inputFile) return
 
     try {
       setIsUploading(true)
 
-      const fileExt = file.name.split('.').pop()
+      const file = await optimizeImage(inputFile)
+      const fileExt = file === inputFile ? inputFile.name.split('.').pop() : 'webp'
+      const contentType = file === inputFile ? inputFile.type : 'image/webp'
       const fileName = `${Math.random().toString(36).substring(2, 15)}-${Date.now()}.${fileExt}`
 
       console.log('1. Asking for upload ticket...')
 
       const { uploadUrl, publicUrl } = await getR2UploadUrl({
-        data: { fileName, contentType: file.type },
+        data: { fileName, contentType },
       })
 
       console.log('2. UPLOAD URL (Should be ugly and long):', uploadUrl)
@@ -46,7 +86,8 @@ export function R2ImageUpload({ value, onChange }: R2ImageUploadProps) {
       const uploadResponse = await fetch(uploadUrl, {
         method: 'PUT',
         headers: {
-          'Content-Type': file.type,
+          'Content-Type': contentType,
+          'Cache-Control': 'public, max-age=31536000, immutable',
         },
         body: file,
       })

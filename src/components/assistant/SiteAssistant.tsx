@@ -109,10 +109,12 @@ export function SiteAssistant() {
   if (!configured) return null
 
   return (
-    <div className="fixed bottom-24 right-6 z-50">
+    <div className="fixed bottom-24 right-4 z-30 sm:right-6">
       {open && (
-        <div className="absolute bottom-16 right-0 w-[360px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-border/50 bg-card shadow-2xl">
-          <div className="flex items-center gap-3 bg-primary px-5 py-4">
+        <div
+          id="site-assistant-panel"
+          className="absolute bottom-16 right-0 flex max-h-[calc(100dvh-11rem)] w-[360px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-border/50 bg-card shadow-2xl">
+          <div className="flex shrink-0 items-center gap-3 bg-primary px-5 py-4">
             <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary-foreground/15">
               <Bot className="h-5 w-5 text-primary-foreground" />
             </div>
@@ -125,14 +127,14 @@ export function SiteAssistant() {
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="text-primary-foreground/80 hover:text-primary-foreground"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-primary-foreground/80 transition-colors hover:bg-white/15 hover:text-primary-foreground"
               aria-label={t('assistant.close')}
             >
               <X className="h-5 w-5" />
             </button>
           </div>
 
-          <div ref={scrollRef} className="max-h-[55vh] min-h-[280px] overflow-y-auto p-4">
+          <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto p-4">
             <div className="space-y-3">
               {thread.map((message, index) => (
                 <div
@@ -184,7 +186,7 @@ export function SiteAssistant() {
               event.preventDefault()
               void send(input)
             }}
-            className="flex items-end gap-2 border-t border-border/50 p-3"
+            className="flex shrink-0 items-end gap-2 border-t border-border/50 p-3"
           >
             <textarea
               value={input}
@@ -209,7 +211,7 @@ export function SiteAssistant() {
             </button>
           </form>
 
-          <p className="px-4 pb-3 text-[10px] leading-4 text-muted-foreground">
+          <p className="shrink-0 px-4 pb-3 text-[10px] leading-4 text-muted-foreground">
             {t('assistant.disclaimer')}
           </p>
         </div>
@@ -218,11 +220,13 @@ export function SiteAssistant() {
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
-        className="btn-brand flex h-14 items-center gap-2 rounded-full px-4 transition-transform hover:scale-105"
+        className="btn-brand flex h-14 w-14 items-center justify-center gap-2 rounded-full px-0 transition-transform hover:scale-105 sm:w-auto sm:px-4"
         aria-label={t('assistant.launcher')}
+        aria-expanded={open}
+        aria-controls="site-assistant-panel"
       >
-        <Sparkles className="h-5 w-5" />
-        <span className="text-sm font-semibold">{t('assistant.launcher')}</span>
+        <Sparkles className="h-5 w-5 shrink-0" />
+        <span className="hidden text-sm font-semibold sm:inline">{t('assistant.launcher')}</span>
       </button>
     </div>
   )

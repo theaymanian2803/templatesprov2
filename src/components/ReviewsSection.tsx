@@ -215,14 +215,24 @@ const ReviewsSection = () => {
                     <Skeleton className="h-3 w-4/5 bg-[#F5F4F0]" />
                   </div>
                 ))
-              : reviews?.map((review, index) => (
+              : reviews?.map((review, index) => {
+                  // Keep the section scannable on small screens: 4 on phones, 6 on tablets, 9 on desktop.
+                  const responsiveVisibility =
+                    index >= 9
+                      ? 'hidden'
+                      : index >= 6
+                        ? 'hidden lg:block'
+                        : index >= 4
+                          ? 'hidden sm:block'
+                          : ''
+                  return (
                   <motion.div
                     key={review.id}
                     initial={false}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.06, duration: 0.4 }}
-                    className="group relative rounded-xl bg-white border border-[#EAEAEA] p-6 hover:border-[#e85a2d]/40 transition-colors duration-300">
+                    className={`group relative rounded-xl bg-white border border-[#EAEAEA] p-6 hover:border-[#e85a2d]/40 transition-colors duration-300 ${responsiveVisibility}`}>
                     {/* hover glow */}
                     <div
                       aria-hidden
@@ -303,7 +313,7 @@ const ReviewsSection = () => {
                       </div>
                     </div>
                   </motion.div>
-                ))}
+                )})}
           </div>
         </div>
       </div>

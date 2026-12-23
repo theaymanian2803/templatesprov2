@@ -15,9 +15,11 @@ import { useCart } from '@/contexts/CartContext'
 import { useToast } from '@/hooks/use-toast'
 import { useAllAccessPass } from '@/hooks/useAllAccessPass'
 import { useTemplate } from '@/hooks/useTemplates'
+import { getTemplate } from '@/server/functions/templates'
 import { getTemplateDownloadUrl } from '@/server/functions/dashboard'
 import { recordDownload } from '@/server/functions/downloads'
 import { getDirectDownloadUrl } from '@/lib/utils'
+import { pickTemplate } from '@/lib/templateView'
 import { resolveTemplateAction } from '@/lib/templateAction'
 import { ArrowLeft, Download, Home } from '@/components/ui/icons'
 import { useState } from 'react'
@@ -27,7 +29,10 @@ import { Link, useNavigate, useParams } from '@/lib/router'
 
 const TemplatePreview = () => {
   const { id } = useParams<{ id: string }>()
-  const { data: template, isLoading, error } = useTemplate(id || '')
+  const loaderData = Route.useLoaderData()
+  const { data: queryTemplate, isLoading: queryLoading } = useTemplate(id || '')
+  const template = pickTemplate(queryTemplate, loaderData?.template)
+  const isLoading = !template && queryLoading
   const { addToCart } = useCart()
   const { user } = useAuth()
   const { data: allAccessPass } = useAllAccessPass()
@@ -118,7 +123,7 @@ const TemplatePreview = () => {
     )
   }
 
-  if (error || !template) {
+  if (!template) {
     return (
       <main className="min-h-screen bg-background">
         <Navbar />
@@ -211,6 +216,7 @@ const TemplatePreview = () => {
                   url={liveUrl}
                   title={template.title}
                   imageUrl={template.image_url || undefined}
+                  snapshot={template.snapshot}
                   onFullscreen={openDesktopPreview}
                   onMobilePreview={openPhonePreview}
                 />
@@ -280,4 +286,25 @@ const TemplatePreview = () => {
   )
 }
 
-export const Route = createFileRoute('/template/$id')({ component: TemplatePreview })
+export const Route = createFileRoute('/template/$id')({
+  component: TemplatePreview,
+  loader: async ({ params }) => ({
+    template: await getTemplate({ data: params.id }),
+  }),
+  head: ({ loaderData }) => {
+    const snapshot = loaderData?.template?.snapshot
+    if (!snapshot) return {}
+    return {
+      links: [
+        {
+          rel: 'preload',
+          as: 'image',
+          type: 'image/avif',
+          imageSrcSet: `${snapshot.avif.w720} 720w, ${snapshot.avif.w1440} 1440w`,
+          imageSizes: '(min-width: 1024px) 760px, calc(100vw - 32px)',
+          ...{ fetchpriority: 'high' },
+        } as React.JSX.IntrinsicElements['link'],
+      ],
+    }
+  },
+})

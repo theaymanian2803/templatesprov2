@@ -1,4 +1,5 @@
 import { sqliteTable, text, integer, real, uniqueIndex, index } from 'drizzle-orm/sqlite-core'
+import type { TemplateSnapshot } from '../../lib/snapshot'
 
 export const profiles = sqliteTable('profiles', {
   id: text('id').primaryKey().$defaultFn(() => crypto.randomUUID()),
@@ -31,6 +32,7 @@ export const templates = sqliteTable('templates', {
   price: real('price').notNull().default(0),
   extended_price: real('extended_price'),
   image_url: text('image_url').notNull(),
+  snapshot: text('snapshot', { mode: 'json' }).$type<TemplateSnapshot | null>(),
   gallery_images: text('gallery_images', { mode: 'json' }).$type<string[]>().notNull().default([]),
   rating: real('rating').default(0),
   sales: integer('sales').default(0),

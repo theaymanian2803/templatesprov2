@@ -12,17 +12,16 @@ export interface LandingSectionDefinition {
 
 export const LANDING_SECTIONS: LandingSectionDefinition[] = [
   { key: 'hero', label: 'Hero' },
-  { key: 'promo', label: 'All-Access promo' },
-  { key: 'categories', label: 'Categories' },
-  { key: 'unique', label: 'Unique themes banner' },
-  { key: 'featured', label: 'Featured themes' },
-  { key: 'showcase', label: 'Website & app showcase' },
   { key: 'templates', label: 'New arrivals' },
-  { key: 'pricing', label: 'Pricing' },
-  { key: 'deployment', label: 'How deployment works' },
+  { key: 'categories', label: 'Categories' },
+  { key: 'showcase', label: 'Website & app showcase' },
+  { key: 'unique', label: 'Unique themes banner' },
   { key: 'reviews', label: 'Reviews' },
-  { key: 'spa', label: 'Spa & wellness' },
+  { key: 'deployment', label: 'How deployment works' },
+  { key: 'pricing', label: 'Pricing' },
+  { key: 'promo', label: 'All-Access promo' },
   { key: 'realestate', label: 'Real estate' },
+  { key: 'spa', label: 'Spa & wellness' },
 ]
 
 export const LANDING_SECTION_KEYS = LANDING_SECTIONS.map((s) => s.key)

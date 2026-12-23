@@ -43,6 +43,25 @@ Guidelines:
   first.
 - Migrations are append-only. Never edit an already-applied migration file.
 
+## Template preview snapshots
+
+The single-template page renders a static preview snapshot instead of loading the
+live demo iframe on first paint. Snapshots are 1440×900 / 720×450 AVIF + WebP
+files stored in R2 under `snapshots/` and referenced from `templates.snapshot`.
+
+```sh
+npm run snapshot:templates                    # regenerate all templates with a demo_url
+npm run snapshot:templates -- --only-missing  # only templates without a snapshot
+npm run snapshot:templates -- --id <id>       # regenerate one template
+npm run snapshot:templates -- --url <url> --prefix showcase --dismiss-aria "Passer la visite"
+                                              # refresh the landing showcase snapshot (prints new URLs)
+```
+
+- Requires a local Chrome/Edge (or set `CHROME_PATH`) and the standard Turso + R2
+  env vars. Capture failures leave `snapshot` unchanged/null and the page falls
+  back to the live iframe.
+- Re-snapshot a template whenever its `demo_url` or design changes.
+
 ## Database backup & restore (Turso)
 
 Back up before any risky change (schema rebuilds, bulk data edits, incidents).

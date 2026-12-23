@@ -37,7 +37,7 @@ const CookieConsent = () => {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 100, opacity: 0 }}
           transition={{ type: "spring", stiffness: 300, damping: 30 }}
-          className="fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:bottom-6 md:max-w-md z-50"
+          className="fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:bottom-6 md:max-w-md z-40"
         >
           <div className="glass-card rounded-2xl border border-border/50 p-5 shadow-xl bg-card">
             <div className="flex items-start gap-3">
@@ -48,8 +48,10 @@ const CookieConsent = () => {
                 <div className="flex items-start justify-between">
                   <h4 className="font-semibold text-foreground text-sm">{t('cookieConsent.title')}</h4>
                   <button
+                    type="button"
                     onClick={handleDecline}
-                    className="text-muted-foreground hover:text-foreground transition-colors -mt-1 -mr-1"
+                    aria-label={t('common.close', { defaultValue: 'Close' })}
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-black/5 hover:text-foreground -mt-2 -mr-2"
                   >
                     <X className="w-4 h-4" />
                   </button>

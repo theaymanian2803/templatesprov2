@@ -29,6 +29,9 @@ export default {
     showResults_few: 'عرض {{count}} نتائج',
     showResults_many: 'عرض {{count}} نتيجة',
     showResults_other: 'عرض {{count}} نتيجة',
+    listView: 'عرض القائمة',
+    gridView: 'عرض الشبكة',
+    clearSearch: 'مسح البحث',
   },
   filters: {
     category: 'الفئة',
@@ -54,6 +57,7 @@ export default {
   },
   shopCard: {
     readMore: 'اقرأ المزيد',
+    free: 'مجاناً',
     alreadyInCart: 'موجود بالفعل في سلة التسوق',
     addedToCart: 'أُضيف إلى سلة التسوق',
     template: 'قالب',

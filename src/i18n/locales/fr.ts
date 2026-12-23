@@ -7,6 +7,7 @@ export default {
     openMenu: 'Ouvrir le menu',
     loading: 'Chargement…',
     skipToContent: 'Aller au contenu',
+    close: 'Fermer',
   },
   nav: {
     hosting: "Hébergement",
@@ -226,6 +227,10 @@ export default {
     subtitle:
       'Chaque template est vérifié à la main avant sa mise en ligne — ce que vous téléchargez correspond exactement à ce qui a été promis.',
     viewAll: 'Voir tous les thèmes',
+    modern: 'Modernes',
+    responsive: 'Responsive',
+    customizable: 'Personnalisables',
+    reliable: 'Fiables',
   },
   featured: {
     badge: 'En vedette',
@@ -308,6 +313,8 @@ export default {
   card: {
     readMore: 'En savoir plus',
     hot: 'Tendance',
+    free: 'Gratuit',
+    freeGift: 'Gratuit',
     sales: '{{count}} ventes',
     inCart: 'Dans le panier',
     addToCart: 'Ajouter au panier',

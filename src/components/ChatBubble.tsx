@@ -54,18 +54,19 @@ const ChatBubble = () => {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50">
+    <div className="fixed bottom-4 right-4 z-30 sm:bottom-6 sm:right-6">
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            id="chat-bubble-panel"
             initial={false}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.9 }}
             transition={{ type: "spring", stiffness: 300, damping: 25 }}
-            className="absolute bottom-16 right-0 w-[360px] max-w-[calc(100vw-2rem)] rounded-2xl border border-border/50 bg-card shadow-[0_8px_24px_-12px_rgba(17,17,17,0.18)] overflow-hidden"
+            className="absolute bottom-16 right-0 flex max-h-[calc(100dvh-6rem)] w-[360px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-border/50 bg-card shadow-[0_8px_24px_-12px_rgba(17,17,17,0.18)]"
           >
             {/* Header */}
-            <div className="bg-primary px-5 py-4 flex items-center gap-3">
+            <div className="flex shrink-0 items-center gap-3 bg-primary px-5 py-4">
               <div className="flex-1">
                 <h3 className="font-semibold text-primary-foreground text-sm">
                   WhatsApp
@@ -74,14 +75,19 @@ const ChatBubble = () => {
                   {t('chat.headerSubtitle')}
                 </p>
               </div>
-              <button onClick={handleClose} className="text-primary-foreground/80 hover:text-primary-foreground">
+              <button
+                type="button"
+                onClick={handleClose}
+                aria-label={t('common.close', { defaultValue: 'Close' })}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full text-primary-foreground/80 transition-colors hover:bg-white/15 hover:text-primary-foreground"
+              >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* WhatsApp View */}
-            <div className="flex flex-col h-[400px]">
-              <div className="flex-1 overflow-y-auto p-5 space-y-4">
+            <div className="flex min-h-0 flex-1 flex-col">
+              <div className="min-h-0 flex-1 overflow-y-auto p-5 space-y-4">
                 <div className="flex items-center gap-3 p-4 rounded-xl bg-muted/50">
                   <div className="w-12 h-12 rounded-full bg-green-500/10 flex items-center justify-center shrink-0 text-green-600">
                     <WhatsAppIcon />
@@ -104,7 +110,7 @@ const ChatBubble = () => {
                 </div>
               </div>
 
-              <div className="p-4 border-t border-border/50">
+              <div className="shrink-0 p-4 border-t border-border/50">
                 <Button
                   type="button"
                   onClick={handleOpenWhatsAppChat}
@@ -122,9 +128,13 @@ const ChatBubble = () => {
 
       {/* Floating Button */}
       <motion.button
+        type="button"
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         onClick={() => (isOpen ? handleClose() : setIsOpen(true))}
+        aria-label={isOpen ? t('common.close', { defaultValue: 'Close' }) : t('chat.openChat')}
+        aria-expanded={isOpen}
+        aria-controls="chat-bubble-panel"
         className="btn-brand w-14 h-14 rounded-full flex items-center justify-center"
       >
         <AnimatePresence mode="wait">
@@ -144,3 +154,4 @@ const ChatBubble = () => {
 };
 
 export default ChatBubble;
+// end ChatBubble

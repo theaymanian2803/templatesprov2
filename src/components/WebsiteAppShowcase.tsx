@@ -1,9 +1,25 @@
 import { useTranslation } from 'react-i18next'
 import { ArrowRight, MonitorSmartphone } from '@/components/ui/icons'
 import { Link } from '@/lib/router'
+import type { TemplateSnapshot } from '@/lib/snapshot'
 
-const WEBSITE_PREVIEW_URL = 'https://animalsfoodprotemplates.unccode.site/'
 const WEBSITE_PREVIEW_LABEL = 'animalsfoodprotemplates.unccode.site'
+const SHOWCASE_SIZES = '(min-width: 1280px) 1152px, 100vw'
+
+// Regenerate with:
+// npm run snapshot:templates -- --url https://animalsfoodprotemplates.unccode.site/ --prefix showcase --dismiss-aria "Passer la visite"
+const SHOWCASE_SNAPSHOT: TemplateSnapshot = {
+  avif: {
+    w720: 'https://pub-3fe2b2a234a04507951dc3d5646b7a33.r2.dev/snapshots/showcase-16ff606685-720.avif',
+    w1440: 'https://pub-3fe2b2a234a04507951dc3d5646b7a33.r2.dev/snapshots/showcase-16ff606685-1440.avif',
+  },
+  webp: {
+    w720: 'https://pub-3fe2b2a234a04507951dc3d5646b7a33.r2.dev/snapshots/showcase-16ff606685-720.webp',
+    w1440: 'https://pub-3fe2b2a234a04507951dc3d5646b7a33.r2.dev/snapshots/showcase-16ff606685-1440.webp',
+  },
+  width: 1440,
+  height: 900,
+}
 
 const WebsiteAppShowcase = () => {
   const { t } = useTranslation()
@@ -28,15 +44,29 @@ const WebsiteAppShowcase = () => {
             </div>
 
             <div className="showcase-viewport">
-              <iframe
-                src={WEBSITE_PREVIEW_URL}
-                title={t('showcase.websiteLabel')}
-                loading="lazy"
-                scrolling="no"
-                tabIndex={-1}
-                sandbox="allow-scripts allow-same-origin allow-forms"
-                className="showcase-iframe"
-              />
+              <picture>
+                <source
+                  type="image/avif"
+                  srcSet={`${SHOWCASE_SNAPSHOT.avif.w720} 720w, ${SHOWCASE_SNAPSHOT.avif.w1440} 1440w`}
+                  sizes={SHOWCASE_SIZES}
+                />
+                <source
+                  type="image/webp"
+                  srcSet={`${SHOWCASE_SNAPSHOT.webp.w720} 720w, ${SHOWCASE_SNAPSHOT.webp.w1440} 1440w`}
+                  sizes={SHOWCASE_SIZES}
+                />
+                <img
+                  src={SHOWCASE_SNAPSHOT.webp.w1440}
+                  srcSet={`${SHOWCASE_SNAPSHOT.webp.w720} 720w, ${SHOWCASE_SNAPSHOT.webp.w1440} 1440w`}
+                  sizes={SHOWCASE_SIZES}
+                  width={SHOWCASE_SNAPSHOT.width}
+                  height={SHOWCASE_SNAPSHOT.height}
+                  alt={t('showcase.websiteLabel')}
+                  loading="lazy"
+                  decoding="async"
+                  className="showcase-image"
+                />
+              </picture>
               <div className="showcase-scrim" aria-hidden="true" />
 
               {/* Text inside the website */}

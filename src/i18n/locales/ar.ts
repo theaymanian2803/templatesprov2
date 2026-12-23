@@ -7,6 +7,7 @@ export default {
     openMenu: 'فتح القائمة',
     loading: 'جارٍ التحميل…',
     skipToContent: 'تخطَّ إلى المحتوى',
+    close: 'إغلاق',
   },
   nav: {
     hosting: "الاستضافة",
@@ -226,6 +227,10 @@ export default {
     subtitle:
       'يُراجع كل قالب يدوياً قبل نشره — ما تنزّله هو بالضبط ما وُعدت به.',
     viewAll: 'عرض كل الثيمات',
+    modern: 'عصرية',
+    responsive: 'متجاوبة',
+    customizable: 'قابلة للتخصيص',
+    reliable: 'موثوقة',
   },
   featured: {
     badge: 'مميز',
@@ -308,6 +313,8 @@ export default {
   card: {
     readMore: 'اقرأ المزيد',
     hot: 'رائج',
+    free: 'مجاناً',
+    freeGift: 'مجاناً',
     sales: '{{count}} مبيعات',
     inCart: 'في السلة',
     addToCart: 'أضف إلى السلة',

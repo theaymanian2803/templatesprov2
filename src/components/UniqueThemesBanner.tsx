@@ -1,103 +1,247 @@
 import { motion } from 'framer-motion'
-import { ArrowRight } from '@/components/ui/icons'
+import {
+  ArrowRight,
+  Layers,
+  MonitorSmartphone,
+  Settings,
+  ShieldCheck,
+  Zap,
+} from '@/components/ui/icons'
 import { Link } from '@/lib/router'
 import { useTranslation } from 'react-i18next'
 import { useTemplates } from '@/hooks/useTemplates'
+import FreeGiftBadge from '@/components/FreeGiftBadge'
+
+const HIGHLIGHTS = [
+  { key: 'unique.modern', icon: Zap },
+  { key: 'unique.responsive', icon: MonitorSmartphone },
+  { key: 'unique.customizable', icon: Settings },
+  { key: 'unique.reliable', icon: ShieldCheck },
+] as const
+
+const CARD_SIZES = '(min-width: 1024px) 210px, 45vw'
 
 const UniqueThemesBanner = () => {
   const { data: templates, isLoading } = useTemplates({ limit: 6 })
   const { t } = useTranslation()
 
   return (
-    <section className="relative overflow-hidden paper-lines py-20 md:py-24 text-[#111111]">
-      {/* subtle warm radial light from the left */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(80% 60% at 0% 50%, rgba(239,122,82,0.04) 0%, rgba(239,122,82,0) 55%)',
-        }}
-      />
+    <section className="relative overflow-hidden py-16 text-[#1d182b] md:py-24">
+      <div className="container mx-auto px-4">
+        <div className="unique-panel relative mx-auto max-w-7xl overflow-hidden rounded-[24px] border border-white/80 shadow-[0_36px_90px_-56px_rgba(120,52,24,0.45)]">
+          {/* Curved orange corner shapes */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 400 280"
+            className="unique-ribbon unique-ribbon--top">
+            <defs>
+              <linearGradient id="unique-ribbon-top-grad" x1="0.15" y1="0" x2="0.85" y2="1">
+                <stop offset="0" stopColor="#ffb871" />
+                <stop offset="0.45" stopColor="#ff7d2c" />
+                <stop offset="1" stopColor="#e94d17" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M196 0H374C338 70 214 118 108 150C58 166 20 202 0 258L0 148C28 124 54 98 88 70C122 42 158 18 196 0Z"
+              fill="url(#unique-ribbon-top-grad)"
+            />
+            <path
+              d="M188 12C154 30 122 54 94 78C66 102 38 128 10 152"
+              fill="none"
+              stroke="#ffe0c2"
+              strokeOpacity="0.5"
+              strokeWidth="2.5"
+            />
+            <path
+              d="M214 10C176 34 142 60 112 86C82 112 48 142 10 176"
+              fill="none"
+              stroke="#fff1e2"
+              strokeOpacity="0.25"
+              strokeWidth="9"
+            />
+          </svg>
+          {/* Potted plant prop */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 180 220"
+            className="unique-plant">
+            <defs>
+              <linearGradient id="unique-leaf-dark" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stopColor="#2f5d27" />
+                <stop offset="1" stopColor="#6d9e45" />
+              </linearGradient>
+              <linearGradient id="unique-leaf-mid" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stopColor="#3f7330" />
+                <stop offset="1" stopColor="#86b85a" />
+              </linearGradient>
+              <linearGradient id="unique-leaf-light" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stopColor="#4f8438" />
+                <stop offset="1" stopColor="#a3cd74" />
+              </linearGradient>
+              <linearGradient id="unique-pot-grad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stopColor="#fffaf5" />
+                <stop offset="0.55" stopColor="#f4e8dc" />
+                <stop offset="1" stopColor="#dfcfc0" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="92" cy="210" rx="52" ry="8" fill="#8a5638" opacity="0.18" />
+            <path d="M90 154C84 108 62 66 24 40C58 50 86 88 98 150Z" fill="url(#unique-leaf-dark)" />
+            <path d="M92 154C92 100 102 52 136 18C114 60 110 106 108 154Z" fill="url(#unique-leaf-mid)" />
+            <path d="M94 154C116 118 146 96 176 90C144 112 124 136 112 160Z" fill="url(#unique-leaf-light)" />
+            <path d="M88 154C64 128 38 116 6 118C40 126 68 144 80 162Z" fill="url(#unique-leaf-mid)" />
+            <path d="M92 154C98 116 116 82 148 56C122 90 112 124 106 156Z" fill="url(#unique-leaf-mid)" opacity="0.9" />
+            <path d="M90 154C78 124 58 102 32 88C60 110 76 132 84 160Z" fill="url(#unique-leaf-light)" opacity="0.85" />
+            <path d="M90 154C84 108 62 66 24 40M92 154C92 100 102 52 136 18M94 154C116 118 146 96 176 90" fill="none" stroke="#d8ecb8" strokeOpacity="0.35" strokeWidth="1.5" />
+            <rect x="38" y="150" width="96" height="18" rx="9" fill="#fbf3ea" />
+            <path d="M45 166H127L119 206C118 211 114 214 109 214H63C58 214 54 211 53 206Z" fill="url(#unique-pot-grad)" />
+            <path d="M103 166H127L119 206C118 211 114 214 109 214H96C102 200 104 182 103 166Z" fill="#d9c7b6" opacity="0.45" />
+          </svg>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 440 190"
+            className="unique-ribbon unique-ribbon--bottom">
+            <defs>
+              <linearGradient id="unique-ribbon-bottom-grad" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stopColor="#ff9a4a" />
+                <stop offset="0.5" stopColor="#f46323" />
+                <stop offset="1" stopColor="#e84b16" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M246 190C316 154 376 132 440 124L440 190Z"
+              fill="#ffe1cc"
+              opacity="0.9"
+            />
+            <path
+              d="M16 190C108 120 246 60 440 44L440 108C314 120 212 146 150 190Z"
+              fill="url(#unique-ribbon-bottom-grad)"
+            />
+            <path
+              d="M16 190C108 120 246 60 440 44"
+              fill="none"
+              stroke="#ffe0c2"
+              strokeOpacity="0.5"
+              strokeWidth="2.5"
+            />
+          </svg>
 
-      <div className="relative container mx-auto">
-        <div className="flex flex-col lg:flex-row items-center gap-16 max-w-7xl mx-auto">
-          {/* Left: Thumbnail grid – lit artifact wall */}
-          <div className="flex-1 w-full">
+          <div className="relative z-10 grid items-center gap-10 px-6 py-10 sm:px-10 lg:grid-cols-[1.06fr_0.94fr] lg:gap-8 lg:px-10 lg:py-12 xl:px-12">
+            {/* Left: wall-mounted template screens */}
             <motion.div
               initial={false}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="grid grid-cols-3 gap-4">
-              {templates?.slice(0, 6).map((t, i) => (
-                <motion.div
-                  key={t.id}
-                  initial={false}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                  className="group relative aspect-[4/3] rounded-lg overflow-hidden bg-white border border-[#EAEAEA] hover:border-[#e85a2d]/40 transition-colors">
-                  <img
-                    src={t.image_url || '/placeholder.svg'}
-                    alt={t.title}
-                    loading="lazy"
-                    decoding="async"
-                    width={1200}
-                    height={900}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div
-                    aria-hidden
-                    className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                    style={{
-                      background:
-                        'radial-gradient(70% 60% at 50% 0%, rgba(239,122,82,0.06) 0%, rgba(239,122,82,0) 60%)',
-                    }}
-                  />
-                </motion.div>
-              ))}
-              {isLoading &&
-                Array.from({ length: 6 }).map((_, i) => (
-                  <div key={i} className="aspect-[4/3] rounded-lg bg-white border border-[#EAEAEA] animate-pulse" />
+              className="unique-collage relative">
+              <div aria-hidden="true" className="unique-shelf-glow" />
+              <div className="unique-collage-grid grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+                {templates?.slice(0, 6).map((template, i) => (
+                  <motion.div
+                    key={template.id}
+                    initial={false}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.04, ease: [0.16, 1, 0.3, 1] }}
+                    className="unique-card group">
+                    {Number(template.price) <= 0 && (
+                      <FreeGiftBadge className="absolute left-2 top-2 z-10 origin-top-left scale-90" />
+                    )}
+                    {template.snapshot ? (
+                      <picture>
+                        <source
+                          type="image/avif"
+                          srcSet={`${template.snapshot.avif.w720} 720w, ${template.snapshot.avif.w1440} 1440w`}
+                          sizes={CARD_SIZES}
+                        />
+                        <source
+                          type="image/webp"
+                          srcSet={`${template.snapshot.webp.w720} 720w, ${template.snapshot.webp.w1440} 1440w`}
+                          sizes={CARD_SIZES}
+                        />
+                        <img
+                          src={template.snapshot.webp.w720}
+                          alt={template.title}
+                          loading="lazy"
+                          decoding="async"
+                          width={template.snapshot.width}
+                          height={template.snapshot.height}
+                          className="unique-card-img"
+                        />
+                      </picture>
+                    ) : (
+                      <img
+                        src={template.image_url || '/placeholder.svg'}
+                        alt={template.title}
+                        loading="lazy"
+                        decoding="async"
+                        width={1200}
+                        height={900}
+                        className="unique-card-img"
+                      />
+                    )}
+                  </motion.div>
                 ))}
+                {isLoading &&
+                  Array.from({ length: 6 }).map((_, i) => (
+                    <div key={i} className="unique-card animate-pulse bg-white/70" />
+                  ))}
+              </div>
             </motion.div>
-          </div>
 
-          {/* Right: Text + CTA */}
-          <div className="flex-1">
-            <motion.span
-              initial={false}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="inline-flex items-center gap-2 rounded-full border border-[#ef7a52]/20 bg-[#ef7a52]/5 px-3 py-1.5 mb-6 text-[11px] font-medium tracking-wide text-[#e85a2d]">
-              {t('unique.badge')}
-            </motion.span>
-            <motion.h2
-              initial={false}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="font-slab font-bold text-3xl md:text-5xl text-[#111111] leading-[1.05] tracking-tight mb-6">
-              {t('unique.title1')} <span className="text-[#e85a2d]">{t('unique.title2')}</span> {t('unique.title3')}
-            </motion.h2>
-            <motion.p
-              initial={false}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.08 }}
-              className="text-[#787774] text-base mb-9 leading-[1.7] max-w-md">
-              {t('unique.subtitle')}
-            </motion.p>
+            {/* Right: copy + CTA + highlights */}
             <motion.div
               initial={false}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: 0.16 }}>
+              className="relative z-10 max-w-xl">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#f6d2ba] bg-[#fff2e9] px-4 py-2 text-xs font-semibold tracking-wide text-[#e1541c] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] sm:text-sm">
+                <Layers className="h-4 w-4" weight="duotone" aria-hidden="true" />
+                {t('unique.badge')}
+              </span>
+
+              <h2 className="mt-5 font-slab text-[clamp(2rem,3.2vw,2.85rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[#1b172b]">
+                {t('unique.title1')}{' '}
+                <span className="relative inline-block text-[#e9551e]">
+                  {t('unique.title2')}
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 120 12"
+                    preserveAspectRatio="none"
+                    className="pointer-events-none absolute -bottom-2 left-0 h-2.5 w-full text-[#f26a2e]">
+                    <path
+                      d="M4 8C26 3 66 2 116 6"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="4"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </span>{' '}
+                {t('unique.title3')}
+              </h2>
+
+              <p className="mt-6 max-w-lg text-base leading-[1.65] text-[#4b4555] sm:text-[1.05rem]">
+                {t('unique.subtitle')}
+              </p>
+
               <Link
                 to="/templates"
-                className="btn-brand inline-flex items-center gap-2 px-8 py-3.5 font-semibold text-sm rounded-lg hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c4471f]/50">
+                className="unique-cta mt-8 inline-flex items-center gap-2.5 rounded-[14px] px-7 py-4 text-sm font-bold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c4471f]/50 focus-visible:ring-offset-2 sm:text-base">
                 {t('unique.viewAll')}
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="h-5 w-5 rtl:rotate-180" aria-hidden="true" />
               </Link>
+
+              <ul className="unique-features mt-10 grid grid-cols-2 gap-y-6 sm:grid-cols-4">
+                {HIGHLIGHTS.map(({ key, icon: Icon }) => (
+                  <li key={key} className="unique-feature flex flex-col items-center text-center">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-[14px] bg-[#fdeee3] text-[#ea5a21] shadow-[0_4px_12px_-8px_rgba(190,80,30,0.5)] ring-1 ring-[#f8d8c0]/80">
+                      <Icon className="h-5 w-5" weight="duotone" aria-hidden="true" />
+                    </span>
+                    <span className="mt-2.5 text-xs font-semibold text-[#1d182b] sm:text-sm">
+                      {t(key)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </motion.div>
           </div>
         </div>

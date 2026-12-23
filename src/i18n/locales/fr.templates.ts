@@ -23,6 +23,9 @@ export default {
     uncategorized: 'Non classé',
     showResults_one: 'Afficher {{count}} résultat',
     showResults_other: 'Afficher {{count}} résultats',
+    listView: 'Vue liste',
+    gridView: 'Vue grille',
+    clearSearch: 'Effacer la recherche',
   },
   filters: {
     category: 'Catégorie',
@@ -45,6 +48,7 @@ export default {
   },
   shopCard: {
     readMore: 'En savoir plus',
+    free: 'Gratuit',
     alreadyInCart: 'Déjà dans votre panier',
     addedToCart: 'Ajouté au panier',
     template: 'Template',

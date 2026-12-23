@@ -7,6 +7,7 @@ export default {
     openMenu: 'Open menu',
     loading: 'Loading…',
     skipToContent: 'Skip to content',
+    close: 'Close',
   },
   nav: {
     hosting: "Hosting",
@@ -226,6 +227,10 @@ export default {
     subtitle:
       'Every template is reviewed by hand before it goes live — what you download is exactly what was promised.',
     viewAll: 'View all themes',
+    modern: 'Modern',
+    responsive: 'Responsive',
+    customizable: 'Customizable',
+    reliable: 'Reliable',
   },
   featured: {
     badge: 'Featured',
@@ -308,6 +313,8 @@ export default {
   card: {
     readMore: 'Read more',
     hot: 'Hot',
+    free: 'Free',
+    freeGift: 'Free',
     sales: '{{count}} sales',
     inCart: 'In cart',
     addToCart: 'Add to cart',

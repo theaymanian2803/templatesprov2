@@ -1,4 +1,6 @@
 import { Loader2, Maximize2, Monitor, Smartphone } from '@/components/ui/icons'
+import { cn } from '@/lib/utils'
+import type { TemplateSnapshot } from '@/lib/snapshot'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -6,34 +8,61 @@ interface TemplatePreviewFrameProps {
   url: string
   title: string
   imageUrl?: string
+  snapshot?: TemplateSnapshot | null
   onFullscreen: () => void
   onMobilePreview: () => void
 }
 
 const DESKTOP_VIEWPORT = { width: 1440, height: 900 }
+const PREVIEW_SIZES = '(min-width: 1024px) 760px, calc(100vw - 32px)'
 
 const TemplatePreviewFrame = ({
   url,
   title,
   imageUrl,
+  snapshot,
   onFullscreen,
   onMobilePreview,
 }: TemplatePreviewFrameProps) => {
   const { t } = useTranslation()
   const viewportRef = useRef<HTMLDivElement>(null)
+  const snapshotImgRef = useRef<HTMLImageElement>(null)
   const loadTimer = useRef<number | undefined>(undefined)
   const [availableSize, setAvailableSize] = useState({ width: 0, height: 0 })
   const [loaded, setLoaded] = useState(false)
   const [slowLoading, setSlowLoading] = useState(false)
+  const [snapshotLoaded, setSnapshotLoaded] = useState(false)
+  const [snapshotFailed, setSnapshotFailed] = useState(false)
+
+  const activeSnapshot = snapshot && !snapshotFailed ? snapshot : null
+  const showSnapshot = activeSnapshot !== null
+  const snapshotKey = snapshot ? `${snapshot.avif.w1440}|${snapshot.webp.w1440}` : ''
 
   useEffect(() => {
+    setSnapshotLoaded(false)
+    setSnapshotFailed(false)
+  }, [snapshotKey])
+
+  // A preloaded or cached image can finish before hydration attaches onLoad.
+  useEffect(() => {
+    if (!showSnapshot) return
+    const img = snapshotImgRef.current
+    if (img?.complete && img.naturalWidth > 0) {
+      setSnapshotLoaded(true)
+    }
+  }, [snapshotKey, showSnapshot])
+
+  useEffect(() => {
+    if (loadTimer.current !== undefined) window.clearTimeout(loadTimer.current)
+    loadTimer.current = undefined
     setLoaded(false)
     setSlowLoading(false)
+    if (showSnapshot) return
     loadTimer.current = window.setTimeout(() => setSlowLoading(true), 8000)
     return () => {
       if (loadTimer.current !== undefined) window.clearTimeout(loadTimer.current)
     }
-  }, [url])
+  }, [url, showSnapshot])
 
   useEffect(() => {
     const viewport = viewportRef.current
@@ -146,25 +175,67 @@ const TemplatePreviewFrame = ({
                 transformOrigin: 'top left',
               }}
             >
-              <iframe
-                src={url}
-                title={iframeTitle}
-                className="block border-0 bg-white"
-                style={{ width: `${DESKTOP_VIEWPORT.width}px`, height: `${DESKTOP_VIEWPORT.height}px` }}
-                sandbox="allow-scripts allow-same-origin allow-forms"
-                onLoad={() => {
-                  if (loadTimer.current !== undefined) window.clearTimeout(loadTimer.current)
-                  loadTimer.current = undefined
-                  setLoaded(true)
-                  setSlowLoading(false)
-                }}
-              />
+              {activeSnapshot ? (
+                <div className="relative h-full w-full overflow-hidden bg-[#f7f5f2]">
+                  {imageUrl && (
+                    <img
+                      src={imageUrl}
+                      alt=""
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 h-full w-full scale-105 object-cover object-top opacity-70 blur-xl"
+                    />
+                  )}
+                  <picture>
+                    <source
+                      type="image/avif"
+                      srcSet={`${activeSnapshot.avif.w720} 720w, ${activeSnapshot.avif.w1440} 1440w`}
+                      sizes={PREVIEW_SIZES}
+                    />
+                    <source
+                      type="image/webp"
+                      srcSet={`${activeSnapshot.webp.w720} 720w, ${activeSnapshot.webp.w1440} 1440w`}
+                      sizes={PREVIEW_SIZES}
+                    />
+                    <img
+                      ref={snapshotImgRef}
+                      src={activeSnapshot.webp.w1440}
+                      srcSet={`${activeSnapshot.webp.w720} 720w, ${activeSnapshot.webp.w1440} 1440w`}
+                      sizes={PREVIEW_SIZES}
+                      width={activeSnapshot.width}
+                      height={activeSnapshot.height}
+                      alt={t('preview.previewImageAlt', { title })}
+                      decoding="async"
+                      {...{ fetchpriority: 'high' }}
+                      onLoad={() => setSnapshotLoaded(true)}
+                      onError={() => setSnapshotFailed(true)}
+                      className={cn(
+                        'relative block h-full w-full object-cover object-top transition-opacity duration-500 ease-out motion-reduce:transition-none',
+                        snapshotLoaded ? 'opacity-100' : 'opacity-0',
+                      )}
+                    />
+                  </picture>
+                </div>
+              ) : (
+                <iframe
+                  src={url}
+                  title={iframeTitle}
+                  className="block border-0 bg-white"
+                  style={{ width: `${DESKTOP_VIEWPORT.width}px`, height: `${DESKTOP_VIEWPORT.height}px` }}
+                  sandbox="allow-scripts allow-same-origin allow-forms"
+                  onLoad={() => {
+                    if (loadTimer.current !== undefined) window.clearTimeout(loadTimer.current)
+                    loadTimer.current = undefined
+                    setLoaded(true)
+                    setSlowLoading(false)
+                  }}
+                />
+              )}
             </div>
           </div>
 
         </div>
 
-        {!loaded && (
+        {!showSnapshot && !loaded && (
           <div className="pointer-events-none absolute inset-x-3 top-3 z-20 flex justify-center">
             <div
               role="status"

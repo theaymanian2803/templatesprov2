@@ -4,6 +4,7 @@ import { Link, useNavigate } from '@/lib/router'
 import { toast } from 'sonner'
 import { useTranslation } from 'react-i18next'
 import { useCart } from '@/contexts/CartContext'
+import FreeGiftBadge from '@/components/FreeGiftBadge'
 import { Skeleton } from '@/components/ui/skeleton'
 import { motion } from 'framer-motion'
 import { formatPrice } from '@/lib/format'
@@ -68,6 +69,7 @@ const ThemeCard = ({ template, index = 0 }: { template: Template; index?: number
 
   const rating = getPlaceholderRating(template.id)
   const reviewCount = getPlaceholderReviewCount(template.id)
+  const isFree = Number(template.price) <= 0
 
   return (
     <motion.div
@@ -89,6 +91,7 @@ const ThemeCard = ({ template, index = 0 }: { template: Template; index?: number
       <Link to={`/template/${template.id}`} className="flex h-full flex-col">
         {/* Thumbnail — the only overflow-hidden surface, corners rounded here */}
         <div className="relative aspect-[16/10] overflow-hidden rounded-t-2xl bg-[#F5F4F0]">
+          {isFree && <FreeGiftBadge className="absolute left-3 top-3 z-10" />}
           {template.image_url && imgOk ? (
             <img
               src={template.image_url}
@@ -112,7 +115,7 @@ const ThemeCard = ({ template, index = 0 }: { template: Template; index?: number
           )}
         </div>
 
-        <div className="relative flex flex-1 flex-col p-4 sm:p-5">
+        <div className="relative flex flex-1 flex-col p-3 sm:p-5">
           <h3 className="font-slab font-bold text-[#111111] text-sm leading-snug line-clamp-2 mb-1 group-hover:text-[#e85a2d] transition-colors">
             {template.title}
           </h3>
@@ -142,17 +145,17 @@ const ThemeCard = ({ template, index = 0 }: { template: Template; index?: number
           </div>
 
           {/* Action row — its own always-visible line, flexes to any card width */}
-          <div className="mt-3 pt-3 border-t border-[#EAEAEA]/70 flex items-center gap-2">
+          <div className="mt-3 pt-3 border-t border-[#EAEAEA]/70 flex items-center gap-1.5 sm:gap-2">
             <button
               onClick={handleReadMore}
-              className="inline-flex h-10 flex-1 min-w-0 items-center justify-center gap-1.5 rounded-lg border border-[#EAEAEA] text-[11px] font-semibold text-[#2F3437] hover:border-[#e85a2d] hover:text-[#e85a2d] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e85a2d]/40">
+              className="inline-flex h-10 flex-1 min-w-0 items-center justify-center gap-1 rounded-lg border border-[#EAEAEA] px-1.5 text-[10px] font-semibold text-[#2F3437] hover:border-[#e85a2d] hover:text-[#e85a2d] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e85a2d]/40 sm:gap-1.5 sm:px-2 sm:text-[11px]">
               <span className="truncate">{t('themeCard.readMore')}</span>
-              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+              <ArrowRight className="w-3 h-3 shrink-0 sm:w-3.5 sm:h-3.5" />
             </button>
             <button
               onClick={handleAddToCart}
               aria-label={isInCart(template.id) ? t('themeCard.inCart') : t('themeCard.addToCart')}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#EAEAEA] text-[#2F3437] hover:border-[#e85a2d] hover:text-[#e85a2d] hover:bg-[#ef7a52]/5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e85a2d]/40">
+              className="flex h-10 w-9 shrink-0 items-center justify-center rounded-lg border border-[#EAEAEA] text-[#2F3437] hover:border-[#e85a2d] hover:text-[#e85a2d] hover:bg-[#ef7a52]/5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e85a2d]/40 sm:w-10">
               <ShoppingCart className="w-4 h-4" />
             </button>
           </div>

@@ -67,7 +67,10 @@ export function R2FileUpload({ value, onChange }: R2FileUploadProps) {
 
       const uploadResponse = await fetch(uploadUrl, {
         method: 'PUT',
-        headers: { 'Content-Type': contentType },
+        headers: {
+          'Content-Type': contentType,
+          'Cache-Control': 'public, max-age=31536000, immutable',
+        },
         body: file,
       })
 

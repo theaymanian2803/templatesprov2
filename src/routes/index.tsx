@@ -1,7 +1,6 @@
 import { useMemo, type ComponentType } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
 import CategoriesSection from '@/components/CategoriesSection'
-import FeaturedThemes from '@/components/FeaturedThemes'
 import Footer from '@/components/Footer'
 import HeroSection from '@/components/HeroSection'
 import Navbar from '@/components/Navbar'
@@ -30,7 +29,6 @@ const BUILT_IN: Record<string, ComponentType> = {
   promo: PromoBanner,
   categories: CategoriesSection,
   unique: UniqueThemesBanner,
-  featured: FeaturedThemes,
   showcase: WebsiteAppShowcase,
   templates: TemplatesSection,
   pricing: PricingSection,

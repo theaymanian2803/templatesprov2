@@ -22,6 +22,7 @@ export const getR2UploadUrl = createServerFn({ method: 'POST' })
       Bucket: process.env.R2_BUCKET_NAME,
       Key: objectKey,
       ContentType: data.contentType,
+      CacheControl: 'public, max-age=31536000, immutable',
     })
     const uploadUrl = await getSignedUrl(s3Client, command, { expiresIn: 3600 })
     const publicUrl = `${process.env.R2_PUBLIC_DOMAIN}/${data.fileName}`
