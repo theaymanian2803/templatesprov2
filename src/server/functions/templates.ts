@@ -3,6 +3,7 @@ import { db } from '../db/client'
 import { templates } from '../db/schema'
 import { eq, desc, count, like, and } from 'drizzle-orm'
 import { getDisplayRating, getDisplaySales } from '../../lib/seeded'
+import { buildCategoryTree, sameCategoryValue } from '../../lib/categoryTree'
 import { findTemplateIdByProduct } from '../catalog'
 
 /**
@@ -14,7 +15,7 @@ import { findTemplateIdByProduct } from '../catalog'
  * `URL_INVALID: The URL 'undefined' is not in a valid format`.
  */
 
-type ListOptions = { featured?: boolean; category?: string; limit?: number }
+type ListOptions = { featured?: boolean; category?: string; subcategory?: string; limit?: number }
 
 export const resolveStoreProduct = createServerFn({ method: 'GET' })
   .validator((product: string) => product.trim().toLowerCase())
@@ -26,6 +27,7 @@ export const listTemplates = createServerFn({ method: 'GET' })
     const conditions = []
     if (data.featured) conditions.push(eq(templates.featured, true))
     if (data.category) conditions.push(eq(templates.category, data.category))
+    if (data.subcategory) conditions.push(eq(templates.subcategory, data.subcategory))
     return db
       .select()
       .from(templates)
@@ -64,12 +66,20 @@ export const getTemplate = createServerFn({ method: 'GET' })
 
 export const getCategories = createServerFn({ method: 'GET' }).handler(async () => {
   const rows = await db.select({ category: templates.category }).from(templates)
-  return [...new Set(rows.map((r) => r.category))]
+  return [...new Set(rows.map((r) => r.category?.trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b)) as string[]
+})
+
+export const getCategoryTree = createServerFn({ method: 'GET' }).handler(async () => {
+  const rows = await db
+    .select({ category: templates.category, subcategory: templates.subcategory })
+    .from(templates)
+  return buildCategoryTree(rows)
 })
 
 type CatalogSort = 'best_match' | 'best_sellers' | 'newest' | 'best_rated' | 'trending' | 'price'
 type CatalogInput = {
   category?: string | null
+  subcategory?: string | null
   query?: string
   minPrice?: number
   maxPrice?: number
@@ -95,13 +105,16 @@ export const searchCatalog = createServerFn({ method: 'GET' })
     }
 
     let list = all
-    if (data.category) list = list.filter((t) => t.category === data.category)
+    if (data.category) list = list.filter((t) => sameCategoryValue(t.category, data.category))
+    if (data.subcategory) list = list.filter((t) => sameCategoryValue(t.subcategory, data.subcategory))
     if (data.query?.trim()) {
       const q = data.query.trim().toLowerCase()
       list = list.filter(
         (t) =>
           t.title.toLowerCase().includes(q) ||
-          (t.description ?? '').toLowerCase().includes(q),
+          (t.description ?? '').toLowerCase().includes(q) ||
+          (t.category ?? '').toLowerCase().includes(q) ||
+          (t.subcategory ?? '').toLowerCase().includes(q),
       )
     }
     if (data.minPrice != null) list = list.filter((t) => Number(t.price) >= data.minPrice!)
@@ -152,6 +165,11 @@ export const searchCatalog = createServerFn({ method: 'GET' })
 
     return { data: paged, total, page: currentPage, pageSize, totalPages, categoryCounts } as any
   })
+
+type CatalogSearchInput = {
+  category?: string | null
+  subcategory?: string | null
+} & CatalogInput
 
 export const searchTemplates = createServerFn({ method: 'GET' })
   .validator((query: string) => query)

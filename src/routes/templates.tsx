@@ -31,11 +31,13 @@ const Templates = () => {
   const { t } = useTranslation()
   const [searchParams, setSearchParams] = useSearchParams()
   const initialCategory = searchParams.get('category')
+  const initialSubcategory = searchParams.get('subcategory')
   const initialQuery = searchParams.get('q') ?? ''
 
   const [filters, setFilters] = useState<ShopFilterState>(() => ({
     ...defaultFilters,
     category: initialCategory,
+    subcategory: initialSubcategory,
   }))
   const [searchQuery, setSearchQuery] = useState(initialQuery)
   const [page, setPage] = useState(parseInt(searchParams.get('page') || '1', 10))
@@ -50,6 +52,7 @@ const Templates = () => {
   const catalogParams = useMemo(
     () => ({
       category: filters.category,
+      subcategory: filters.subcategory,
       query: searchQuery.trim() || undefined,
       minPrice: filters.minPrice ? parseFloat(filters.minPrice) : undefined,
       maxPrice: filters.maxPrice ? parseFloat(filters.maxPrice) : undefined,
@@ -75,13 +78,14 @@ const Templates = () => {
   useEffect(() => {
     const params: Record<string, string> = {}
     if (filters.category) params.category = filters.category
+    if (filters.subcategory) params.subcategory = filters.subcategory
     if (searchQuery.trim()) params.q = searchQuery.trim()
     if (currentPage > 1) params.page = currentPage.toString()
     setSearchParams(params, { replace: true })
-  }, [filters.category, searchQuery, currentPage, setSearchParams])
+  }, [filters.category, filters.subcategory, searchQuery, currentPage, setSearchParams])
 
   const clearAll = () => {
-    setFilters({ ...defaultFilters, category: null })
+    setFilters({ ...defaultFilters })
     setSearchQuery('')
   }
 
@@ -115,10 +119,11 @@ const Templates = () => {
     const parts = []
     if (searchQuery.trim()) parts.push(t('templatesPage.termWithQuery', { query: searchQuery.trim() }))
     if (filters.category) parts.push(filters.category)
+    if (filters.subcategory) parts.push(filters.subcategory)
     return parts.length > 0 ? parts.join(' / ') : t('templatesPage.allCategories')
-  }, [searchQuery, filters.category, t])
+  }, [searchQuery, filters.category, filters.subcategory, t])
 
-  const hasActiveFilters = filters.category || searchQuery.trim() || filters.minPrice || filters.maxPrice || filters.onSale || filters.sales.length > 0 || filters.rating !== null
+  const hasActiveFilters = filters.category || filters.subcategory || searchQuery.trim() || filters.minPrice || filters.maxPrice || filters.onSale || filters.sales.length > 0 || filters.rating !== null
 
   // Mobile filter drawer: Escape closes it and the page behind cannot scroll.
   useEffect(() => {
@@ -259,11 +264,12 @@ const Templates = () => {
                 {t('templatesPage.itemsIn', { count: totalCount })}{' '}
                 <button
                   type="button"
-                  onClick={() => setFilters({ ...filters, category: null })}
+                  onClick={() => setFilters({ ...filters, category: null, subcategory: null })}
                   className="inline-flex min-h-6 items-center py-1 -my-1 text-[#b83d18] hover:underline">
                   {t('templatesPage.allCategories')}
                 </button>
                 {filters.category && <> / <span className="text-gray-900">{filters.category}</span></>}
+                {filters.subcategory && <> / <span className="text-gray-900">{filters.subcategory}</span></>}
                 {searchQuery && <> <span className="text-gray-500">{t('templatesPage.termWithQuery', { query: searchQuery })}</span></>}
                 {hasActiveFilters && (
                   <button onClick={clearAll} className="ml-2 text-[#b83d18] hover:underline">

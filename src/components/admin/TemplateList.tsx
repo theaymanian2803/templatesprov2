@@ -31,6 +31,7 @@ export const TemplateList = ({ templates, onEdit, onDelete, isDeleting }: Templa
             <TableHead className="w-16">Image</TableHead>
             <TableHead>Title</TableHead>
             <TableHead>Category</TableHead>
+            <TableHead>Subcategory</TableHead>
             <TableHead className="text-right">Price</TableHead>
             <TableHead className="text-center">Sales</TableHead>
             <TableHead className="text-center">Downloads</TableHead>
@@ -71,7 +72,13 @@ export const TemplateList = ({ templates, onEdit, onDelete, isDeleting }: Templa
                 )}
               </TableCell>
               <TableCell>
-                <Badge variant="secondary">{template.category}</Badge>
+                {template.subcategory ? (
+                  <Badge variant="outline" className="text-xs font-normal">
+                    {template.subcategory}
+                  </Badge>
+                ) : (
+                  <span className="text-xs text-muted-foreground">—</span>
+                )}
               </TableCell>
               <TableCell className="text-right font-medium">
                 ${template.price}
@@ -141,7 +148,7 @@ export const TemplateList = ({ templates, onEdit, onDelete, isDeleting }: Templa
           ))}
           {templates.length === 0 && (
             <TableRow>
-              <TableCell colSpan={9} className="text-center py-8 text-muted-foreground">
+              <TableCell colSpan={10} className="text-center py-8 text-muted-foreground">
                 No templates found. Create your first template!
               </TableCell>
             </TableRow>

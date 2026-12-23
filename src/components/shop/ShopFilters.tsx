@@ -1,12 +1,14 @@
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
-import { useCategories } from '@/hooks/useTemplates'
+import { useCategoryTree } from '@/hooks/useTemplates'
+import { sameCategoryValue } from '@/lib/categoryTree'
 import { ChevronDown, ChevronRight } from '@/components/ui/icons'
 import { useTranslation } from 'react-i18next'
 import { useMemo, useState } from 'react'
 
 export interface ShopFilterState {
   category: string | null
+  subcategory: string | null
   minPrice: string
   maxPrice: string
   onSale: boolean
@@ -16,6 +18,7 @@ export interface ShopFilterState {
 
 export const defaultFilters: ShopFilterState = {
   category: null,
+  subcategory: null,
   minPrice: '',
   maxPrice: '',
   onSale: false,
@@ -39,11 +42,12 @@ interface ShopFiltersProps {
 
 const ShopFilters = ({ filters, onChange, totalCounts }: ShopFiltersProps) => {
   const { t } = useTranslation()
-  const { data: liveCategories } = useCategories()
+  const { data: categoryTree = [] } = useCategoryTree()
   const [priceMin, setPriceMin] = useState(filters.minPrice)
   const [priceMax, setPriceMax] = useState(filters.maxPrice)
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({
     category: true,
+    subcategory: true,
     price: true,
     onSale: true,
     sales: true,
@@ -51,16 +55,50 @@ const ShopFilters = ({ filters, onChange, totalCounts }: ShopFiltersProps) => {
   })
 
   const parentList = useMemo(() => {
-    const live = liveCategories ?? []
-    return live.length > 0 ? live : ['E-Commerce', 'SaaS', 'Admin Templates', 'Portfolio', 'Landing Pages', 'UI Kits', 'Code', 'Mobile Apps']
-  }, [liveCategories])
+    const fromTree = categoryTree.map((node) => node.category)
+    return fromTree.length > 0 ? fromTree : ['E-commerce', 'Real estate']
+  }, [categoryTree])
+
+  const allSubcategories = useMemo(() => {
+    const merged = new Map<string, { name: string; count: number; category: string }>()
+    for (const node of categoryTree) {
+      for (const sub of node.subcategories) {
+        const existing = merged.get(sub.name)
+        if (existing) existing.count += sub.count
+        else merged.set(sub.name, { name: sub.name, count: sub.count, category: node.category })
+      }
+    }
+    return [...merged.values()].sort((a, b) => a.name.localeCompare(b.name))
+  }, [categoryTree])
+
+  const selectedCategoryNode = filters.category
+    ? categoryTree.find((node) => sameCategoryValue(node.category, filters.category))
+    : undefined
+  const subcategoryOptions = selectedCategoryNode
+    ? selectedCategoryNode.subcategories.map((sub) => ({ ...sub, category: selectedCategoryNode.category }))
+    : allSubcategories
 
   const toggleSection = (section: string) => {
     setOpenSections((prev) => ({ ...prev, [section]: !prev[section] }))
   }
 
   const setCategory = (category: string | null) => {
-    onChange({ ...filters, category })
+    if (category === null) {
+      onChange({ ...filters, category: null, subcategory: null })
+      return
+    }
+    const node = categoryTree.find((entry) => sameCategoryValue(entry.category, category))
+    const keepSubcategory =
+      !!filters.subcategory && !!node?.subcategories.some((sub) => sameCategoryValue(sub.name, filters.subcategory))
+    onChange({ ...filters, category, subcategory: keepSubcategory ? filters.subcategory : null })
+  }
+
+  const setSubcategory = (subcategory: string | null, parentCategory?: string) => {
+    onChange({
+      ...filters,
+      subcategory,
+      category: subcategory ? parentCategory ?? filters.category : filters.category,
+    })
   }
 
   const submitPrice = (e: React.FormEvent) => {
@@ -97,21 +135,61 @@ const ShopFilters = ({ filters, onChange, totalCounts }: ShopFiltersProps) => {
                 <span className="text-xs text-gray-400">{totalCounts.__all ?? 0}</span>
               </button>
             </li>
-            {parentList.map((cat) => (
-              <li key={cat}>
-                <button
-                  onClick={() => setCategory(cat)}
-                  className={`w-full flex items-center justify-between px-2 py-1.5 text-sm transition-colors ${
-                    filters.category === cat ? 'font-bold text-gray-900' : 'text-gray-600 hover:text-gray-900'
-                  }`}>
-                  <span>{cat}</span>
-                  <span className="text-xs text-gray-400">{totalCounts[cat] ?? 0}</span>
-                </button>
-              </li>
-            ))}
+            {parentList.map((cat) => {
+              const treeCount = categoryTree.find((node) => sameCategoryValue(node.category, cat))?.count
+              return (
+                <li key={cat}>
+                  <button
+                    onClick={() => setCategory(cat)}
+                    className={`w-full flex items-center justify-between gap-2 px-2 py-1.5 text-sm transition-colors ${
+                      sameCategoryValue(filters.category, cat) ? 'font-bold text-gray-900' : 'text-gray-600 hover:text-gray-900'
+                    }`}>
+                    <span>{cat}</span>
+                    <span className="text-xs text-gray-400">{treeCount ?? totalCounts[cat] ?? 0}</span>
+                  </button>
+                </li>
+              )
+            })}
           </ul>
         )}
       </div>
+
+      {/* Subcategory */}
+      {subcategoryOptions.length > 0 && (
+        <div className="border-b border-gray-200 pb-4 mb-4">
+          <button
+            onClick={() => toggleSection('subcategory')}
+            className="flex items-center justify-between w-full mb-3">
+            <h3 className="text-sm font-bold text-gray-900">{t('filters.subcategory')}</h3>
+            <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform ${openSections.subcategory ? '' : '-rotate-90'}`} />
+          </button>
+          {openSections.subcategory && (
+            <ul className="flex flex-col gap-0.5">
+              <li>
+                <button
+                  onClick={() => setSubcategory(null)}
+                  className={`w-full flex items-center justify-between gap-2 px-2 py-1.5 text-sm transition-colors ${
+                    !filters.subcategory ? 'font-bold text-gray-900' : 'text-gray-600 hover:text-gray-900'
+                  }`}>
+                  <span>{t('filters.allSubcategories')}</span>
+                </button>
+              </li>
+              {subcategoryOptions.map((sub) => (
+                <li key={`${sub.category}:${sub.name}`}>
+                  <button
+                    onClick={() => setSubcategory(sub.name, sub.category)}
+                    className={`w-full flex items-center justify-between gap-2 px-2 py-1.5 text-sm transition-colors text-left ${
+                      sameCategoryValue(filters.subcategory, sub.name) ? 'font-bold text-gray-900' : 'text-gray-600 hover:text-gray-900'
+                    }`}>
+                    <span className="truncate">{sub.name}</span>
+                    <span className="text-xs text-gray-400">{sub.count}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
 
       {/* Price */}
       <div className="border-b border-gray-200 pb-4 mb-4">

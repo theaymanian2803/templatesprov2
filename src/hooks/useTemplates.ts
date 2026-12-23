@@ -1,10 +1,11 @@
 import { useQuery } from "@tanstack/react-query"
-import { listTemplates, listTemplatesPaginated, getTemplate, getCategories, searchCatalog } from "@/server/functions/templates"
+import { listTemplates, listTemplatesPaginated, getTemplate, getCategories, getCategoryTree, searchCatalog } from "@/server/functions/templates"
 import { adminListTemplates } from "@/server/functions/admin"
 import type { TemplateSnapshot } from "@/lib/snapshot"
 
 export interface Template {
   id: string; title: string; description: string | null; admin_description?: string | null; category: string
+  subcategory?: string | null
   price: number; extended_price: number | null; image_url: string
   snapshot?: TemplateSnapshot | null
   rating: number; sales: number; review_count?: number
@@ -13,19 +14,19 @@ export interface Template {
   download_count: number
 }
 
-interface UseTemplatesOptions { featured?: boolean; category?: string; limit?: number; page?: number; pageSize?: number }
+interface UseTemplatesOptions { featured?: boolean; category?: string; subcategory?: string; limit?: number; page?: number; pageSize?: number }
 
 export const useTemplates = (options?: UseTemplatesOptions) => {
   return useQuery({
     queryKey: ["templates", options],
-    queryFn: async () => listTemplates({ data: { featured: options?.featured, category: options?.category, limit: options?.limit } }),
+    queryFn: async () => listTemplates({ data: { featured: options?.featured, category: options?.category, subcategory: options?.subcategory, limit: options?.limit } }),
   })
 }
 
 export const useTemplatesPaginated = (options?: UseTemplatesOptions) => {
   return useQuery({
     queryKey: ["templates-paginated", options],
-    queryFn: async () => listTemplatesPaginated({ data: { featured: options?.featured, category: options?.category, page: options?.page || 1, pageSize: options?.pageSize || 9 } }),
+    queryFn: async () => listTemplatesPaginated({ data: { featured: options?.featured, category: options?.category, subcategory: options?.subcategory, page: options?.page || 1, pageSize: options?.pageSize || 9 } }),
   })
 }
 
@@ -41,6 +42,10 @@ export const useCategories = () => {
   return useQuery({ queryKey: ["template-categories"], queryFn: async () => getCategories() })
 }
 
+export const useCategoryTree = () => {
+  return useQuery({ queryKey: ["template-category-tree"], queryFn: async () => getCategoryTree() })
+}
+
 /** All templates (unpaginated, newest first) — admin only. */
 export const useAdminTemplates = () => {
   return useQuery({ queryKey: ["admin-templates"], queryFn: async () => adminListTemplates() as unknown as Template[] })
@@ -48,6 +53,7 @@ export const useAdminTemplates = () => {
 
 export interface CatalogSearchInput {
   category?: string | null
+  subcategory?: string | null
   query?: string
   minPrice?: number
   maxPrice?: number

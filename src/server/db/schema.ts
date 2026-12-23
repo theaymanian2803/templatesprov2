@@ -29,6 +29,7 @@ export const templates = sqliteTable('templates', {
   description: text('description'),
   admin_description: text('admin_description'),
   category: text('category').notNull(),
+  subcategory: text('subcategory'),
   price: real('price').notNull().default(0),
   extended_price: real('extended_price'),
   image_url: text('image_url').notNull(),

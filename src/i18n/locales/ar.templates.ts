@@ -18,6 +18,8 @@ export default {
     itemsIn_many: 'عنصراً في',
     itemsIn_other: 'عنصر في',
     allCategories: 'جميع الفئات',
+    subcategory: 'الفئة الفرعية',
+    allSubcategories: 'جميع الفئات الفرعية',
     termWithQuery: 'المصطلح: « {{query}} »',
     clearAll: 'مسح الكل',
     noItems: 'لا توجد عناصر تطابق بحثك',
@@ -35,7 +37,9 @@ export default {
   },
   filters: {
     category: 'الفئة',
+    subcategory: 'الفئة الفرعية',
     allCategories: 'جميع الفئات',
+    allSubcategories: 'جميع الفئات الفرعية',
     price: 'السعر',
     priceMin: 'الحد الأدنى ($)',
     priceMax: 'الحد الأقصى ($)',

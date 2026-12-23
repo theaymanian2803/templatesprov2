@@ -30,7 +30,7 @@ import {
   useDeleteOrder,
   useUpdateOrderStatus,
 } from '@/hooks/useOrders'
-import { Template, useAdminTemplates } from '@/hooks/useTemplates'
+import { Template, useAdminTemplates, useCategoryTree } from '@/hooks/useTemplates'
 import { adminSaveTemplate, adminDeleteTemplate } from '@/server/functions/admin'
 import { getOrderWithItems } from '@/server/functions/orders'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
@@ -42,6 +42,7 @@ const Admin = () => {
   const { user, loading: authLoading } = useAuth()
   const { data: isAdmin, isLoading: roleLoading } = useAdminRole()
   const { data: templates = [], isLoading: templatesLoading } = useAdminTemplates()
+  const { data: categoryTree = [] } = useCategoryTree()
   const { data: orders = [], isLoading: ordersLoading } = useAdminOrders()
 
   const [activeTab, setActiveTab] = useState('templates')
@@ -191,7 +192,8 @@ const Admin = () => {
   const filteredTemplates = templates.filter(
     (t) =>
       t.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      t.category.toLowerCase().includes(searchQuery.toLowerCase())
+      t.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (t.subcategory || '').toLowerCase().includes(searchQuery.toLowerCase())
   )
 
   const filteredOrders = orders.filter(
@@ -323,6 +325,7 @@ const Admin = () => {
                       </h2>
                       <TemplateForm
                         template={editingTemplate}
+                        categoryTree={categoryTree}
                         onSubmit={handleSubmit}
                         onCancel={handleCancel}
                         isLoading={createMutation.isPending || updateMutation.isPending}

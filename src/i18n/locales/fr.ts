@@ -345,4 +345,8 @@ export default {
     secure: 'Paiement sécurisé via PayPal',
     remove: 'Retirer {{title}} du panier',
   },
+  landing: {
+    customCta: "Explorer",
+    customBannerImageAlt: "Arrière-plan de bannière personnalisée",
+  },
 }

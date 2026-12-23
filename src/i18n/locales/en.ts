@@ -345,4 +345,8 @@ export default {
     secure: 'Secure checkout powered by PayPal',
     remove: 'Remove {{title}} from cart',
   },
+  landing: {
+    customCta: "Explore",
+    customBannerImageAlt: "Custom banner background",
+  },
 }

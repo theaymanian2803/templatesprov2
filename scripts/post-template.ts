@@ -29,6 +29,7 @@ type Args = {
   zip?: string
   price: number
   category?: string
+  subcategory?: string
   meta?: string
   key?: string
   dryRun: boolean
@@ -45,6 +46,7 @@ function parseArgs(argv: string[]): Args {
       case '--zip': out.zip = next(); break
       case '--price': out.price = Number(next()) || 0; break
       case '--category': out.category = next(); break
+      case '--subcategory': out.subcategory = next(); break
       case '--meta': out.meta = next(); break
       case '--key': out.key = next(); break
       case '--dry-run': out.dryRun = true; break
@@ -285,6 +287,7 @@ async function main() {
     description: meta.description,
     admin_description: meta.admin_description || null,
     category: meta.category,
+    subcategory: args.subcategory?.trim() || null,
     price: args.price,
     image_url: '',
     gallery_images: [],

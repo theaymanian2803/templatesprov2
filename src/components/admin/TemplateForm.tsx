@@ -3,7 +3,8 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Switch } from '@/components/ui/switch'
 import { Textarea } from '@/components/ui/textarea'
-import { Template } from '@/hooks/useTemplates'
+import type { Template } from '@/hooks/useTemplates'
+import type { CategoryNode } from '@/lib/categoryTree'
 import { adminFeatureRows, adminFeaturesText } from '@/lib/adminFeatures'
 import { adminGetTemplateDownloadUrl } from '@/server/functions/admin'
 import { Loader2, Plus, X } from '@/components/ui/icons'
@@ -19,6 +20,7 @@ const templateSchema = z.object({
   description: z.string().nullable(),
   admin_description: z.string().nullable(),
   category: z.string().min(1, 'Category is required').max(50),
+  subcategory: z.string().max(60).nullable(),
   price: z.number().min(0, 'Price must be positive'),
   image_url: z.string().url('Must be a valid URL'),
   demo_url: z.string().url('Must be a valid URL').nullable().or(z.literal('')),
@@ -28,15 +30,17 @@ const templateSchema = z.object({
 
 interface TemplateFormProps {
   template?: Template | null
+  categoryTree?: CategoryNode[]
   onSubmit: (data: Partial<Template>) => Promise<void>
   onCancel: () => void
   isLoading?: boolean
 }
 
-export const TemplateForm = ({ template, onSubmit, onCancel, isLoading }: TemplateFormProps) => {
+export const TemplateForm = ({ template, categoryTree = [], onSubmit, onCancel, isLoading }: TemplateFormProps) => {
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
   const [category, setCategory] = useState('')
+  const [subcategory, setSubcategory] = useState('')
   const [price, setPrice] = useState('')
   const [imageUrl, setImageUrl] = useState('')
   const [demoUrl, setDemoUrl] = useState('')
@@ -54,6 +58,7 @@ export const TemplateForm = ({ template, onSubmit, onCancel, isLoading }: Templa
       setTitle(template.title)
       setDescription(template.description || '')
       setCategory(template.category)
+      setSubcategory(template.subcategory || '')
       setPrice(template.price.toString())
       setImageUrl(template.image_url)
       setDemoUrl(template.demo_url || '')
@@ -80,6 +85,7 @@ export const TemplateForm = ({ template, onSubmit, onCancel, isLoading }: Templa
       description: description.trim() || null,
       admin_description: adminFeaturesText(adminFeatures),
       category: category.trim(),
+      subcategory: subcategory.trim() || null,
       price: parseFloat(price) || 0,
       image_url: imageUrl.trim(),
       demo_url: demoUrl.trim() || null,
@@ -158,12 +164,46 @@ export const TemplateForm = ({ template, onSubmit, onCancel, isLoading }: Templa
           <Label htmlFor="category">Category *</Label>
           <Input
             id="category"
+            list="category-options"
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            placeholder="e.g. Dashboard, E-Commerce"
+            placeholder="e.g. E-commerce, Real estate"
             className={errors.category ? 'border-destructive' : ''}
           />
+          <datalist id="category-options">
+            {categoryTree.map((node) => (
+              <option key={node.category} value={node.category} />
+            ))}
+          </datalist>
           {errors.category && <p className="text-sm text-destructive">{errors.category}</p>}
+        </div>
+
+        {/* Subcategory */}
+        <div className="space-y-2">
+          <Label htmlFor="subcategory">Subcategory</Label>
+          <Input
+            id="subcategory"
+            list="subcategory-options"
+            value={subcategory}
+            onChange={(e) => setSubcategory(e.target.value)}
+            placeholder="e.g. Pet Supplies, Electric Scooters, Optics & Eyewear"
+            className={errors.subcategory ? 'border-destructive' : ''}
+          />
+          <datalist id="subcategory-options">
+            {(() => {
+              const selected = categoryTree.find(
+                (node) => node.category.trim().toLowerCase() === category.trim().toLowerCase(),
+              )
+              const names = selected
+                ? selected.subcategories.map((s) => s.name)
+                : [...new Set(categoryTree.flatMap((node) => node.subcategories.map((s) => s.name)))]
+              return names.map((name) => <option key={name} value={name} />)
+            })()}
+          </datalist>
+          <p className="text-xs text-muted-foreground">
+            Optional second level for filters, e.g. E-commerce → Pet Supplies, Fitness &amp; Nutrition, Optics &amp; Eyewear.
+          </p>
+          {errors.subcategory && <p className="text-sm text-destructive">{errors.subcategory}</p>}
         </div>
 
         {/* Price */}

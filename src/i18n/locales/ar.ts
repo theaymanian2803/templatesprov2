@@ -345,4 +345,8 @@ export default {
     secure: 'دفع آمن عبر PayPal',
     remove: 'إزالة {{title}} من السلة',
   },
+  landing: {
+    customCta: "استكشف",
+    customBannerImageAlt: "خلفية بانر مخصص",
+  },
 }

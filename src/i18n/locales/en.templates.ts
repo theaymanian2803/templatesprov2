@@ -15,6 +15,8 @@ export default {
     itemsIn_one: 'item in',
     itemsIn_other: 'items in',
     allCategories: 'All categories',
+    subcategory: 'Subcategory',
+    allSubcategories: 'All subcategories',
     termWithQuery: 'Term: “{{query}}”',
     clearAll: 'Clear all',
     noItems: 'No items match your search',
@@ -29,7 +31,9 @@ export default {
   },
   filters: {
     category: 'Category',
+    subcategory: 'Subcategory',
     allCategories: 'All categories',
+    allSubcategories: 'All subcategories',
     price: 'Price',
     priceMin: 'Min $',
     priceMax: 'Max $',

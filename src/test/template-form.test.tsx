@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { TemplateForm } from '@/components/admin/TemplateForm'
 import type { Template } from '@/hooks/useTemplates'
@@ -60,5 +60,26 @@ describe('TemplateForm', () => {
     fireEvent.click(screen.getByRole('button', { name: /add feature/i }))
 
     expect(screen.getAllByPlaceholderText('e.g. Role-based access control')).toHaveLength(2)
+  })
+
+  it('loads and submits the category and subcategory', async () => {
+    const onSubmit = vi.fn().mockResolvedValue(undefined)
+    render(
+      <TemplateForm
+        template={{ ...template, subcategory: 'Pet Supplies' } as Template}
+        onSubmit={onSubmit}
+        onCancel={vi.fn()}
+      />,
+    )
+
+    expect(screen.getByLabelText(/subcategory/i)).toHaveValue('Pet Supplies')
+
+    fireEvent.click(screen.getByRole('button', { name: /update template/i }))
+
+    await waitFor(() =>
+      expect(onSubmit).toHaveBeenCalledWith(
+        expect.objectContaining({ category: 'E-Commerce', subcategory: 'Pet Supplies' }),
+      ),
+    )
   })
 })
