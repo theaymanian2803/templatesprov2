@@ -43,7 +43,7 @@ describe('TemplateForm', () => {
   it('loads admin features as one editable row per line', () => {
     renderForm(template)
 
-    const rows = screen.getAllByPlaceholderText('e.g. Role-based access control')
+    const rows = screen.getAllByPlaceholderText('e.g. Page controls — edit every homepage section live')
     expect(rows).toHaveLength(3)
     expect(rows.map((input) => (input as HTMLInputElement).value)).toEqual([
       'Orders dashboard',
@@ -55,11 +55,11 @@ describe('TemplateForm', () => {
   it('adds a row for a new template', async () => {
     renderForm(null)
 
-    expect(screen.getAllByPlaceholderText('e.g. Role-based access control')).toHaveLength(1)
+    expect(screen.getAllByPlaceholderText('e.g. Page controls — edit every homepage section live')).toHaveLength(1)
 
     fireEvent.click(screen.getByRole('button', { name: /add feature/i }))
 
-    expect(screen.getAllByPlaceholderText('e.g. Role-based access control')).toHaveLength(2)
+    expect(screen.getAllByPlaceholderText('e.g. Page controls — edit every homepage section live')).toHaveLength(2)
   })
 
   it('loads and submits the category and subcategory', async () => {

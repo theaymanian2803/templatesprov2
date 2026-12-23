@@ -319,9 +319,7 @@ export const TemplateForm = ({ template, categoryTree = [], onSubmit, onCancel, 
       <div className="space-y-2">
         <Label>Admin features</Label>
         <p className="text-xs text-muted-foreground">
-          Describe the admin panel and backend included with this template. One feature per row —
-          the template page prints them as a table with a line between each one.
-        </p>
+          List every admin module included with a paid template — page controls, pages, products, orders, customers, media, theme, settings, setup, etc. One feature per row; the template page prints them as a table. Free starter templates should leave this empty.</p>
 
         <div className="overflow-hidden rounded-xl border border-border">
           <div className="divide-y divide-border">
@@ -333,7 +331,7 @@ export const TemplateForm = ({ template, categoryTree = [], onSubmit, onCancel, 
                 <Input
                   value={feature}
                   onChange={(e) => setAdminFeature(index, e.target.value)}
-                  placeholder="e.g. Role-based access control"
+                  placeholder="e.g. Page controls — edit every homepage section live"
                   className="border-0 px-0 shadow-none focus-visible:ring-0"
                 />
                 <Button
