@@ -80,24 +80,24 @@ const DeploymentSection = () => {
       icon: Layers,
       label: t('deployment.inQueue'),
       value: data ? String(data.queued) : '—',
-      tone: 'text-[#111111]',
+      tone: 'text-[#10140C]',
     },
     {
       icon: Server,
       label: t('deployment.lanes'),
       value: data ? t('deployment.lanesValue', { active: data.activeSlotsUsed, max: data.maxActiveSlots }) : '—',
-      tone: 'text-[#111111]',
+      tone: 'text-[#10140C]',
     },
     {
       icon: Clock,
       label: t('deployment.estStart'),
       value: estimate,
-      tone: 'text-[#111111]',
+      tone: 'text-[#10140C]',
     },
   ]
 
   return (
-    <section id="deployment" className="relative paper-lines py-20 md:py-28 text-[#111111]">
+    <section id="deployment" className="relative paper-lines py-20 md:py-28 text-[#10140C]">
       <div className="absolute top-24 end-1/4 h-72 w-72 rounded-full bg-primary/5 blur-[80px]" aria-hidden="true" />
       <div className="absolute bottom-16 start-1/4 h-64 w-64 rounded-full bg-accent/5 blur-[70px]" aria-hidden="true" />
 
@@ -109,14 +109,14 @@ const DeploymentSection = () => {
           transition={{ duration: 0.5 }}
           className="mx-auto mb-10 max-w-2xl text-center md:mb-12"
         >
-          <span className="text-sm font-semibold uppercase tracking-wider text-[#e85a2d]">
+          <span className="text-sm font-semibold uppercase tracking-wider text-[#3F6212]">
             {t('deployment.badge')}
           </span>
           <h2 className="mt-3 mb-3 font-slab text-3xl font-bold md:text-4xl">
             {t('deployment.title1')}{' '}
-            <span className="text-[#e85a2d]">{t('deployment.title2')}</span>
+            <span className="text-[#3F6212]">{t('deployment.title2')}</span>
           </h2>
-          <p className="text-base text-[#787774] md:text-lg">{t('deployment.subtitle')}</p>
+          <p className="text-base text-[#626A5B] md:text-lg">{t('deployment.subtitle')}</p>
         </motion.div>
 
         {/* Live queue strip — real numbers from the same read the product page uses. */}
@@ -126,7 +126,7 @@ const DeploymentSection = () => {
               <div key={stat.label} className="flex items-start gap-3 px-5 py-4">
                 <stat.icon className={`mt-0.5 h-4 w-4 shrink-0 ${stat.tone}`} aria-hidden="true" />
                 <div className="min-w-0">
-                  <p className="text-[11px] font-semibold uppercase leading-tight tracking-wide text-[#787774]">
+                  <p className="text-[11px] font-semibold uppercase leading-tight tracking-wide text-[#626A5B]">
                     {stat.label}
                   </p>
                   <p className={`mt-0.5 font-slab text-lg font-bold ${stat.tone}`}>{stat.value}</p>
@@ -134,7 +134,7 @@ const DeploymentSection = () => {
               </div>
             ))}
           </div>
-          <p className="border-t border-black/[0.06] px-5 py-3 text-xs leading-relaxed text-[#787774]">
+          <p className="border-t border-black/[0.06] px-5 py-3 text-xs leading-relaxed text-[#626A5B]">
             {t('deployment.queueNote')}
           </p>
         </div>
@@ -147,19 +147,19 @@ const DeploymentSection = () => {
             >
               <div className="flex items-center justify-between gap-2">
                 <span
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-[#e85a2d] font-slab text-sm font-bold text-white"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-[#D1FE17] border border-[#B4E000] font-slab text-sm font-bold text-[#0f140b]"
                   aria-hidden="true"
                 >
                   {String(index + 1).padStart(2, '0')}
                 </span>
-                <step.icon className="h-4 w-4 text-[#e85a2d]" aria-hidden="true" />
+                <step.icon className="h-4 w-4 text-[#3F6212]" aria-hidden="true" />
               </div>
 
-              <p className="mt-4 text-[11px] font-semibold uppercase tracking-wide text-[#787774]">
+              <p className="mt-4 text-[11px] font-semibold uppercase tracking-wide text-[#626A5B]">
                 {step.tag}
               </p>
               <h3 className="mt-1 font-slab text-lg font-bold">{step.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#787774]">{step.body}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#626A5B]">{step.body}</p>
             </li>
           ))}
         </ol>
@@ -178,7 +178,7 @@ const DeploymentSection = () => {
               </Button>
             </Link>
           </div>
-          <p className="max-w-xl text-xs leading-relaxed text-[#787774]">{t('deployment.selfServe')}</p>
+          <p className="max-w-xl text-xs leading-relaxed text-[#626A5B]">{t('deployment.selfServe')}</p>
         </div>
       </div>
     </section>

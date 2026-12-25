@@ -134,18 +134,18 @@ const Contact = () => {
 
       {/* Hero Section */}
       <section className="pt-5 pb-16 relative overflow-hidden">
-        <div className="absolute top-20 left-20 w-72 h-72 bg-orange-100 rounded-full blur-3xl" />
-        <div className="absolute bottom-10 right-20 w-96 h-96 bg-orange-100 rounded-full blur-3xl" />
+        <div className="absolute top-20 left-20 w-72 h-72 bg-[#E9F7C8] rounded-full blur-3xl" />
+        <div className="absolute bottom-10 right-20 w-96 h-96 bg-[#E9F7C8] rounded-full blur-3xl" />
 
         <div className="container mx-auto relative z-10">
           <div className="text-center max-w-3xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-50 text-orange-500 font-medium text-sm mb-6">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F4FFD6] text-[#3F6212] font-medium text-sm mb-6">
               <Mail className="w-4 h-4" />
               {t('contact.heroBadge')}
             </div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 mb-6 leading-[1.1]">
               {t('contact.heroHeadline')}{' '}
-              <span className="text-orange-500">{t('contact.heroHighlight')}</span>
+              <span className="text-[#3F6212]">{t('contact.heroHighlight')}</span>
             </h1>
             <p className="text-lg text-gray-500 leading-[1.7]">{t('contact.heroSubheadline')}</p>
           </div>
@@ -160,13 +160,13 @@ const Contact = () => {
               <a
                 key={index}
                 href={method.action}
-                className="bg-white p-6 rounded-xl border border-gray-200 hover:shadow-lg hover:border-orange-200 transition-all group">
-                <div className="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center mb-4 group-hover:bg-orange-100 transition-colors">
-                  <method.icon className="w-6 h-6 text-orange-500" />
+                className="bg-white p-6 rounded-xl border border-gray-200 hover:shadow-lg hover:border-[#A0C213] transition-all group">
+                <div className="w-12 h-12 rounded-xl bg-[#F4FFD6] flex items-center justify-center mb-4 group-hover:bg-[#E9F7C8] transition-colors">
+                  <method.icon className="w-6 h-6 text-[#3F6212]" />
                 </div>
                 <h3 className="font-bold text-gray-900 mb-1">{method.title}</h3>
                 <p className="text-sm text-gray-500 mb-2">{method.description}</p>
-                <p className="text-sm font-medium text-orange-500">{method.value}</p>
+                <p className="text-sm font-medium text-[#3F6212]">{method.value}</p>
               </a>
             ))}
           </div>
@@ -279,8 +279,8 @@ const Contact = () => {
                       key={index}
                       to={link.href}
                       className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group">
-                      <div className="w-10 h-10 rounded-lg bg-orange-50 flex items-center justify-center group-hover:bg-orange-100 transition-colors">
-                        <link.icon className="w-5 h-5 text-orange-500" />
+                      <div className="w-10 h-10 rounded-lg bg-[#F4FFD6] flex items-center justify-center group-hover:bg-[#E9F7C8] transition-colors">
+                        <link.icon className="w-5 h-5 text-[#3F6212]" />
                       </div>
                       <div>
                         <div className="font-medium text-gray-900">{link.title}</div>
@@ -294,7 +294,7 @@ const Contact = () => {
               {/* Business Hours */}
               <div className="bg-white p-6 rounded-xl border border-gray-200">
                 <div className="flex items-center gap-2 mb-4">
-                  <Clock className="w-5 h-5 text-orange-500" />
+                  <Clock className="w-5 h-5 text-[#3F6212]" />
                   <h3 className="font-bold text-gray-900">{t('contact.businessHoursTitle')}</h3>
                 </div>
                 <div className="space-y-2 text-sm">
@@ -305,8 +305,8 @@ const Contact = () => {
                     </div>
                   ))}
                 </div>
-                <div className="mt-4 p-3 rounded-lg bg-orange-50 text-sm">
-                  <span className="text-orange-500 font-medium">{t('contact.liveChatNote')}</span>
+                <div className="mt-4 p-3 rounded-lg bg-[#F4FFD6] text-sm">
+                  <span className="text-[#3F6212] font-medium">{t('contact.liveChatNote')}</span>
                 </div>
               </div>
 
@@ -317,7 +317,7 @@ const Contact = () => {
                   {responseTimes.map((r, i) => (
                     <div key={i} className="flex items-center gap-3">
                       <div
-                        className={`w-2 h-2 rounded-full ${i === 0 ? 'bg-orange-500' : i === 1 ? 'bg-amber-500' : 'bg-gray-300'}`}
+                        className={`w-2 h-2 rounded-full ${i === 0 ? 'bg-[#A0C213]' : i === 1 ? 'bg-[#D1FE17]' : 'bg-gray-300'}`}
                       />
                       <span className="text-sm text-gray-500">
                         {r.label}: {r.time}
@@ -351,7 +351,7 @@ const Contact = () => {
               />
             </div>
             <div className="flex flex-col justify-center bg-white p-8 rounded-xl border border-gray-200">
-              <MapPin className="w-10 h-10 text-orange-500 mb-4" />
+              <MapPin className="w-10 h-10 text-[#3F6212] mb-4" />
               <h3 className="text-xl font-bold text-gray-900 mb-2">{t('contact.addressLabel')}</h3>
               <p className="text-gray-500 mb-1">{LOCATION.address_line1}</p>
               <p className="text-gray-500 mb-6">{LOCATION.address_line2}</p>

@@ -1,4 +1,4 @@
-import * as React from "react";
+﻿import * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 
@@ -13,8 +13,8 @@ const buttonVariants = cva(
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline: "btn-brand-outline",
         secondary: "btn-brand-soft",
-        ghost: "hover:bg-[#fff2ea] hover:text-[#8f2f10]",
-        link: "text-[#b83d18] underline-offset-4 hover:underline",
+        ghost: "hover:bg-[#F1FFCD] hover:text-[#2F4A0D]",
+        link: "text-[#3F6212] underline-offset-4 hover:underline",
         accent: "btn-brand",
         hero: "btn-brand hover:-translate-y-0.5",
         "hero-outline": "btn-brand-outline backdrop-blur-sm",

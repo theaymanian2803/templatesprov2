@@ -33,9 +33,9 @@ const fadeUp = {
 const statIcons = [Rocket, Users, Palette, Globe];
 const valueIcons = [Target, Users, Zap, Heart, Shield, Code];
 const valueColors = [
-  "bg-orange-50 text-orange-500",
+  "bg-[#F4FFD6] text-[#3F6212]",
   "bg-blue-50 text-blue-500",
-  "bg-amber-50 text-amber-500",
+  "bg-[#F1FFCD] text-[#6F8F00]",
   "bg-rose-50 text-rose-500",
   "bg-emerald-50 text-emerald-500",
   "bg-violet-50 text-violet-500",
@@ -72,13 +72,13 @@ const AboutUs = () => {
 
       {/* ── Hero ─ */}
       <section className="pt-5 pb-20 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(249,115,22,0.06),transparent)]" />
-        <div className="absolute top-40 -left-32 w-[500px] h-[500px] rounded-full bg-orange-50 blur-3xl" />
-        <div className="absolute top-20 -right-32 w-[400px] h-[400px] rounded-full bg-orange-50 blur-3xl" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(209,254,23,0.2),transparent)]" />
+        <div className="absolute top-40 -left-32 w-[500px] h-[500px] rounded-full bg-[#F4FFD6] blur-3xl" />
+        <div className="absolute top-20 -right-32 w-[400px] h-[400px] rounded-full bg-[#F4FFD6] blur-3xl" />
 
         <div className="container mx-auto relative z-10">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center max-w-4xl mx-auto">
-            <motion.div variants={fadeUp} custom={0} className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-orange-200 bg-orange-50 text-orange-500 font-medium text-sm mb-8">
+            <motion.div variants={fadeUp} custom={0} className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#C7E06A] bg-[#F4FFD6] text-[#3F6212] font-medium text-sm mb-8">
               <Sparkles className="w-4 h-4" />
               {t('about.heroBadge')}
             </motion.div>
@@ -86,11 +86,11 @@ const AboutUs = () => {
             <motion.h1 variants={fadeUp} custom={1} className="text-5xl md:text-6xl lg:text-7xl font-extrabold text-gray-900 mb-6 leading-[1.1] tracking-tight">
               {t('about.heroHeadline')}{" "}
               <span className="relative inline-block">
-                <span className="text-orange-500">
+                <span className="text-[#3F6212]">
                   {t('about.heroHighlight')}
                 </span>
                 <svg className="absolute -bottom-2 left-0 w-full" viewBox="0 0 200 8" fill="none">
-                  <path d="M1 5.5C40 2 80 1 100 3C120 5 160 6 199 2.5" stroke="rgba(249,115,22,0.4)" strokeWidth="2" strokeLinecap="round" />
+                  <path d="M1 5.5C40 2 80 1 100 3C120 5 160 6 199 2.5" stroke="rgba(160,194,19,0.7)" strokeWidth="2.5" strokeLinecap="round" />
                 </svg>
               </span>
             </motion.h1>
@@ -122,8 +122,8 @@ const AboutUs = () => {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
             {stats.map((stat, i) => (
               <motion.div key={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={i} className="text-center group">
-                <div className="w-14 h-14 rounded-xl bg-orange-50 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                  <stat.icon className="w-6 h-6 text-orange-500" />
+                <div className="w-14 h-14 rounded-xl bg-[#F4FFD6] flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                  <stat.icon className="w-6 h-6 text-[#3F6212]" />
                 </div>
                 <div className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-1">{stat.value}</div>
                 <div className="text-gray-500 font-medium">{stat.label}</div>
@@ -138,7 +138,7 @@ const AboutUs = () => {
         <div className="container mx-auto">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }}>
-              <motion.div variants={fadeUp} custom={0} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-orange-200 bg-orange-50 text-orange-500 font-medium text-xs mb-6 uppercase tracking-wider">
+              <motion.div variants={fadeUp} custom={0} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#C7E06A] bg-[#F4FFD6] text-[#3F6212] font-medium text-xs mb-6 uppercase tracking-wider">
                 {t('about.missionBadge')}
               </motion.div>
               <motion.h2 variants={fadeUp} custom={1} className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-6 leading-[1.25]">
@@ -150,7 +150,7 @@ const AboutUs = () => {
               <motion.div variants={fadeUp} custom={3} className="mt-8 flex flex-wrap items-center gap-4 sm:gap-6">
                 {awards.map((award, i) => (
                   <div key={i} className="flex items-center gap-3">
-                    {i === 0 ? <Award className="w-8 h-8 text-orange-500" /> : <Shield className="w-8 h-8 text-orange-500" />}
+                    {i === 0 ? <Award className="w-8 h-8 text-[#3F6212]" /> : <Shield className="w-8 h-8 text-[#3F6212]" />}
                     <div>
                       <div className="font-bold text-gray-900">{award.title}</div>
                       <div className="text-sm text-gray-500">{award.subtitle}</div>
@@ -166,8 +166,8 @@ const AboutUs = () => {
                 <img src={MISSION_IMAGE_URL} alt={t('about.missionImageAlt')} loading="lazy" decoding="async" width={700} height={500} className="w-full h-[280px] sm:h-[360px] lg:h-[450px] object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
               </div>
-              <div className="absolute -bottom-6 -right-6 w-32 h-32 rounded-xl bg-orange-100 blur-2xl" />
-              <div className="absolute -top-6 -left-6 w-24 h-24 rounded-xl bg-orange-100 blur-2xl" />
+              <div className="absolute -bottom-6 -right-6 w-32 h-32 rounded-xl bg-[#E9F7C8] blur-2xl" />
+              <div className="absolute -top-6 -left-6 w-24 h-24 rounded-xl bg-[#E9F7C8] blur-2xl" />
             </motion.div>
           </div>
         </div>
@@ -176,10 +176,10 @@ const AboutUs = () => {
       {/* ── Values ── */}
       <section className="py-24 relative overflow-hidden">
         <div className="absolute inset-0 bg-gray-50" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_50%_at_50%_100%,rgba(249,115,22,0.04),transparent)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_50%_at_50%_100%,rgba(209,254,23,0.14),transparent)]" />
         <div className="container mx-auto relative z-10">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center mb-16">
-            <motion.div variants={fadeUp} custom={0} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-orange-200 bg-orange-50 text-orange-500 font-medium text-xs mb-6 uppercase tracking-wider">
+            <motion.div variants={fadeUp} custom={0} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#C7E06A] bg-[#F4FFD6] text-[#3F6212] font-medium text-xs mb-6 uppercase tracking-wider">
               {t('about.valuesBadge')}
             </motion.div>
             <motion.h2 variants={fadeUp} custom={1} className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4">{t('about.valuesHeadline')}</motion.h2>
@@ -187,7 +187,7 @@ const AboutUs = () => {
           </motion.div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {values.map((value, i) => (
-              <motion.div key={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={i} className="bg-white p-8 rounded-xl border border-gray-200 hover:border-orange-200 hover:shadow-lg transition-all duration-300 group">
+              <motion.div key={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={i} className="bg-white p-8 rounded-xl border border-gray-200 hover:border-[#A0C213] hover:shadow-lg transition-all duration-300 group">
                 <div className={`w-14 h-14 rounded-xl ${value.color} flex items-center justify-center mb-5 group-hover:scale-110 transition-transform`}>
                   <value.icon className="w-7 h-7" />
                 </div>
@@ -203,7 +203,7 @@ const AboutUs = () => {
       <section className="py-24">
         <div className="container mx-auto">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center mb-16">
-            <motion.div variants={fadeUp} custom={0} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-orange-200 bg-orange-50 text-orange-500 font-medium text-xs mb-6 uppercase tracking-wider">
+            <motion.div variants={fadeUp} custom={0} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#C7E06A] bg-[#F4FFD6] text-[#3F6212] font-medium text-xs mb-6 uppercase tracking-wider">
               {t('about.milestonesBadge')}
             </motion.div>
             <motion.h2 variants={fadeUp} custom={1} className="text-4xl md:text-5xl font-extrabold text-gray-900">{t('about.milestonesHeadline')}</motion.h2>
@@ -212,10 +212,10 @@ const AboutUs = () => {
             <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-px bg-gray-200 md:-translate-x-px" />
             {milestones.map((m, i) => (
               <motion.div key={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={i} className={`relative flex items-start gap-6 mb-12 last:mb-0 md:gap-12 ${i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"}`}>
-                <div className="absolute left-6 md:left-1/2 w-3 h-3 rounded-full bg-orange-500 border-4 border-white -translate-x-1.5 mt-5 z-10" />
+                <div className="absolute left-6 md:left-1/2 w-3 h-3 rounded-full bg-[#A0C213] border-4 border-white -translate-x-1.5 mt-5 z-10" />
                 <div className={`ml-14 md:ml-0 md:w-[calc(50%-3rem)] ${i % 2 === 0 ? "md:text-right md:pr-0" : "md:text-left md:pl-0"}`}>
-                  <div className="bg-white p-6 rounded-xl border border-gray-200 hover:border-orange-200 transition-colors">
-                    <span className="text-sm font-bold text-orange-500">{m.year}</span>
+                  <div className="bg-white p-6 rounded-xl border border-gray-200 hover:border-[#A0C213] transition-colors">
+                    <span className="text-sm font-bold text-[#3F6212]">{m.year}</span>
                     <h3 className="font-extrabold text-lg text-gray-900 mt-1">{m.title}</h3>
                     <p className="text-gray-500 mt-1">{m.event}</p>
                   </div>
@@ -231,7 +231,7 @@ const AboutUs = () => {
         <div className="absolute inset-0 bg-gray-50" />
         <div className="container mx-auto relative z-10">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-center mb-16">
-            <motion.div variants={fadeUp} custom={0} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-orange-200 bg-orange-50 text-orange-500 font-medium text-xs mb-6 uppercase tracking-wider">
+            <motion.div variants={fadeUp} custom={0} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#C7E06A] bg-[#F4FFD6] text-[#3F6212] font-medium text-xs mb-6 uppercase tracking-wider">
               {t('about.teamBadge')}
             </motion.div>
             <motion.h2 variants={fadeUp} custom={1} className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4">{t('about.teamHeadline')}</motion.h2>
@@ -240,7 +240,7 @@ const AboutUs = () => {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {team.map((member, i) => (
               <motion.div key={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={i} className="group">
-                <div className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg hover:border-orange-200 transition-all duration-300">
+                <div className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg hover:border-[#A0C213] transition-all duration-300">
                   <div className="relative h-64 overflow-hidden">
                     <img src={member.image} alt={`${member.name}, ${member.role}`} loading="lazy" decoding="async" width={400} height={400} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
@@ -263,19 +263,19 @@ const AboutUs = () => {
       <section className="py-24">
         <div className="container mx-auto">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} className="relative rounded-xl overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-br from-orange-500 to-orange-600" />
+            <div className="absolute inset-0 bg-gradient-to-br from-[#D1FE17] to-[#A0C213]" />
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(255,255,255,0.1),transparent)]" />
             <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
             <div className="relative z-10 p-10 md:p-16 text-center">
-              <motion.h2 variants={fadeUp} custom={0} className="text-4xl md:text-5xl font-extrabold text-white mb-4">
+              <motion.h2 variants={fadeUp} custom={0} className="text-4xl md:text-5xl font-extrabold text-[#0f140b] mb-4">
                 {t('about.ctaHeadline')}
               </motion.h2>
-              <motion.p variants={fadeUp} custom={1} className="text-white/80 text-lg mb-10 max-w-xl mx-auto leading-[1.7]">
+              <motion.p variants={fadeUp} custom={1} className="text-[#0f140b]/75 text-lg mb-10 max-w-xl mx-auto leading-[1.7]">
                 {t('about.ctaSubheadline')}
               </motion.p>
               <motion.div variants={fadeUp} custom={2} className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link to="/templates">
-                  <Button size="lg" className="gap-2 text-base px-8 font-semibold">
+                  <Button size="lg" className="gap-2 text-base px-8 font-semibold bg-[#0f140b] bg-none text-[#D1FE17] border-[#0f140b] shadow-none hover:bg-[#1c2614]">
                     {t('about.ctaPrimary')}
                     <ArrowRight className="w-5 h-5" />
                   </Button>

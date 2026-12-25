@@ -1,5 +1,6 @@
-import { topTemplates } from '@/data/topTemplates'
+﻿import { topTemplates } from '@/data/topTemplates'
 import { useTemplates } from '@/hooks/useTemplates'
+import { BotanicalCorner } from '@/components/botanical/Botanical'
 import {
   Armchair,
   ArrowRight,
@@ -20,6 +21,9 @@ import { Link, useNavigate } from '@/lib/router'
   Two-column stage on desktop: copy on the left, a floating phone (with a
   website card peeking behind it) on a glass stage at the right. Search,
   actions, category tags and the trust line are preserved.
+
+  Visual language: Higgsfield-inspired lime (#D1FE17) on minimalist white,
+  with SVG plants growing in from the corners of the section.
 */
 
 type HeroTag = {
@@ -108,48 +112,92 @@ const HeroSection = ({ overrides }: { overrides?: HeroOverrides } = {}) => {
   }
 
   return (
-    <section id="hero" className="relative isolate overflow-hidden bg-[#FBFBFA] text-[#111111]">
+    <section id="hero" className="relative isolate overflow-hidden bg-[#FAFCF5] text-[#10140C]">
+      {/* Ambient background */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 bg-gradient-to-b from-white via-[#FBFBFA] to-[#F7F4F0]" />
-        <div className="absolute -left-24 top-16 h-[26rem] w-[26rem] rounded-full bg-[#F6C8B4]/45 blur-3xl" />
-        <div className="absolute -right-24 top-6 h-[32rem] w-[32rem] rounded-full bg-[#E85A2D]/10 blur-3xl" />
-        <div className="absolute -bottom-32 left-1/3 h-72 w-[36rem] rounded-full bg-[#F5DED2]/50 blur-3xl" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white via-[#FAFCF5] to-[#F3F8E8]" />
+        <div className="absolute -right-24 -top-10 h-[34rem] w-[34rem] rounded-full bg-[#D1FE17]/30 blur-3xl" />
+        <div className="absolute -left-28 top-24 h-[26rem] w-[26rem] rounded-full bg-[#A0C213]/15 blur-3xl" />
+        <div className="absolute -bottom-32 left-1/3 h-72 w-[36rem] rounded-full bg-[#E4FF9E]/50 blur-3xl" />
+        <div
+          className="absolute inset-x-[10%] top-24 hidden h-[320px] opacity-60 sm:block"
+          style={{
+            backgroundImage:
+              'linear-gradient(rgba(63,98,18,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(63,98,18,.07) 1px, transparent 1px)',
+            backgroundSize: '34px 34px',
+            maskImage: 'radial-gradient(ellipse at center, black 20%, transparent 72%)',
+            WebkitMaskImage: 'radial-gradient(ellipse at center, black 20%, transparent 72%)',
+          }}
+        />
       </div>
 
-      <div className="relative mx-auto grid max-w-[1200px] items-center gap-8 px-5 pb-4 pt-8 sm:px-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10 lg:px-10 lg:pt-12">
+      {/* Botanical corners — plants growing in from the edges */}
+      <BotanicalCorner
+        art="cluster"
+        position="bottom-left"
+        className="pointer-events-none -bottom-1 -left-2 w-[clamp(140px,14vw,210px)] opacity-95"
+      />
+      <BotanicalCorner
+        art="vine"
+        position="top-right"
+        className="pointer-events-none w-[clamp(190px,21vw,330px)] opacity-90"
+      />
+      <BotanicalCorner
+        art="sprig"
+        position="top-left"
+        className="pointer-events-none hidden w-[150px] opacity-70 lg:block xl:w-[190px]"
+      />
+      <BotanicalCorner
+        art="sprig"
+        position="bottom-right"
+        className="pointer-events-none hidden w-[140px] opacity-65 xl:block"
+      />
+
+      <div className="relative z-10 mx-auto grid max-w-[1200px] items-center gap-8 px-5 pb-4 pt-10 sm:px-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10 lg:px-10 lg:pt-14">
         <div className="text-center lg:text-left">
-          <h1 className="hero-title font-slab text-[clamp(2.6rem,5vw,4.45rem)] font-bold leading-[0.98] tracking-[-0.035em] text-balance text-[#111111]">
-            <span className="text-[#e85a2d]">{overrides?.title1 || t('hero.title1')}</span>{' '}
-            {overrides?.title2 || t('hero.title2')}
+          {/* Higgsfield-style pill badge */}
+          <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#C7E06A] bg-[#F4FFD6] px-3.5 py-1.5 text-[11px] font-semibold tracking-wide text-[#2F4A0D] shadow-[inset_0_0_0.7rem_rgba(209,254,23,0.5)]">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full rounded-full bg-[#A0C213] opacity-60" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#7FA600]" />
+            </span>
+            {overrides?.badge || t('hero.badge')}
+          </span>
+
+          <h1 className="hero-title font-slab text-[clamp(2.6rem,5vw,4.45rem)] font-bold leading-[1.04] tracking-[-0.04em] text-balance text-[#10140C]">
+            {overrides?.title1 || t('hero.title1')}{' '}
+            <span className="box-decoration-clone rounded-[0.2em] bg-[#D1FE17] px-[0.12em] py-[0.02em] text-[#0f140b] shadow-[0_2px_0_rgba(63,98,18,0.18)]">
+              {overrides?.title2 || t('hero.title2')}
+            </span>
           </h1>
 
-          <p className="mx-auto mt-5 max-w-[34rem] text-[clamp(1.05rem,1.6vw,1.3rem)] font-semibold leading-[1.4] text-[#3f3d3a] lg:mx-0">
+          <p className="mx-auto mt-6 max-w-[34rem] text-[clamp(1.05rem,1.6vw,1.3rem)] font-semibold leading-[1.4] text-[#3a4334] lg:mx-0">
             <span className="block tracking-[-0.01em]">{overrides?.subtitle1 || t('hero.subtitle1')}</span>
-            <span className="hero-accent block font-medium italic tracking-[-0.01em] text-[#b83d18]">
+            <span className="hero-accent block font-medium italic tracking-[-0.01em] text-[#2F4A0D]">
               {overrides?.subtitle2 || t('hero.subtitle2')}
             </span>
           </p>
 
           <form
-            className="mx-auto mt-7 flex max-w-[580px] items-center gap-1 rounded-[1.35rem] border border-white/80 bg-white/75 p-1.5 pl-4 shadow-[0_1px_3px_rgba(55,38,26,0.07)] backdrop-blur-xl transition-all duration-200 focus-within:border-[#c4471f]/35 focus-within:bg-white/90 focus-within:shadow-[0_2px_6px_rgba(55,38,26,0.09)] lg:mx-0"
+            className="mx-auto mt-7 flex max-w-[580px] items-center gap-1 rounded-[1.35rem] border border-[#DCE6CC] bg-white/85 p-1.5 pl-4 shadow-[0_1px_3px_rgba(30,42,20,0.07)] backdrop-blur-xl transition-all duration-200 focus-within:border-[#A0C213]/80 focus-within:bg-white focus-within:shadow-[0_10px_30px_-14px_rgba(160,194,19,0.5)] lg:mx-0"
             onSubmit={onSearch}
             role="search"
           >
-            <Search className="h-[18px] w-[18px] shrink-0 text-[#8a837c]" aria-hidden="true" />
+            <Search className="h-[18px] w-[18px] shrink-0 text-[#6c755f]" aria-hidden="true" />
             <input
               type="text"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder={t('common.searchPlaceholder')}
               aria-label={t('common.search')}
-              className="min-w-0 flex-1 bg-transparent px-2 py-3 text-[13px] text-[#111111] outline-none placeholder:text-[#6f6a64] sm:text-sm"
+              className="min-w-0 flex-1 bg-transparent px-2 py-3 text-[13px] text-[#10140C] outline-none placeholder:text-[#6c755f] sm:text-sm"
             />
             <button
               type="submit"
-              className="btn-brand group inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-[1rem] px-4 text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c4471f]/50 focus-visible:ring-offset-2 sm:px-5"
+              className="btn-brand group inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-[1rem] px-4 text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FA600]/60 focus-visible:ring-offset-2 sm:px-5"
             >
               <span>{t('common.search')}</span>
-              <span className="hidden h-6 w-6 items-center justify-center rounded-full bg-white/15 transition-transform duration-200 group-hover:translate-x-0.5 sm:flex rtl:group-hover:-translate-x-0.5">
+              <span className="hidden h-6 w-6 items-center justify-center rounded-full bg-[#0f140b]/10 transition-transform duration-200 group-hover:translate-x-0.5 sm:flex rtl:group-hover:-translate-x-0.5">
                 <ArrowRight className="h-3 w-3 rtl:rotate-180" />
               </span>
             </button>
@@ -158,16 +206,16 @@ const HeroSection = ({ overrides }: { overrides?: HeroOverrides } = {}) => {
           <div className="mt-4 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center lg:justify-start">
             <a
               href="#catalog"
-              className="btn-brand group inline-flex min-h-[3.15rem] items-center justify-center gap-2.5 rounded-2xl px-6 py-3.5 text-sm font-semibold hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c4471f]/50 focus-visible:ring-offset-2"
+              className="btn-brand group inline-flex min-h-[3.15rem] items-center justify-center gap-2.5 rounded-2xl px-6 py-3.5 text-sm font-semibold hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FA600]/60 focus-visible:ring-offset-2"
             >
               {t('hero.discoverMore')}
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0f140b]/10 transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5">
                 <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
               </span>
             </a>
             <Link
               to="/templates"
-              className="btn-brand-outline group inline-flex min-h-[3.15rem] items-center justify-center gap-2.5 rounded-2xl px-6 py-3.5 text-sm font-semibold hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c4471f]/45 focus-visible:ring-offset-2"
+              className="btn-brand-outline group inline-flex min-h-[3.15rem] items-center justify-center gap-2.5 rounded-2xl px-6 py-3.5 text-sm font-semibold hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FA600]/60 focus-visible:ring-offset-2"
             >
               {t('hero.allCollections')}
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" />
@@ -175,7 +223,7 @@ const HeroSection = ({ overrides }: { overrides?: HeroOverrides } = {}) => {
           </div>
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-2 lg:justify-start">
-            <span className="mb-0.5 w-full text-center text-xs font-medium text-[#6f6a64] lg:mb-0 lg:me-1 lg:w-auto lg:text-left">
+            <span className="mb-0.5 w-full text-center text-xs font-medium text-[#5F6657] lg:mb-0 lg:me-1 lg:w-auto lg:text-left">
               {t('hero.popular')}
             </span>
             {popularTags.map((tag) => {
@@ -185,9 +233,9 @@ const HeroSection = ({ overrides }: { overrides?: HeroOverrides } = {}) => {
                   type="button"
                   key={tag.key}
                   onClick={() => goToTag(tag)}
-                  className="group inline-flex items-center gap-2 rounded-full border border-[#E9E2DA] bg-white/70 px-3 py-1.5 text-xs font-semibold text-[#2F3437] backdrop-blur transition-all duration-200 hover:-translate-y-0.5 hover:border-[#c4471f]/40 hover:bg-white hover:text-[#b83d18] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c4471f]/40"
+                  className="group inline-flex items-center gap-2 rounded-full border border-[#DCE6CC] bg-white/80 px-3 py-1.5 text-xs font-semibold text-[#262D20] backdrop-blur transition-all duration-200 hover:-translate-y-0.5 hover:border-[#A0C213]/80 hover:bg-white hover:text-[#2F4A0D] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FA600]/50"
                 >
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#fff2ea] text-[#b83d18] transition-colors duration-200 group-hover:bg-[#e85a2d] group-hover:text-white">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F1FFCD] text-[#2F4A0D] transition-colors duration-200 group-hover:bg-[#D1FE17] group-hover:text-[#0f140b]">
                     <Icon className="h-3.5 w-3.5" />
                   </span>
                   {t(tag.labelKey)}
@@ -199,11 +247,11 @@ const HeroSection = ({ overrides }: { overrides?: HeroOverrides } = {}) => {
 
         <div className="relative flex items-center justify-center">
           <div aria-hidden className="pointer-events-none absolute inset-0 flex items-center justify-center">
-            <div className="h-72 w-72 rounded-full bg-gradient-to-br from-[#F6C8B4]/65 via-[#F7E2D5]/40 to-transparent blur-3xl sm:h-[28rem] sm:w-[28rem]" />
+            <div className="h-72 w-72 rounded-full bg-gradient-to-br from-[#D1FE17]/60 via-[#E4FF9E]/45 to-transparent blur-3xl sm:h-[28rem] sm:w-[28rem]" />
           </div>
           <div
             aria-hidden
-            className="pointer-events-none absolute h-72 w-72 rotate-6 rounded-[2.5rem] border border-white/80 bg-white/35 backdrop-blur-xl sm:h-[26rem] sm:w-[26rem] sm:rounded-[3rem]"
+            className="pointer-events-none absolute h-72 w-72 rotate-6 rounded-[2.5rem] border border-[#D9E7C4] bg-white/45 backdrop-blur-xl sm:h-[26rem] sm:w-[26rem] sm:rounded-[3rem]"
           />
 
           <div className="device-stage relative z-10" ref={stageRef}>
@@ -267,10 +315,10 @@ const HeroSection = ({ overrides }: { overrides?: HeroOverrides } = {}) => {
         </div>
       </div>
 
-      <div className="relative mx-auto hidden max-w-[1200px] flex-wrap items-center justify-center gap-x-6 gap-y-2 px-5 pb-7 text-xs font-medium text-[#6f6a64] sm:flex sm:px-8 lg:justify-start lg:px-10">
+      <div className="relative z-10 mx-auto hidden max-w-[1200px] flex-wrap items-center justify-center gap-x-6 gap-y-2 px-5 pb-7 text-xs font-medium text-[#5F6657] sm:flex sm:px-8 lg:justify-start lg:px-10">
         {[t('hero.trust1'), t('hero.trust2'), t('hero.trust3')].map((item) => (
           <span key={item} className="inline-flex items-center gap-2">
-            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#e85a2d]/10 text-[#b83d18]">
+            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#D1FE17]/45 text-[#2F4A0D]">
               <Check className="h-2.5 w-2.5" weight="bold" />
             </span>
             {item}
@@ -278,7 +326,7 @@ const HeroSection = ({ overrides }: { overrides?: HeroOverrides } = {}) => {
         ))}
         <Link
           to="/templates"
-          className="group inline-flex items-center gap-1.5 font-semibold text-[#b83d18] transition-colors hover:text-[#8f2f10] lg:ms-auto"
+          className="group inline-flex items-center gap-1.5 font-semibold text-[#2F4A0D] transition-colors hover:text-[#243B09] lg:ms-auto"
         >
           {t('hero.browseCatalog')}
           <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" />

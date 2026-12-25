@@ -194,8 +194,8 @@ const Auth = () => {
           <div className="pt-9 pb-16">
             <div className="container mx-auto max-w-md">
               <div className="bg-white p-8 rounded-xl border border-gray-200 shadow-sm text-center">
-                <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-orange-50 flex items-center justify-center">
-                  <CheckCircle className="w-8 h-8 text-orange-500" />
+                <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-[#F4FFD6] flex items-center justify-center">
+                  <CheckCircle className="w-8 h-8 text-[#3F6212]" />
                 </div>
                 <h1 className="text-2xl font-extrabold text-gray-900 mb-2">
                   {t('auth.checkEmail')}
@@ -286,7 +286,7 @@ const Auth = () => {
                     setIsForgotPassword(false);
                     setErrors({});
                   }}
-                  className="text-orange-500 font-medium hover:underline inline-flex items-center gap-1"
+                  className="text-[#3F6212] font-medium hover:underline inline-flex items-center gap-1"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   {t('auth.backToLogin')}
@@ -390,7 +390,7 @@ const Auth = () => {
                         setIsForgotPassword(true);
                         setErrors({});
                       }}
-                      className="text-sm text-orange-500 hover:underline"
+                      className="text-sm text-[#3F6212] hover:underline"
                     >
                       {t('auth.forgotPassword')}
                     </button>
@@ -449,7 +449,7 @@ const Auth = () => {
                     setIsLogin(!isLogin);
                     setErrors({});
                   }}
-                  className="text-orange-500 font-medium hover:underline"
+                  className="text-[#3F6212] font-medium hover:underline"
                 >
                   {isLogin ? t('auth.register') : t('auth.signIn')}
                 </button>

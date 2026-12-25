@@ -271,7 +271,7 @@ const ProHostingCheckout = () => {
                     </div>
                   </div>
                 ) : setupClosed ? (
-                  <div className="rounded-lg border border-amber-500/40 bg-amber-500/5 p-4">
+                  <div className="rounded-lg border border-[#BFD65A] bg-[#F1FFCD] p-4">
                     <p className="text-sm font-medium text-foreground">{t('setup.queueClosedAddon')}</p>
                   </div>
                 ) : (

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+﻿import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Bot, Loader2, Send, Sparkles, X } from '@/components/ui/icons'
 
@@ -170,7 +170,7 @@ export function SiteAssistant() {
                     key={suggestion}
                     type="button"
                     onClick={() => void send(suggestion)}
-                    className="rounded-full border border-border/60 px-3 py-1.5 text-left text-xs text-muted-foreground transition-colors hover:border-[#c4471f]/50 hover:text-[#b83d18]"
+                    className="rounded-full border border-border/60 px-3 py-1.5 text-left text-xs text-muted-foreground transition-colors hover:border-[#A0C213]/50 hover:text-[#2F4A0D]"
                   >
                     {suggestion}
                   </button>

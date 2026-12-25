@@ -1,5 +1,6 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { Twitter, Instagram, Linkedin, Github, Youtube, Mail, Loader2 } from '@/components/ui/icons'
+import { BotanicalCorner } from '@/components/botanical/Botanical'
 import { Link } from '@/lib/router'
 import { useTranslation } from 'react-i18next'
 import { useToast } from '@/hooks/use-toast'
@@ -56,15 +57,22 @@ const Footer = () => {
   }
 
   return (
-    <footer className="relative overflow-hidden bg-[#F5F4F0] text-[#111111] pt-16">
-      {/* subtle brand glow from the top edge */}
+    <footer className="relative overflow-hidden bg-[#F2F5EA] text-[#10140C] pt-16">
+      {/* subtle lime glow from the top edge */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(80% 30% at 50% 0%, rgba(239,122,82,0.06) 0%, rgba(245,244,240,0) 50%)',
+            'radial-gradient(80% 34% at 50% 0%, rgba(209,254,23,0.18) 0%, rgba(242,245,234,0) 55%)',
         }}
+      />
+
+      {/* Plants growing in from the corner — kept small so links stay readable */}
+      <BotanicalCorner
+        art="cluster"
+        position="bottom-right"
+        className="pointer-events-none -bottom-1 -right-1 w-[clamp(110px,11vw,160px)] opacity-65"
       />
 
       <div className="relative container mx-auto z-10">
@@ -72,12 +80,12 @@ const Footer = () => {
           {/* Brand Column */}
           <div className="lg:col-span-2">
             <Link to="/" className="flex items-center gap-2.5 mb-4">
-              <div className="w-9 h-9 rounded-lg bg-[#e85a2d] flex items-center justify-center">
-                <span className="text-white font-extrabold text-lg">U</span>
+              <div className="w-9 h-9 rounded-xl bg-[#D1FE17] border border-[#B4E000] shadow-[0_4px_12px_-6px_rgba(116,148,6,0.6)] flex items-center justify-center">
+                <span className="text-[#0f140b] font-extrabold text-lg">U</span>
               </div>
-              <span className="font-slab font-bold text-xl text-[#111111] tracking-tight">Unccodestore</span>
+              <span className="font-slab font-bold text-xl text-[#10140C] tracking-tight">Unccodestore</span>
             </Link>
-            <p className="text-[#787774] mb-6 max-w-xs leading-relaxed text-sm">
+            <p className="text-[#5F6657] mb-6 max-w-xs leading-relaxed text-sm">
               {t('footer.tagline')}
             </p>
             <div className="flex items-center gap-3">
@@ -92,7 +100,7 @@ const Footer = () => {
                   key={label}
                   href="#"
                   aria-label={label}
-                  className="w-9 h-9 rounded-full bg-[#F5F4F0] border border-[#EAEAEA] flex items-center justify-center text-[#787774] hover:bg-[#ef7a52]/10 hover:border-[#ef7a52]/40 hover:text-[#e85a2d] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e85a2d]/40">
+                  className="w-9 h-9 rounded-full bg-white/70 border border-[#DCE6CC] flex items-center justify-center text-[#5F6657] hover:bg-[#D1FE17]/35 hover:border-[#A0C213] hover:text-[#2F4A0D] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FA600]/50">
                   <Icon className="w-4 h-4" />
                 </a>
               ))}
@@ -102,7 +110,7 @@ const Footer = () => {
           {/* Links Columns */}
           {Object.entries(footerLinkKeys).map(([title, links]) => (
             <div key={title}>
-              <h3 className="font-bold text-[11px] uppercase tracking-widest text-[#787774]/70 mb-4">
+              <h3 className="font-bold text-[11px] uppercase tracking-widest text-[#5F6657]/75 mb-4">
                 {t(title)}
               </h3>
               <ul className="space-y-3">
@@ -110,7 +118,7 @@ const Footer = () => {
                   <li key={link.key}>
                     <Link
                       to={link.to}
-                      className="text-sm text-[#787774] hover:text-[#e85a2d] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e85a2d]/40">
+                      className="text-sm text-[#5F6657] hover:text-[#2F4A0D] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FA600]/50">
                       {t(link.key)}
                     </Link>
                   </li>
@@ -121,11 +129,11 @@ const Footer = () => {
         </div>
 
         {/* Newsletter */}
-        <div className="border-t border-[#EAEAEA] py-10">
+        <div className="border-t border-[#DCE5CE] py-10">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="max-w-md">
-              <h3 className="font-slab font-bold text-lg text-[#111111] mb-1">{t('footer.newsletterTitle')}</h3>
-              <p className="text-sm text-[#787774]">
+              <h3 className="font-slab font-bold text-lg text-[#10140C] mb-1">{t('footer.newsletterTitle')}</h3>
+              <p className="text-sm text-[#5F6657]">
                 {t('footer.newsletterDesc')}
               </p>
             </div>
@@ -133,7 +141,7 @@ const Footer = () => {
               onSubmit={handleSubscribe}
               className="flex w-full md:w-auto gap-3">
               <div className="relative flex-1 md:w-72">
-                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#787774]/60" />
+                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#626A5B]/60" />
                 <input
                   type="email"
                   required
@@ -141,13 +149,13 @@ const Footer = () => {
                   onChange={(e) => setEmail(e.target.value)}
                   aria-label={t('footer.emailPlaceholder')}
                   placeholder={t('footer.emailPlaceholder')}
-                  className="w-full h-11 pl-11 pr-4 rounded-lg bg-white border border-[#EAEAEA] text-sm text-[#111111] placeholder:text-[#787774]/50 focus:outline-none focus:border-[#e85a2d]/50 focus:ring-2 focus:ring-[#e85a2d]/15 transition-colors"
+                  className="w-full h-11 pl-11 pr-4 rounded-lg bg-white border border-[#DCE6CC] text-sm text-[#10140C] placeholder:text-[#626A5B]/60 focus:outline-none focus:border-[#A0C213] focus:ring-2 focus:ring-[#D1FE17]/40 transition-colors"
                 />
               </div>
               <button
                 type="submit"
                 disabled={isSubscribing}
-                className="btn-brand h-11 px-6 rounded-lg font-semibold text-sm whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c4471f]/50 disabled:opacity-60 inline-flex items-center gap-2">
+                className="btn-brand h-11 px-6 rounded-lg font-semibold text-sm whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FA600]/60 disabled:opacity-60 inline-flex items-center gap-2">
                 {isSubscribing && <Loader2 className="w-4 h-4 animate-spin" />}
                 {t('footer.subscribe')}
               </button>
@@ -157,14 +165,14 @@ const Footer = () => {
       </div>
 
       {/* Bottom bar */}
-      <div className="relative border-t border-[#EAEAEA] z-10">
-        <div className="container mx-auto py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-[#787774]/60 text-sm">
+      <div className="relative border-t border-[#DCE5CE] z-10">
+        <div className="container mx-auto py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-[#5F6657]/75 text-sm">
           <p>{t('footer.rights', { year })}</p>
           <div className="flex items-center gap-6">
-            <Link to="/privacy" className="hover:text-[#e85a2d] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e85a2d]/40">{t('footer.privacy')}</Link>
-            <Link to="/terms" className="hover:text-[#e85a2d] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e85a2d]/40">{t('footer.terms')}</Link>
-            <Link to="/cookies" className="hover:text-[#e85a2d] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e85a2d]/40">{t('footer.cookies')}</Link>
-            <Link to="/license" className="hover:text-[#e85a2d] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e85a2d]/40">{t('footer.license')}</Link>
+            <Link to="/privacy" className="hover:text-[#2F4A0D] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FA600]/50">{t('footer.privacy')}</Link>
+            <Link to="/terms" className="hover:text-[#2F4A0D] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FA600]/50">{t('footer.terms')}</Link>
+            <Link to="/cookies" className="hover:text-[#2F4A0D] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FA600]/50">{t('footer.cookies')}</Link>
+            <Link to="/license" className="hover:text-[#2F4A0D] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FA600]/50">{t('footer.license')}</Link>
           </div>
         </div>
       </div>

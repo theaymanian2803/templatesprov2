@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Link } from '@/lib/router'
 import { useTranslation } from 'react-i18next'
@@ -19,11 +19,11 @@ const TemplatesSection = () => {
   const categoryTabs = [allCategories, ...(categories || [])]
 
   return (
-    <section className="relative overflow-hidden py-20 md:py-24 text-[#111111]">
+    <section className="relative overflow-hidden py-20 md:py-24 text-[#10140C]">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"
-        style={{ background: 'linear-gradient(180deg, #FBFBFA 0%, #FBFBFA 100%)' }}
+        style={{ background: 'linear-gradient(180deg, #FAFCF5 0%, #FAFCF5 100%)' }}
       />
 
       <div className="relative container mx-auto">
@@ -33,13 +33,13 @@ const TemplatesSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="text-center max-w-3xl mx-auto mb-12">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#e85a2d]/25 bg-[#e85a2d]/5 px-3 py-1.5 mb-5 text-[11px] font-medium tracking-wide text-[#e85a2d]/90">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#A0C213]/50 bg-[#D1FE17]/15 px-3 py-1.5 mb-5 text-[11px] font-medium tracking-wide text-[#2F4A0D]">
             {t('templatesSection.badge')}
           </span>
-          <h2 className="font-slab font-bold text-3xl md:text-5xl text-[#111111] tracking-tight mb-4 leading-[1.1]">
-            {t('templatesSection.title1')} <span className="text-[#e85a2d]">{t('templatesSection.title2')}</span>
+          <h2 className="font-slab font-bold text-3xl md:text-5xl text-[#10140C] tracking-tight mb-4 leading-[1.1]">
+            {t('templatesSection.title1')} <span className="text-[#3F6212]">{t('templatesSection.title2')}</span>
           </h2>
-          <p className="text-base text-[#787774] leading-[1.7]">
+          <p className="text-base text-[#626A5B] leading-[1.7]">
             {t('templatesSection.subtitle')}
           </p>
         </motion.div>
@@ -56,10 +56,10 @@ const TemplatesSection = () => {
               <button
                 key={tab}
                 onClick={() => setActiveCategory(tab === allCategories ? null : tab)}
-                className={`px-5 py-2.5 rounded-full text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c4471f]/40 ${
+                className={`px-5 py-2.5 rounded-full text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FA600]/60 ${
                   active
                     ? 'btn-brand'
-                    : 'bg-white text-[#111111] border border-[#EAEAEA] hover:border-[#c4471f]/40 hover:text-[#b83d18]'
+                    : 'bg-white text-[#10140C] border border-[#E4E8DA] hover:border-[#A0C213]/70 hover:text-[#2F4A0D]'
                 }`}>
                 {tab}
               </button>
@@ -84,7 +84,7 @@ const TemplatesSection = () => {
           className="text-center mt-10">
           <Link
             to="/templates"
-            className="btn-brand-outline inline-flex items-center gap-2 px-8 py-3.5 font-semibold text-sm rounded-lg hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c4471f]/45">
+            className="btn-brand-outline inline-flex items-center gap-2 px-8 py-3.5 font-semibold text-sm rounded-lg hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FA600]/60">
             {t('templatesSection.viewMore')}
             <ArrowUpRight className="w-4 h-4" />
           </Link>

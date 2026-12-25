@@ -25,7 +25,7 @@ const WebsiteAppShowcase = () => {
   const { t } = useTranslation()
 
   return (
-    <section id="showcase" className="relative paper-lines py-20 md:py-28 text-[#111111]">
+    <section id="showcase" className="relative paper-lines py-20 md:py-28 text-[#10140C]">
       <div className="container mx-auto max-w-6xl">
         <div className="showcase-composition">
           {/* Website — fills the space, static (no scrolling) */}
@@ -76,7 +76,7 @@ const WebsiteAppShowcase = () => {
                   {t('showcase.badge')}
                 </span>
                 <h2 className="showcase-title">
-                  {t('showcase.title1')} <span className="text-[#e85a2d]">{t('showcase.title2')}</span>
+                  {t('showcase.title1')} <span className="text-[#3F6212]">{t('showcase.title2')}</span>
                 </h2>
                 <p className="showcase-subtitle">{t('showcase.subtitle')}</p>
                 <Link to="/templates" className="showcase-cta">

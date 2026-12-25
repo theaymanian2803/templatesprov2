@@ -47,7 +47,7 @@ function RootDocument({ children }: { children: ReactNode }) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500&family=Cairo:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400..800;1,400..700&family=Space+Grotesk:wght@300..700&family=JetBrains+Mono:wght@400;500&family=Cairo:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap"
           rel="stylesheet"
         />
       </head>
@@ -93,7 +93,7 @@ function RootContent() {
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[200] focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#111111] focus:shadow-lg">
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[200] focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#10140C] focus:shadow-lg">
         {t('common.skipToContent')}
       </a>
       <Toaster />

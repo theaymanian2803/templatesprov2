@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+﻿import { useMemo } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowRight, Building2 } from '@/components/ui/icons'
 import { Link } from '@/lib/router'
@@ -24,13 +24,13 @@ const RealEstateThemes = () => {
   if (!isLoading && templates.length === 0) return null
 
   return (
-    <section className="relative overflow-hidden paper-lines py-20 md:py-24 text-[#111111]">
+    <section className="relative overflow-hidden paper-lines py-20 md:py-24 text-[#10140C]">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(80% 50% at 50% 100%, rgba(239,122,82,0.04) 0%, rgba(239,122,82,0) 55%)',
+            'radial-gradient(80% 50% at 50% 100%, rgba(160,194,19,0.04) 0%, rgba(160,194,19,0) 55%)',
         }}
       />
 
@@ -41,7 +41,7 @@ const RealEstateThemes = () => {
               initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="inline-flex items-center gap-2 rounded-full border border-[#e85a2d]/25 bg-[#e85a2d]/5 px-3 py-1.5 mb-6 text-[11px] font-medium tracking-wide text-[#e85a2d]/90">
+              className="inline-flex items-center gap-2 rounded-full border border-[#A0C213]/50 bg-[#D1FE17]/15 px-3 py-1.5 mb-6 text-[11px] font-medium tracking-wide text-[#2F4A0D]">
               <Building2 className="w-3.5 h-3.5" />
               {t('realestate.badge')}
             </motion.div>
@@ -51,8 +51,8 @@ const RealEstateThemes = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.06 }}
-              className="font-slab font-bold text-3xl md:text-5xl text-[#111111] leading-[1.08] tracking-tight mb-4">
-              {t('realestate.title1')} <span className="text-[#e85a2d]">{t('realestate.title2')}</span>
+              className="font-slab font-bold text-3xl md:text-5xl text-[#10140C] leading-[1.08] tracking-tight mb-4">
+              {t('realestate.title1')} <span className="text-[#3F6212]">{t('realestate.title2')}</span>
             </motion.h2>
 
             <motion.p
@@ -60,7 +60,7 @@ const RealEstateThemes = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.12 }}
-              className="text-base text-[#787774] max-w-xl mx-auto leading-relaxed">
+              className="text-base text-[#626A5B] max-w-xl mx-auto leading-relaxed">
               {t('realestate.subtitle')}
             </motion.p>
           </div>
@@ -81,7 +81,7 @@ const RealEstateThemes = () => {
             className="text-center mt-10">
             <Link
               to="/templates?category=Real%20Estate"
-              className="btn-brand inline-flex items-center gap-2 px-8 py-3.5 font-semibold text-sm rounded-lg hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c4471f]/50">
+              className="btn-brand inline-flex items-center gap-2 px-8 py-3.5 font-semibold text-sm rounded-lg hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FA600]/60">
               {t('realestate.viewAll')}
               <ArrowRight className="w-4 h-4" />
             </Link>

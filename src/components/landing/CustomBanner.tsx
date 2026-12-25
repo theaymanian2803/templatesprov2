@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+﻿import { motion } from 'framer-motion'
 import { Button } from '@/components/ui/button'
 import { Link } from '@/lib/router'
 import { useTranslation } from 'react-i18next'
@@ -15,7 +15,7 @@ const CustomBanner = ({ section }: CustomBannerProps) => {
   const ctaText = config.cta_text || t('landing.customCta', { defaultValue: 'Explore' })
   const ctaLink = config.cta_link || '/templates'
   const overlayOpacity = typeof config.overlay_opacity === 'number' ? config.overlay_opacity : 0.5
-  const backgroundColor = config.background_color || '#111111'
+  const backgroundColor = config.background_color || '#10140C'
 
   return (
     <section className="relative overflow-hidden">

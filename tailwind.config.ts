@@ -18,9 +18,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['"Hanken Grotesk"', 'system-ui', 'sans-serif'],
-        display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
-        slab: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+        display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+        slab: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       colors: {
@@ -68,16 +68,16 @@ export default {
           ring: "hsl(var(--sidebar-ring))",
         },
         brand: {
-          50: '#fef4f0',
-          100: '#fde5db',
-          200: '#fac8b5',
-          300: '#f5a385',
-          400: '#ef7a52',
-          500: '#e85a2d',
-          600: '#d94523',
-          700: '#b5351c',
-          800: '#912e1c',
-          900: '#76291c',
+          50: '#f8ffe4',
+          100: '#efffc4',
+          200: '#e1ff8f',
+          300: '#d1fe17',
+          400: '#b4e000',
+          500: '#93bb00',
+          600: '#6f8f00',
+          700: '#526b05',
+          800: '#3f520c',
+          900: '#344310',
         },
       },
       borderRadius: {
@@ -92,7 +92,7 @@ export default {
         'md': 'var(--shadow-md)',
         'lg': 'var(--shadow-lg)',
         'glow-green': 'var(--shadow-glow-green)',
-        'glow-orange': 'var(--shadow-glow-orange)',
+        'glow-lime': 'var(--shadow-glow-lime)',
       },
       keyframes: {
         "accordion-down": {

@@ -61,7 +61,7 @@ const TRANSFORM_OPTIONS = [
 const isBuiltIn = (sectionKey: string) => LANDING_SECTION_KEYS.includes(sectionKey)
 
 const BackgroundColorField = ({ value, onChange }: { value: string; onChange: (v: string) => void }) => {
-  const hex = value || '#111111'
+  const hex = value || '#10140C'
   const valid = /^#[0-9a-fA-F]{6}$/.test(hex)
   return (
     <div>
@@ -69,7 +69,7 @@ const BackgroundColorField = ({ value, onChange }: { value: string; onChange: (v
       <div className="mt-1.5 flex items-center gap-2">
         <input
           type="color"
-          value={valid ? hex : '#111111'}
+          value={valid ? hex : '#10140C'}
           onChange={(e) => onChange(e.target.value)}
           className="h-8 w-10 cursor-pointer rounded border border-border"
           aria-label="Pick a background color"
@@ -77,7 +77,7 @@ const BackgroundColorField = ({ value, onChange }: { value: string; onChange: (v
         <Input
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          placeholder="#111111"
+          placeholder="#10140C"
           className="h-8 text-sm font-mono"
         />
       </div>

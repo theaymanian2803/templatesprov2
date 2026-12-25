@@ -47,7 +47,7 @@ export function SetupAvailabilityBadge() {
       })}
     </Badge>
   ) : (
-    <Badge variant="outline" className="gap-1.5 border-amber-500/40 bg-amber-500/5 text-amber-700">
+    <Badge variant="outline" className="gap-1.5 border-[#BFD65A] bg-[#F1FFCD] text-[#2F4A0D]">
       <Clock className="h-3.5 w-3.5" />
       {t('setup.closed')}
     </Badge>
@@ -59,10 +59,10 @@ export function SetupPortalCard({ portalUrl }: { portalUrl: string }) {
   const { toast } = useToast()
 
   return (
-    <Card className="border-brand-500/50 bg-brand-500/5">
+    <Card className="border-[#A0C213]/60 bg-[#D1FE17]/15">
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center gap-2 text-base">
-          <Rocket className="h-4 w-4 text-brand-500" />
+          <Rocket className="h-4 w-4 text-[#3F6212]" />
           {t('setup.manageTitle')}
         </CardTitle>
         <CardDescription>{t('setup.manageDesc')}</CardDescription>

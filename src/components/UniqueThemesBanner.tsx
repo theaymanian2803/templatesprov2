@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+﻿import { motion } from 'framer-motion'
 import {
   ArrowRight,
   Layers,
@@ -11,6 +11,7 @@ import { Link } from '@/lib/router'
 import { useTranslation } from 'react-i18next'
 import { useTemplates } from '@/hooks/useTemplates'
 import FreeGiftBadge from '@/components/FreeGiftBadge'
+import { BotanicalCorner } from '@/components/botanical/Botanical'
 
 const HIGHLIGHTS = [
   { key: 'unique.modern', icon: Zap },
@@ -26,19 +27,25 @@ const UniqueThemesBanner = () => {
   const { t } = useTranslation()
 
   return (
-    <section className="relative overflow-hidden py-16 text-[#1d182b] md:py-24">
+    <section className="relative overflow-hidden py-16 text-[#141A0F] md:py-24">
       <div className="container mx-auto px-4">
-        <div className="unique-panel relative mx-auto max-w-7xl overflow-hidden rounded-[24px] border border-white/80 shadow-[0_36px_90px_-56px_rgba(120,52,24,0.45)]">
-          {/* Curved orange corner shapes */}
+        <div className="unique-panel relative mx-auto max-w-7xl overflow-hidden rounded-[24px] border border-[#E1E9D4] shadow-[0_36px_90px_-56px_rgba(34,58,14,0.5)]">
+          {/* Extra foliage tucked into the top-right corner */}
+          <BotanicalCorner
+            art="sprig"
+            position="top-right"
+            className="pointer-events-none hidden w-[160px] opacity-80 sm:block"
+          />
+          {/* Curved lime corner shapes */}
           <svg
             aria-hidden="true"
             viewBox="0 0 400 280"
             className="unique-ribbon unique-ribbon--top">
             <defs>
               <linearGradient id="unique-ribbon-top-grad" x1="0.15" y1="0" x2="0.85" y2="1">
-                <stop offset="0" stopColor="#ffb871" />
-                <stop offset="0.45" stopColor="#ff7d2c" />
-                <stop offset="1" stopColor="#e94d17" />
+                <stop offset="0" stopColor="#e9ff8a" />
+                <stop offset="0.45" stopColor="#a0c213" />
+                <stop offset="1" stopColor="#5f7a00" />
               </linearGradient>
             </defs>
             <path
@@ -48,15 +55,15 @@ const UniqueThemesBanner = () => {
             <path
               d="M188 12C154 30 122 54 94 78C66 102 38 128 10 152"
               fill="none"
-              stroke="#ffe0c2"
-              strokeOpacity="0.5"
+              stroke="#f4ffcf"
+              strokeOpacity="0.55"
               strokeWidth="2.5"
             />
             <path
               d="M214 10C176 34 142 60 112 86C82 112 48 142 10 176"
               fill="none"
-              stroke="#fff1e2"
-              strokeOpacity="0.25"
+              stroke="#ffffff"
+              strokeOpacity="0.3"
               strokeWidth="9"
             />
           </svg>
@@ -79,9 +86,9 @@ const UniqueThemesBanner = () => {
                 <stop offset="1" stopColor="#a3cd74" />
               </linearGradient>
               <linearGradient id="unique-pot-grad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stopColor="#fffaf5" />
-                <stop offset="0.55" stopColor="#f4e8dc" />
-                <stop offset="1" stopColor="#dfcfc0" />
+                <stop offset="0" stopColor="#fbfff0" />
+                <stop offset="0.55" stopColor="#eef5df" />
+                <stop offset="1" stopColor="#dbe5c8" />
               </linearGradient>
             </defs>
             <ellipse cx="92" cy="210" rx="52" ry="8" fill="#8a5638" opacity="0.18" />
@@ -102,15 +109,15 @@ const UniqueThemesBanner = () => {
             className="unique-ribbon unique-ribbon--bottom">
             <defs>
               <linearGradient id="unique-ribbon-bottom-grad" x1="0" y1="1" x2="1" y2="0">
-                <stop offset="0" stopColor="#ff9a4a" />
-                <stop offset="0.5" stopColor="#f46323" />
-                <stop offset="1" stopColor="#e84b16" />
+                <stop offset="0" stopColor="#d1fe17" />
+                <stop offset="0.5" stopColor="#93bb00" />
+                <stop offset="1" stopColor="#526b05" />
               </linearGradient>
             </defs>
             <path
               d="M246 190C316 154 376 132 440 124L440 190Z"
-              fill="#ffe1cc"
-              opacity="0.9"
+              fill="#f1ffcd"
+              opacity="0.95"
             />
             <path
               d="M16 190C108 120 246 60 440 44L440 108C314 120 212 146 150 190Z"
@@ -119,8 +126,8 @@ const UniqueThemesBanner = () => {
             <path
               d="M16 190C108 120 246 60 440 44"
               fill="none"
-              stroke="#ffe0c2"
-              strokeOpacity="0.5"
+              stroke="#e9ff8a"
+              strokeOpacity="0.6"
               strokeWidth="2.5"
             />
           </svg>
@@ -193,20 +200,20 @@ const UniqueThemesBanner = () => {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               className="relative z-10 max-w-xl">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#f6d2ba] bg-[#fff2e9] px-4 py-2 text-xs font-semibold tracking-wide text-[#e1541c] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] sm:text-sm">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#BFD65A] bg-[#F1FFCD] px-4 py-2 text-xs font-semibold tracking-wide text-[#2F4A0D] shadow-[inset_0_0_0.7rem_rgba(209,254,23,0.45)] sm:text-sm">
                 <Layers className="h-4 w-4" weight="duotone" aria-hidden="true" />
                 {t('unique.badge')}
               </span>
 
-              <h2 className="mt-5 font-slab text-[clamp(2rem,3.2vw,2.85rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[#1b172b]">
+              <h2 className="mt-5 font-slab text-[clamp(2rem,3.2vw,2.85rem)] font-bold leading-[1.06] tracking-[-0.03em] text-[#141A0F]">
                 {t('unique.title1')}{' '}
-                <span className="relative inline-block text-[#e9551e]">
+                <span className="relative inline-block text-[#2F4A0D]">
                   {t('unique.title2')}
                   <svg
                     aria-hidden="true"
                     viewBox="0 0 120 12"
                     preserveAspectRatio="none"
-                    className="pointer-events-none absolute -bottom-2 left-0 h-2.5 w-full text-[#f26a2e]">
+                    className="pointer-events-none absolute -bottom-2 left-0 h-2.5 w-full text-[#7FA600]">
                     <path
                       d="M4 8C26 3 66 2 116 6"
                       fill="none"
@@ -219,13 +226,13 @@ const UniqueThemesBanner = () => {
                 {t('unique.title3')}
               </h2>
 
-              <p className="mt-6 max-w-lg text-base leading-[1.65] text-[#4b4555] sm:text-[1.05rem]">
+              <p className="mt-6 max-w-lg text-base leading-[1.65] text-[#4D5645] sm:text-[1.05rem]">
                 {t('unique.subtitle')}
               </p>
 
               <Link
                 to="/templates"
-                className="unique-cta mt-8 inline-flex items-center gap-2.5 rounded-[14px] px-7 py-4 text-sm font-bold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c4471f]/50 focus-visible:ring-offset-2 sm:text-base">
+                className="unique-cta mt-8 inline-flex items-center gap-2.5 rounded-[14px] px-7 py-4 text-sm font-bold text-[#0f140b] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FA600]/60 focus-visible:ring-offset-2 sm:text-base">
                 {t('unique.viewAll')}
                 <ArrowRight className="h-5 w-5 rtl:rotate-180" aria-hidden="true" />
               </Link>
@@ -233,10 +240,10 @@ const UniqueThemesBanner = () => {
               <ul className="unique-features mt-10 grid grid-cols-2 gap-y-6 sm:grid-cols-4">
                 {HIGHLIGHTS.map(({ key, icon: Icon }) => (
                   <li key={key} className="unique-feature flex flex-col items-center text-center">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-[14px] bg-[#fdeee3] text-[#ea5a21] shadow-[0_4px_12px_-8px_rgba(190,80,30,0.5)] ring-1 ring-[#f8d8c0]/80">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-[14px] bg-[#F1FFCD] text-[#2F4A0D] shadow-[0_4px_12px_-8px_rgba(70,96,10,0.5)] ring-1 ring-[#BFD65A]/80">
                       <Icon className="h-5 w-5" weight="duotone" aria-hidden="true" />
                     </span>
-                    <span className="mt-2.5 text-xs font-semibold text-[#1d182b] sm:text-sm">
+                    <span className="mt-2.5 text-xs font-semibold text-[#141A0F] sm:text-sm">
                       {t(key)}
                     </span>
                   </li>

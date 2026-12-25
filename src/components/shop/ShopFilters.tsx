@@ -294,7 +294,7 @@ const ShopFilters = ({ filters, onChange, totalCounts }: ShopFiltersProps) => {
                   name="rating"
                   checked={filters.rating === null}
                   onChange={() => onChange({ ...filters, rating: null })}
-                  className="w-4 h-4 accent-orange-500"
+                  className="w-4 h-4 accent-[#93BB00]"
                 />
                 <span className="text-sm text-gray-600">{t('filters.showAll')}</span>
               </label>
@@ -307,7 +307,7 @@ const ShopFilters = ({ filters, onChange, totalCounts }: ShopFiltersProps) => {
                     name="rating"
                     checked={filters.rating === r}
                     onChange={() => onChange({ ...filters, rating: r })}
-                    className="w-4 h-4 accent-orange-500"
+                    className="w-4 h-4 accent-[#93BB00]"
                   />
                   <span className="text-sm text-gray-600">{t('filters.starsAndHigher', { count: r })}</span>
                 </label>

@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+﻿import { motion } from 'framer-motion'
 import { Star, Quote, MapPin } from '@/components/ui/icons'
 import { useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
@@ -151,11 +151,11 @@ const ReviewsSection = () => {
   })
 
   return (
-    <section className="relative overflow-hidden py-20 md:py-24 text-[#111111]">
+    <section className="relative overflow-hidden py-20 md:py-24 text-[#10140C]">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"
-        style={{ background: 'linear-gradient(180deg, #FBFBFA 0%, #FBFBFA 100%)' }}
+        style={{ background: 'linear-gradient(180deg, #FAFCF5 0%, #FAFCF5 100%)' }}
       />
       {/* ambient glow */}
       <div
@@ -163,7 +163,7 @@ const ReviewsSection = () => {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(90% 60% at 50% 0%, rgba(239,122,82,0.04) 0%, rgba(239,122,82,0) 55%)',
+            'radial-gradient(90% 60% at 50% 0%, rgba(160,194,19,0.04) 0%, rgba(160,194,19,0) 55%)',
         }}
       />
 
@@ -175,7 +175,7 @@ const ReviewsSection = () => {
               initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="inline-flex items-center gap-2 rounded-full border border-[#e85a2d]/25 bg-[#e85a2d]/5 px-3 py-1.5 mb-6 text-[11px] font-medium tracking-wide text-[#e85a2d]/90">
+              className="inline-flex items-center gap-2 rounded-full border border-[#A0C213]/50 bg-[#D1FE17]/15 px-3 py-1.5 mb-6 text-[11px] font-medium tracking-wide text-[#2F4A0D]">
               <Quote className="w-3.5 h-3.5" />
               {t('reviews.badge')}
             </motion.div>
@@ -185,8 +185,8 @@ const ReviewsSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.06 }}
-              className="font-slab font-bold text-3xl md:text-5xl text-[#111111] leading-[1.08] tracking-tight mb-4">
-              {t('reviews.title1')} <span className="text-[#e85a2d]">{t('reviews.title2')}</span>
+              className="font-slab font-bold text-3xl md:text-5xl text-[#10140C] leading-[1.08] tracking-tight mb-4">
+              {t('reviews.title1')} <span className="text-[#3F6212]">{t('reviews.title2')}</span>
             </motion.h2>
 
             <motion.p
@@ -194,7 +194,7 @@ const ReviewsSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.12 }}
-              className="text-base text-[#787774] max-w-xl mx-auto leading-relaxed">
+              className="text-base text-[#626A5B] max-w-xl mx-auto leading-relaxed">
               {t('reviews.subtitle')}
             </motion.p>
           </div>
@@ -203,16 +203,16 @@ const ReviewsSection = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {isLoading
               ? Array.from({ length: 6 }).map((_, i) => (
-                  <div key={i} className="rounded-xl bg-white border border-[#EAEAEA] p-6 space-y-4">
+                  <div key={i} className="rounded-xl bg-white border border-[#E4E8DA] p-6 space-y-4">
                     <div className="flex items-center gap-3">
-                      <Skeleton className="w-10 h-10 rounded-full bg-[#F5F4F0]" />
+                      <Skeleton className="w-10 h-10 rounded-full bg-[#F3F6EC]" />
                       <div className="space-y-2 flex-1">
-                        <Skeleton className="h-4 w-2/3 bg-[#F5F4F0]" />
-                        <Skeleton className="h-3 w-1/3 bg-[#F5F4F0]" />
+                        <Skeleton className="h-4 w-2/3 bg-[#F3F6EC]" />
+                        <Skeleton className="h-3 w-1/3 bg-[#F3F6EC]" />
                       </div>
                     </div>
-                    <Skeleton className="h-3 w-full bg-[#F5F4F0]" />
-                    <Skeleton className="h-3 w-4/5 bg-[#F5F4F0]" />
+                    <Skeleton className="h-3 w-full bg-[#F3F6EC]" />
+                    <Skeleton className="h-3 w-4/5 bg-[#F3F6EC]" />
                   </div>
                 ))
               : reviews?.map((review, index) => {
@@ -232,26 +232,26 @@ const ReviewsSection = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.06, duration: 0.4 }}
-                    className={`group relative rounded-xl bg-white border border-[#EAEAEA] p-6 hover:border-[#e85a2d]/40 transition-colors duration-300 ${responsiveVisibility}`}>
+                    className={`group relative rounded-xl bg-white border border-[#E4E8DA] p-6 hover:border-[#A0C213]/70 transition-colors duration-300 ${responsiveVisibility}`}>
                     {/* hover glow */}
                     <div
                       aria-hidden
                       className="pointer-events-none absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                       style={{
                         background:
-                          'radial-gradient(70% 60% at 100% 0%, rgba(239,122,82,0.04) 0%, rgba(239,122,82,0) 60%)',
+                          'radial-gradient(70% 60% at 100% 0%, rgba(160,194,19,0.04) 0%, rgba(160,194,19,0) 60%)',
                       }}
                     />
                     {/* Reviewer info */}
                     <div className="relative flex items-center gap-3 mb-4">
-                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#ef7a52] to-[#d94523] flex items-center justify-center text-white font-bold text-sm shrink-0">
+                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#D1FE17] to-[#A0C213] ring-1 ring-[#0f140b]/10 flex items-center justify-center text-[#0f140b] font-bold text-sm shrink-0">
                         {review.name.charAt(0)}
                       </div>
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold text-[#111111] truncate">{review.name}</p>
+                        <p className="text-sm font-semibold text-[#10140C] truncate">{review.name}</p>
                         <div className="flex items-center gap-1">
-                          <MapPin className="w-3 h-3 text-[#787774]/60" />
-                          <span className="text-xs text-[#787774]/70">{t('reviews.morocco')}</span>
+                          <MapPin className="w-3 h-3 text-[#626A5B]/60" />
+                          <span className="text-xs text-[#626A5B]/70">{t('reviews.morocco')}</span>
                         </div>
                       </div>
                     </div>
@@ -264,22 +264,22 @@ const ReviewsSection = () => {
                           weight={s < review.rating ? 'fill' : 'duotone'}
                           className={`w-4 h-4 ${
                             s < Math.floor(review.rating)
-                              ? 'text-[#e85a2d]'
+                              ? 'text-[#3F6212]'
                               : review.rating % 1 !== 0 && s === Math.floor(review.rating)
-                              ? 'text-[#e85a2d]/50'
-                              : 'text-[#EAEAEA]'
+                              ? 'text-[#6F8F00]'
+                              : 'text-[#E4E8DA]'
                           }`}
                         />
                       ))}
-                      <span className="text-xs font-medium text-[#787774] ml-1">{review.rating}</span>
+                      <span className="text-xs font-medium text-[#626A5B] ml-1">{review.rating}</span>
                     </div>
 
                     {/* Review text */}
-                    <p className="relative text-sm text-[#2F3437] leading-relaxed mb-5">"{review.text}"</p>
+                    <p className="relative text-sm text-[#262D20] leading-relaxed mb-5">"{review.text}"</p>
 
                     {/* Template info */}
-                    <div className="relative flex items-center gap-3 pt-4 border-t border-[#EAEAEA]">
-                      <div className="w-12 h-9 rounded-lg overflow-hidden bg-[#F5F4F0] shrink-0">
+                    <div className="relative flex items-center gap-3 pt-4 border-t border-[#E4E8DA]">
+                      <div className="w-12 h-9 rounded-lg overflow-hidden bg-[#F3F6EC] shrink-0">
                         <img
                           src={review.image_url || '/placeholder.svg'}
                           alt={review.title}
@@ -291,7 +291,7 @@ const ReviewsSection = () => {
                         />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="text-xs font-medium text-[#111111] truncate">{review.title}</p>
+                        <p className="text-xs font-medium text-[#10140C] truncate">{review.title}</p>
                         <div className="flex items-center gap-1 mt-0.5">
                           <div className="flex items-center gap-0.5">
                             {Array.from({ length: 5 }).map((_, s) => (
@@ -300,13 +300,13 @@ const ReviewsSection = () => {
                                 weight={s < review.rating ? 'fill' : 'duotone'}
                                 className={`w-2.5 h-2.5 ${
                                   s < Math.floor(review.rating)
-                                    ? 'text-[#e85a2d]'
-                                    : 'text-[#EAEAEA]'
+                                    ? 'text-[#3F6212]'
+                                    : 'text-[#E4E8DA]'
                                 }`}
                               />
                             ))}
                           </div>
-                          <span className="text-[10px] text-[#787774]/70">
+                          <span className="text-[10px] text-[#626A5B]/70">
                             {review.rating} {t('reviews.count', { count: review.reviewCount })}
                           </span>
                         </div>

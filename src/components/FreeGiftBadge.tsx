@@ -1,4 +1,4 @@
-import { useTranslation } from 'react-i18next'
+﻿import { useTranslation } from 'react-i18next'
 
 interface FreeGiftBadgeProps {
   className?: string
@@ -13,7 +13,7 @@ const FreeGiftBadge = ({ className = '' }: FreeGiftBadgeProps) => {
   return (
     <span
       data-testid="free-gift-badge"
-      className={`pointer-events-none inline-flex items-center gap-1.5 rounded-full bg-[#e85a2d] px-2.5 py-1 text-[11px] font-bold uppercase leading-none tracking-wide text-white shadow-[0_4px_12px_-4px_rgba(232,90,45,0.65)] ring-1 ring-white/25 ${className}`.trim()}>
+      className={`pointer-events-none inline-flex items-center gap-1.5 rounded-full bg-[#D1FE17] px-2.5 py-1 text-[11px] font-bold uppercase leading-none tracking-wide text-[#0f140b] shadow-[0_4px_12px_-4px_rgba(160,194,19,0.65)] ring-1 ring-[#0f140b]/15 ${className}`.trim()}>
       <svg
         viewBox="0 0 24 24"
         fill="none"

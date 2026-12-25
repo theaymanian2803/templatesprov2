@@ -132,11 +132,11 @@ describe('CategoriesSection', () => {
     expect(categoryArt).toHaveClass('rtl:left-0', 'rtl:right-auto', 'rtl:object-left-bottom')
   })
 
-  it('uses warm cream surfaces that blend with the cropped artwork', () => {
+  it('uses lime-tinted cream surfaces that blend with the cropped artwork', () => {
     const { container } = render(<CategoriesSection />)
 
-    expect(container.querySelector('#catalog')).toHaveClass('bg-[#fcf6f1]')
-    expect(container.querySelector('article')).toHaveClass('bg-[#fef9f7]')
+    expect(container.querySelector('#catalog')).toHaveClass('bg-[#F6F9EC]')
+    expect(container.querySelector('article')).toHaveClass('bg-[#FDFEF9]')
   })
 
   it('reserves mobile bottom space so the CTA clears fixed assistant controls', () => {

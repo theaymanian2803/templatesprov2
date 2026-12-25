@@ -131,7 +131,7 @@ const ShopProductCard = ({ template, query, cardView }: ShopProductCardProps) =>
             </span>
           </div>
           <div className="flex flex-col p-4 flex-1">
-            <h3 className="font-bold text-gray-900 text-sm leading-snug line-clamp-2 mb-1 group-hover:text-orange-500 transition-colors">
+            <h3 className="font-bold text-gray-900 text-sm leading-snug line-clamp-2 mb-1 group-hover:text-[#2F4A0D] transition-colors">
               <HighlightText text={template.title} query={query} />
             </h3>
             <p className="text-xs text-gray-500 mb-2">{t('shopCard.byAuthor', { author })}</p>
@@ -196,13 +196,13 @@ const ShopProductCard = ({ template, query, cardView }: ShopProductCardProps) =>
       {/* Details */}
       <div className="flex-1 min-w-0 p-5 flex flex-col">
         <h3 className="text-base font-bold text-gray-900 leading-snug mb-1">
-          <Link to={`/template/${template.id}`} className="hover:text-orange-500 transition-colors">
+          <Link to={`/template/${template.id}`} className="hover:text-[#2F4A0D] transition-colors">
             <HighlightText text={template.title} query={query} />
           </Link>
         </h3>
         <p className="text-sm text-gray-500 mb-3">
           {t('shopCard.by')} <span className="text-gray-700">{author}</span> {t('shopCard.in')}{' '}
-          <Link to={`/templates?category=${encodeURIComponent(template.category || '')}`} className="text-gray-700 hover:text-orange-500">
+          <Link to={`/templates?category=${encodeURIComponent(template.category || '')}`} className="text-gray-700 hover:text-[#2F4A0D]">
             {template.category || t('shopCard.all')}
           </Link>
         </p>

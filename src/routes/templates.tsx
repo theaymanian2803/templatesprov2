@@ -188,7 +188,7 @@ const Templates = () => {
                 <Filter className="w-4 h-4" />
                 {t('templatesPage.filterRefine')}
                 {hasActiveFilters && (
-                  <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-orange-500 text-white text-[10px] font-bold">
+                  <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#D1FE17] text-[#0f140b] text-[10px] font-bold">
                     !
                   </span>
                 )}
@@ -208,7 +208,7 @@ const Templates = () => {
                 aria-pressed={viewMode === 'list'}
                 aria-label={t('templatesPage.listView', { defaultValue: 'List view' })}
                 onClick={() => setViewMode('list')}
-                className={`p-2 transition-colors ${viewMode === 'list' ? 'bg-gradient-to-b from-[#d95427] to-[#a93410] text-white' : 'text-gray-500 hover:bg-[#fff2ea] hover:text-[#b83d18]'}`}>
+                className={`p-2 transition-colors ${viewMode === 'list' ? 'btn-brand' : 'text-gray-500 hover:bg-[#F1FFCD] hover:text-[#2F4A0D]'}`}>
                 <List className="w-4 h-4" />
               </button>
               <button
@@ -216,7 +216,7 @@ const Templates = () => {
                 aria-pressed={viewMode === 'grid'}
                 aria-label={t('templatesPage.gridView', { defaultValue: 'Grid view' })}
                 onClick={() => setViewMode('grid')}
-                className={`p-2 transition-colors ${viewMode === 'grid' ? 'bg-gradient-to-b from-[#d95427] to-[#a93410] text-white' : 'text-gray-500 hover:bg-[#fff2ea] hover:text-[#b83d18]'}`}>
+                className={`p-2 transition-colors ${viewMode === 'grid' ? 'btn-brand' : 'text-gray-500 hover:bg-[#F1FFCD] hover:text-[#2F4A0D]'}`}>
                 <LayoutGrid className="w-4 h-4" />
               </button>
               </div>
@@ -229,7 +229,7 @@ const Templates = () => {
                     aria-pressed={sortBy === opt}
                     onClick={() => setSortBy(opt)}
                     className={`shrink-0 whitespace-nowrap px-3 py-1.5 text-xs font-medium transition-colors ${
-                      sortBy === opt ? 'bg-gradient-to-b from-[#d95427] to-[#a93410] text-white' : 'bg-white text-gray-700 hover:bg-[#fff2ea] hover:text-[#b83d18]'
+                      sortBy === opt ? 'btn-brand' : 'bg-white text-gray-700 hover:bg-[#F1FFCD] hover:text-[#2F4A0D]'
                     }`}>
                     {opt === 'best_match' ? t('templatesPage.sortBestMatch') : opt === 'best_sellers' ? t('templatesPage.sortBestSellers') : opt === 'newest' ? t('templatesPage.sortNewest') : opt === 'best_rated' ? t('templatesPage.sortBestRated') : opt === 'trending' ? t('templatesPage.sortTrending') : t('templatesPage.sortPrice')}
                   </button>
@@ -265,14 +265,14 @@ const Templates = () => {
                 <button
                   type="button"
                   onClick={() => setFilters({ ...filters, category: null, subcategory: null })}
-                  className="inline-flex min-h-6 items-center py-1 -my-1 text-[#b83d18] hover:underline">
+                  className="inline-flex min-h-6 items-center py-1 -my-1 text-[#3F6212] hover:underline">
                   {t('templatesPage.allCategories')}
                 </button>
                 {filters.category && <> / <span className="text-gray-900">{filters.category}</span></>}
                 {filters.subcategory && <> / <span className="text-gray-900">{filters.subcategory}</span></>}
                 {searchQuery && <> <span className="text-gray-500">{t('templatesPage.termWithQuery', { query: searchQuery })}</span></>}
                 {hasActiveFilters && (
-                  <button onClick={clearAll} className="ml-2 text-[#b83d18] hover:underline">
+                  <button onClick={clearAll} className="ml-2 text-[#3F6212] hover:underline">
                     {t('templatesPage.clearAll')}
                   </button>
                 )}
