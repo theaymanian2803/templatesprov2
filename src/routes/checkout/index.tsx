@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Separator } from '@/components/ui/separator'
 import { useAuth } from '@/contexts/AuthContext'
-import { useCart } from '@/contexts/CartContext'
+import { cartItemLicenseLabelKey, cartItemTotal, useCart } from '@/contexts/CartContext'
 import { useToast } from '@/hooks/use-toast'
 import { useValidateCoupon } from '@/hooks/useCoupons'
 import { claimFreeOrder, createPayPalOrder, capturePayPalOrder } from '@/server/functions/orders'
@@ -275,8 +275,8 @@ const Checkout = () => {
         <div className="pt-9 pb-16">
           <div className="container mx-auto max-w-2xl">
             <div className="bg-white p-8 rounded-xl border border-gray-200 text-center">
-              <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-orange-50 flex items-center justify-center">
-                <CheckCircle2 className="w-10 h-10 text-orange-500" />
+              <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-[#F4FFD6] flex items-center justify-center">
+                <CheckCircle2 className="w-10 h-10 text-[#3F6212]" />
               </div>
               <h1 className="text-3xl font-extrabold text-gray-900 mb-4">
                 {t('checkout.thanksTitle')}
@@ -332,7 +332,7 @@ const Checkout = () => {
             <div className="space-y-6">
               <div className="bg-white p-6 rounded-xl border border-gray-200">
                 <h2 className="font-bold text-lg text-gray-900 mb-4 flex items-center gap-2">
-                  <CreditCard className="w-5 h-5 text-orange-500" />
+                  <CreditCard className="w-5 h-5 text-[#3F6212]" />
                   {t('checkout.paymentMethod')}
                 </h2>
 
@@ -343,7 +343,7 @@ const Checkout = () => {
 
                 {isFree ? (
                   <>
-                    <div className="p-4 rounded-lg bg-orange-50 border border-orange-200 mb-4">
+                    <div className="p-4 rounded-lg bg-[#F4FFD6] border border-[#C7E06A] mb-4">
                       <p className="text-sm text-gray-900 font-medium mb-1">
                         {t('checkout.freeOrder')}
                       </p>
@@ -354,7 +354,7 @@ const Checkout = () => {
 
                     {isClaiming && (
                       <div className="flex items-center justify-center py-8">
-                        <Loader2 className="w-8 h-8 animate-spin text-orange-500" />
+                        <Loader2 className="w-8 h-8 animate-spin text-[#3F6212]" />
                         <span className="ml-2 text-gray-500">{t('checkout.processing')}</span>
                       </div>
                     )}
@@ -391,7 +391,7 @@ const Checkout = () => {
                             href="https://developer.paypal.com/dashboard/applications/sandbox"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-orange-500 hover:underline">
+                            className="text-[#3F6212] hover:underline">
                             PayPal Developer Dashboard
                           </a>
                         </p>
@@ -400,7 +400,7 @@ const Checkout = () => {
 
                     {isLoading && (
                       <div className="flex items-center justify-center py-8">
-                        <Loader2 className="w-8 h-8 animate-spin text-orange-500" />
+                        <Loader2 className="w-8 h-8 animate-spin text-[#3F6212]" />
                         <span className="ml-2 text-gray-500">{t('checkout.processing')}</span>
                       </div>
                     )}
@@ -423,14 +423,14 @@ const Checkout = () => {
               <div className="bg-white p-6 rounded-xl border border-gray-200">
                 {isFree ? (
                   <div className="flex items-center gap-3 text-gray-500">
-                    <ShieldCheck className="w-5 h-5 text-orange-500" />
+                    <ShieldCheck className="w-5 h-5 text-[#3F6212]" />
                     <span className="text-sm">
                       {t('checkout.noPaymentRequired')}
                     </span>
                   </div>
                 ) : (
                   <div className="flex items-center gap-3 text-gray-500">
-                    <ShieldCheck className="w-5 h-5 text-orange-500" />
+                    <ShieldCheck className="w-5 h-5 text-[#3F6212]" />
                     <span className="text-sm">
                       {t('checkout.securePayment')}
                     </span>
@@ -447,8 +447,8 @@ const Checkout = () => {
                 <div className="space-y-4 mb-6">
                   {isAllAccess ? (
                     <div className="flex gap-4 items-center">
-                      <div className="w-16 h-12 rounded-lg bg-orange-50 flex items-center justify-center">
-                        <CreditCard className="w-6 h-6 text-orange-500" />
+                      <div className="w-16 h-12 rounded-lg bg-[#F4FFD6] flex items-center justify-center">
+                        <CreditCard className="w-6 h-6 text-[#3F6212]" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <h3 className="font-medium text-gray-900 text-sm">{t('checkout.allAccessPass')}</h3>
@@ -472,11 +472,11 @@ const Checkout = () => {
                           <h3 className="font-medium text-gray-900 text-sm truncate">
                             {item.title}
                           </h3>
-                          <p className="text-xs text-gray-500 capitalize">
-                            {t('checkout.license', { license: item.license })}
+                          <p className="text-xs text-gray-500">
+                            {t(cartItemLicenseLabelKey(item.license))}
                           </p>
                         </div>
-                        <span className="font-bold text-gray-900">${item.price}</span>
+                        <span className="font-bold text-gray-900">${cartItemTotal(item).toFixed(2)}</span>
                       </div>
                     ))
                   )}
@@ -488,13 +488,13 @@ const Checkout = () => {
                 <div className="space-y-2">
                   <Label className="text-sm text-gray-500">{t('checkout.couponLabel')}</Label>
                   {appliedCoupon ? (
-                    <div className="flex items-center justify-between p-2 rounded-lg bg-orange-50 border border-orange-200">
+                    <div className="flex items-center justify-between p-2 rounded-lg bg-[#F4FFD6] border border-[#C7E06A]">
                       <div className="flex items-center gap-2">
-                        <Tag className="w-4 h-4 text-orange-500" />
+                        <Tag className="w-4 h-4 text-[#3F6212]" />
                         <span className="font-mono text-sm font-medium text-gray-900">
                           {appliedCoupon.code}
                         </span>
-                        <span className="text-sm text-orange-500">-${appliedCoupon.discount}</span>
+                        <span className="text-sm text-[#3F6212]">-${appliedCoupon.discount}</span>
                       </div>
                       <Button
                         variant="ghost"
@@ -536,8 +536,8 @@ const Checkout = () => {
                   </div>
                   {appliedCoupon && (
                     <div className="flex justify-between text-sm">
-                      <span className="text-orange-500">{t('checkout.discount')}</span>
-                      <span className="text-orange-500">-${appliedCoupon.discount}</span>
+                      <span className="text-[#3F6212]">{t('checkout.discount')}</span>
+                      <span className="text-[#3F6212]">-${appliedCoupon.discount}</span>
                     </div>
                   )}
                   <div className="flex justify-between text-sm">
@@ -550,7 +550,7 @@ const Checkout = () => {
 
                 <div className="flex justify-between">
                   <span className="font-bold text-gray-900">{t('checkout.total')}</span>
-                  <span className="font-extrabold text-2xl text-orange-500">${finalTotal}</span>
+                  <span className="font-extrabold text-2xl text-[#3F6212]">${finalTotal}</span>
                 </div>
 
                 <p className="text-xs text-gray-400 text-center mt-4">

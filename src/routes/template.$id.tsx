@@ -8,7 +8,7 @@ import TemplateAdminFeatures from '@/components/preview/TemplateAdminFeatures'
 import TemplateFeatures from '@/components/preview/TemplateFeatures'
 import TemplatePreviewFrame from '@/components/preview/TemplatePreviewFrame'
 import TemplateSidebar from '@/components/preview/TemplateSidebar'
-import PurchasePanel from '@/components/preview/PurchasePanel'
+import PurchasePanel, { type DownloadKind, type PurchaseLicense } from '@/components/preview/PurchasePanel'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useAuth } from '@/contexts/AuthContext'
 import { useCart } from '@/contexts/CartContext'
@@ -22,7 +22,7 @@ import { getDirectDownloadUrl } from '@/lib/utils'
 import { pickTemplate } from '@/lib/templateView'
 import { resolveTemplateAction } from '@/lib/templateAction'
 import { ArrowLeft, Download, Home } from '@/components/ui/icons'
-import { useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useParams } from '@/lib/router'
@@ -41,7 +41,15 @@ const TemplatePreview = () => {
   const { t } = useTranslation()
   const [previewOpen, setPreviewOpen] = useState(false)
   const [previewMode, setPreviewMode] = useState<'desktop' | 'phone'>('desktop')
-  const [downloading, setDownloading] = useState(false)
+  const [previewWarm, setPreviewWarm] = useState(false)
+  const [downloading, setDownloading] = useState<DownloadKind | null>(null)
+
+  const warmPreview = useCallback(() => setPreviewWarm(true), [])
+
+  useEffect(() => {
+    setPreviewWarm(false)
+    setPreviewOpen(false)
+  }, [id])
 
   const openDesktopPreview = () => {
     setPreviewMode('desktop')
@@ -59,13 +67,13 @@ const TemplatePreview = () => {
     enabled: !!id && !!user,
   })
 
-  const handleDownload = async () => {
+  const handleDownload = async (kind: DownloadKind) => {
     if (downloading) return
-    setDownloading(true)
+    setDownloading(kind)
     try {
-      const result = await recordDownload({ data: id! })
-      if (!result.source_file_url) throw new Error(t('preview.fileUnavailable'))
-      const cleanUrl = result.source_file_url.trim()
+      const result = await recordDownload({ data: { templateId: id!, kind } })
+      const cleanUrl = result.url.trim()
+      if (!cleanUrl) throw new Error(t('preview.fileUnavailable'))
       window.open(getDirectDownloadUrl(cleanUrl), '_blank', 'noopener,noreferrer')
     } catch (error: unknown) {
       const message = error instanceof Error ? error.message : t('preview.downloadFailedDesc')
@@ -75,18 +83,11 @@ const TemplatePreview = () => {
         variant: 'destructive',
       })
     } finally {
-      setDownloading(false)
+      setDownloading(null)
     }
   }
 
-  const handleBuyClick = () => {
-    addToCart({
-      id: id || '',
-      title: template?.title || t('preview.fallbackTitle'),
-      image: template?.image_url || '',
-      price: template ? Number(template.price) : 59,
-      license: 'regular',
-    })
+  const goToCart = () => {
     toast({
       title: t('preview.addedToCart'),
       description: t('preview.addedToCartDesc', {
@@ -98,6 +99,30 @@ const TemplatePreview = () => {
     } else {
       navigate('/cart')
     }
+  }
+
+  const handleBuyClick = (license: PurchaseLicense) => {
+    addToCart({
+      id: id || '',
+      title: template?.title || t('preview.fallbackTitle'),
+      image: template?.image_url || '',
+      price: template ? Number(template.price) : 49,
+      sourcePrice: template ? Number(template.source_price ?? 0) : 0,
+      license,
+    })
+    goToCart()
+  }
+
+  const handleAddSource = () => {
+    addToCart({
+      id: id || '',
+      title: template?.title || t('preview.fallbackTitle'),
+      image: template?.image_url || '',
+      price: template ? Number(template.price) : 49,
+      sourcePrice: template ? Number(template.source_price ?? 0) : 0,
+      license: 'source',
+    })
+    goToCart()
   }
 
   if (isLoading) {
@@ -149,7 +174,7 @@ const TemplatePreview = () => {
   }
 
   const liveUrl = template.demo_url
-  const action = resolveTemplateAction(template.price, !!downloadInfo?.source_file_url)
+  const action = resolveTemplateAction(template.price, !!downloadInfo)
 
   return (
     <main className="min-h-screen bg-background">
@@ -197,11 +222,14 @@ const TemplatePreview = () => {
                 <PurchasePanel
                   templateId={template.id}
                   price={template.price}
+                  sourcePrice={Number(template.source_price ?? 0)}
                   action={action}
                   downloading={downloading}
                   allAccessPass={!!allAccessPass}
+                  ownedSource={!!downloadInfo?.has_source}
                   onBuy={handleBuyClick}
                   onDownload={handleDownload}
+                  onAddSource={handleAddSource}
                 />
                 <div className="hidden lg:block">
                   <TemplateSidebar />
@@ -217,6 +245,7 @@ const TemplatePreview = () => {
                   title={template.title}
                   imageUrl={template.image_url || undefined}
                   snapshot={template.snapshot}
+                  onWarmPreview={warmPreview}
                   onFullscreen={openDesktopPreview}
                   onMobilePreview={openPhonePreview}
                 />
@@ -279,6 +308,8 @@ const TemplatePreview = () => {
           title={template.title}
           open={previewOpen}
           mode={previewMode}
+          snapshot={template.snapshot}
+          warm={previewWarm}
           onClose={() => setPreviewOpen(false)}
         />
       )}

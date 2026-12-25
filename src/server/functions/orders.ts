@@ -12,6 +12,7 @@ import {
 } from '../db/schema'
 import { eq, desc, inArray } from 'drizzle-orm'
 import { requireUser, isAdmin } from '../admin'
+import { getUserEntitlements } from '../entitlements'
 import { paypalAccessToken, PAYPAL_API } from './paypal'
 import { issueKeysForOrder } from './licenses-issue'
 import { ensureSetupJobForOrder } from '../setup/jobs'
@@ -23,18 +24,40 @@ interface CartItem {
   license: string
 }
 
-async function computeTotal(items: CartItem[]) {
+const VALID_LICENSES = new Set(['regular', 'extended', 'source'])
+
+async function computeTotal(items: CartItem[], userId: string) {
   const ids = items.map((i) => i.id)
+  if (new Set(ids).size !== ids.length) throw new Error('Duplicate template in cart')
   const rows = await db.select().from(templates).where(inArray(templates.id, ids))
   const map = new Map(rows.map((t) => [t.id, t]))
+  const entitlements = await getUserEntitlements(userId)
   let total = 0
   const verified: { id: string; title: string; license: string; price: number }[] = []
   for (const item of items) {
     const t = map.get(item.id)
     if (!t) throw new Error(`Template not found: ${item.id}`)
-    const price = item.license === 'extended' && t.extended_price ? t.extended_price : t.price
+    const license = item.license || 'regular'
+    if (!VALID_LICENSES.has(license)) throw new Error('Invalid license option')
+    const sourcePrice = Number(t.source_price ?? 0)
+    const ownsTemplate = entitlements.hasPass || entitlements.ownedTemplateIds.has(t.id)
+    if (entitlements.sourceTemplateIds.has(t.id) && (license === 'source' || license === 'extended')) {
+      throw new Error('You already own the source code for this template')
+    }
+    // regular: website template files only
+    // extended: website template files + source code add-on
+    // source: source-code add-on bought after owning the template
+    let effectiveLicense = license
+    let price = Number(t.price)
+    if (license === 'extended') {
+      price = (ownsTemplate ? 0 : Number(t.price)) + sourcePrice
+      if (ownsTemplate) effectiveLicense = 'source'
+    } else if (license === 'source') {
+      if (!ownsTemplate) throw new Error('Buy the template before adding its source code')
+      price = sourcePrice
+    }
     total += price
-    verified.push({ id: t.id, title: t.title, license: item.license || 'regular', price })
+    verified.push({ id: t.id, title: t.title, license: effectiveLicense, price })
   }
   return { total, verified }
 }
@@ -86,7 +109,7 @@ export const createPayPalOrder = createServerFn({ method: 'POST' })
       ]
     } else {
       if (!data.items?.length) throw new Error('Cart is empty')
-      const { total, verified } = await computeTotal(data.items)
+      const { total, verified } = await computeTotal(data.items, user.id)
       serverTotal = total
       paypalItems = verified.map((v) => ({
         name: v.title.substring(0, 120),
@@ -156,7 +179,7 @@ export const capturePayPalOrder = createServerFn({ method: 'POST' })
       serverTotal = ALL_ACCESS_PRICE
     } else {
       if (!data.items?.length) throw new Error('Cart is empty')
-      const r = await computeTotal(data.items)
+      const r = await computeTotal(data.items, user.id)
       serverTotal = r.total
       verified = r.verified
     }
@@ -237,7 +260,7 @@ export const capturePayPalOrder = createServerFn({ method: 'POST' })
           price: item.price,
         })),
       )
-      for (const v of verified) await incrementSales(v.id)
+      for (const v of verified) if (v.license !== 'source') await incrementSales(v.id)
       await issueKeysForOrder(order.id)
       await db.insert(notifications).values({
         user_id: user.id,
@@ -255,7 +278,7 @@ export const claimFreeOrder = createServerFn({ method: 'POST' })
   .handler(async ({ data }) => {
     const user = await requireUser()
     if (!data.items?.length) throw new Error('Cart is empty')
-    const { total, verified } = await computeTotal(data.items)
+    const { total, verified } = await computeTotal(data.items, user.id)
     let discount = 0
     let couponData: any = null
     if (data.couponCode) {
@@ -283,7 +306,7 @@ export const claimFreeOrder = createServerFn({ method: 'POST' })
         price: item.price,
       })),
     )
-    for (const v of verified) await incrementSales(v.id)
+    for (const v of verified) if (v.license !== 'source') await incrementSales(v.id)
     await issueKeysForOrder(order.id)
     await db.insert(notifications).values({
       user_id: user.id,

@@ -124,6 +124,11 @@ export default {
     included: 'Included',
     review: 'Review',
     download: 'Download',
+    downloadPackage: 'Template files',
+    downloadSource: 'Source code',
+    addSource: 'Add source code — ${{price}}',
+    licenseTemplate: 'Template files',
+    licenseExtended: 'Template + source',
     host: 'Host',
     fileUnavailable: 'File not available',
     downloadFailed: 'Download failed',
@@ -236,7 +241,7 @@ export default {
     included4: 'First admin login, with the password rotated',
     included5: 'A short handover note and 48-hour support',
     processHeading: 'How it works',
-    process1: 'Buy a template — checkout with PayPal and download the source from your dashboard.',
+    process1: 'Buy a template — checkout with PayPal and download the template files from your dashboard.',
     process2:
       'Send us your domain — message us on WhatsApp with the template name and the domain you want.',
     process3:
@@ -393,7 +398,8 @@ export default {
       {
         title: 'Templates & products',
         questions: [
-          { q: 'What file formats are included with each template?', a: 'Each template includes source files in HTML, CSS, JavaScript and React/TypeScript. You also receive the PSD/Figma design files, documentation and all the necessary assets such as fonts and images.' },
+          { q: 'What do I get with a template purchase?', a: 'Every purchase includes the deployable website template files, documentation and the assets needed to run the site. The full source code is a separate add-on (+$49) that you can add at checkout or later from your downloads page.' },
+          { q: 'Is the source code included?', a: 'Not by default. The standard price covers the website template files. You can add the full source code as an optional add-on (+$49) at checkout or buy it later for any template you own.' },
           { q: 'Are the templates responsive and mobile-friendly?', a: 'Yes! All our templates are fully responsive and tested across multiple devices and screen sizes. They work perfectly on desktop, tablet and mobile devices.' },
           { q: 'Can I customize the templates to fit my brand?', a: 'Absolutely! Our templates are built to be customized. You can easily change colors, fonts, images and content. Most templates use CSS variables or Tailwind CSS for quick theming.' },
           { q: 'Do the templates include documentation?', a: 'Yes, every template ships with comprehensive documentation covering installation, customization and deployment. We also provide video tutorials for the most popular templates.' },
@@ -404,9 +410,9 @@ export default {
       {
         title: 'Licensing & usage',
         questions: [
-          { q: 'What is the difference between the standard and extended licenses?', a: 'A standard license lets you use the template for up to three final products (websites/apps) for yourself or your clients. An extended license allows unlimited final products and can be used for items sold to multiple users.' },
+          { q: 'What is the difference between the standard and extended purchases?', a: 'The standard purchase gives you the website template files for up to three live sites, for yourself or your clients. The source-code add-on (+$49) adds the complete source zip for that template so you can modify and extend it freely.' },
           { q: 'Can I use one template for multiple projects?', a: 'With a standard license you can ship up to three projects. Beyond three, buy another license or upgrade to the extended license.' },
-          { q: 'Can I resell or redistribute the template?', a: 'No, you cannot resell or redistribute the template files themselves. However, you may use them to create final products for your clients. The extended license offers more commercial flexibility.' },
+          { q: 'Can I resell or redistribute the template?', a: 'No, you cannot resell or redistribute the template files or the source code. You may use them to build final websites for yourself or your clients.' },
           { q: 'Do I need to credit Unccodestore when using a template?', a: 'No, attribution is not required for standard or extended licenses. Still, we always appreciate a link back to our site!' },
           { q: 'Can I use the templates for client projects?', a: 'Yes! You can use our templates for client projects. Each standard license covers up to three final products, so three client sites are included.' },
         ],

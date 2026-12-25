@@ -32,6 +32,7 @@ export const templates = sqliteTable('templates', {
   subcategory: text('subcategory'),
   price: real('price').notNull().default(0),
   extended_price: real('extended_price'),
+  source_price: real('source_price').notNull().default(49),
   image_url: text('image_url').notNull(),
   snapshot: text('snapshot', { mode: 'json' }).$type<TemplateSnapshot | null>(),
   gallery_images: text('gallery_images', { mode: 'json' }).$type<string[]>().notNull().default([]),
@@ -120,12 +121,15 @@ export const template_downloads = sqliteTable('template_downloads', {
   id: text('id').primaryKey().$defaultFn(() => crypto.randomUUID()),
   template_id: text('template_id').notNull().unique().references(() => templates.id, { onDelete: 'cascade' }),
   source_file_url: text('source_file_url').notNull(),
+  /** Prebuilt deployable website files, sent with every purchase. */
+  package_file_url: text('package_file_url').notNull().default(''),
 })
 
 export const downloads = sqliteTable('downloads', {
   id: text('id').primaryKey().$defaultFn(() => crypto.randomUUID()),
   user_id: text('user_id').notNull(),
   template_id: text('template_id').notNull().references(() => templates.id, { onDelete: 'cascade' }),
+  kind: text('kind', { enum: ['package', 'source'] }).notNull().default('package'),
   created_at: integer('created_at', { mode: 'timestamp' }).notNull().$defaultFn(() => new Date()),
 }, (t) => [
   index('downloads_template_idx').on(t.template_id),

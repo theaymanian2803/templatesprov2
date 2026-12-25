@@ -230,6 +230,107 @@ describe('TemplatePreviewFrame', () => {
     }
   })
 
+  it('warms the live preview on hover or focus after the snapshot is visible', () => {
+    const onWarmPreview = vi.fn()
+    render(
+      <TemplatePreviewFrame
+        url="https://example.com"
+        title="My Template"
+        imageUrl="/preview.jpg"
+        snapshot={snapshot}
+        onWarmPreview={onWarmPreview}
+        onFullscreen={vi.fn()}
+        onMobilePreview={vi.fn()}
+      />,
+    )
+
+    const fullscreen = screen.getByRole('button', { name: /Voir en plein/ })
+    fireEvent.pointerEnter(fullscreen)
+    expect(onWarmPreview).toHaveBeenCalledTimes(1)
+
+    fireEvent.load(screen.getByRole('img', { name: /My Template/ }))
+    fireEvent.focus(fullscreen)
+    fireEvent.pointerDown(screen.getByRole('button', { name: 'Aperçu mobile' }))
+
+    expect(onWarmPreview).toHaveBeenCalledTimes(1)
+  })
+
+  it('auto-warms the live preview shortly after the snapshot settles', () => {
+    vi.useFakeTimers()
+    const onWarmPreview = vi.fn()
+    render(
+      <TemplatePreviewFrame
+        url="https://example.com"
+        title="My Template"
+        imageUrl="/preview.jpg"
+        snapshot={snapshot}
+        onWarmPreview={onWarmPreview}
+        onFullscreen={vi.fn()}
+        onMobilePreview={vi.fn()}
+      />,
+    )
+
+    fireEvent.load(screen.getByRole('img', { name: /My Template/ }))
+    act(() => vi.advanceTimersByTime(1199))
+    expect(onWarmPreview).not.toHaveBeenCalled()
+
+    act(() => vi.advanceTimersByTime(1))
+    expect(onWarmPreview).toHaveBeenCalledTimes(1)
+  })
+
+  it('warms again after the demo URL changes', () => {
+    const onWarmPreview = vi.fn()
+    const baseProps = {
+      title: 'My Template',
+      imageUrl: '/preview.jpg',
+      snapshot,
+      onWarmPreview,
+      onFullscreen: vi.fn(),
+      onMobilePreview: vi.fn(),
+    }
+    const { rerender } = render(
+      <TemplatePreviewFrame url="https://example.com" {...baseProps} />,
+    )
+
+    fireEvent.load(screen.getByRole('img', { name: /My Template/ }))
+    fireEvent.focus(screen.getByRole('button', { name: /Voir en plein/ }))
+    expect(onWarmPreview).toHaveBeenCalledTimes(1)
+
+    rerender(<TemplatePreviewFrame url="https://another.example.com" {...baseProps} />)
+    fireEvent.focus(screen.getByRole('button', { name: /Voir en plein/ }))
+
+    expect(onWarmPreview).toHaveBeenCalledTimes(2)
+  })
+
+  it('does not auto-warm while the tab is hidden and resumes when visible', () => {
+    vi.useFakeTimers()
+    let visibility: DocumentVisibilityState = 'hidden'
+    vi.spyOn(document, 'visibilityState', 'get').mockImplementation(() => visibility)
+    const onWarmPreview = vi.fn()
+    render(
+      <TemplatePreviewFrame
+        url="https://example.com"
+        title="My Template"
+        imageUrl="/preview.jpg"
+        snapshot={snapshot}
+        onWarmPreview={onWarmPreview}
+        onFullscreen={vi.fn()}
+        onMobilePreview={vi.fn()}
+      />,
+    )
+
+    fireEvent.load(screen.getByRole('img', { name: /My Template/ }))
+    act(() => vi.advanceTimersByTime(2500))
+    expect(onWarmPreview).not.toHaveBeenCalled()
+
+    visibility = 'visible'
+    act(() => {
+      document.dispatchEvent(new Event('visibilitychange'))
+      vi.advanceTimersByTime(1200)
+    })
+    expect(onWarmPreview).toHaveBeenCalledTimes(1)
+  })
+
   it('calls the fullscreen callback from the centered action', () => {
     const onFullscreen = vi.fn()
     render(

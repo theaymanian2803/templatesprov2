@@ -1,18 +1,38 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from "react";
 
+export type CartLicense = "regular" | "extended" | "source";
+
 export interface CartItem {
   id: string;
   title: string;
   image: string;
+  /** Base website template price. */
   price: number;
-  license: "regular" | "extended";
+  /** Price of the source-code add-on for this template. */
+  sourcePrice?: number;
+  license: CartLicense;
 }
+
+/** What one cart line costs, given its license choice. */
+export const cartItemTotal = (item: CartItem): number => {
+  const sourcePrice = Number(item.sourcePrice ?? 0);
+  if (item.license === "extended") return Number(item.price) + sourcePrice;
+  if (item.license === "source") return sourcePrice;
+  return Number(item.price);
+};
+
+export const cartItemLicenseLabelKey = (license: CartLicense): string =>
+  license === "extended"
+    ? "checkout.licenseExtended"
+    : license === "source"
+      ? "checkout.licenseSource"
+      : "checkout.licenseRegular";
 
 interface CartContextType {
   items: CartItem[];
   addToCart: (item: CartItem) => void;
   removeFromCart: (id: string) => void;
-  updateLicense: (id: string, license: "regular" | "extended") => void;
+  updateLicense: (id: string, license: CartLicense) => void;
   clearCart: () => void;
   isInCart: (id: string) => boolean;
   totalItems: number;
@@ -23,7 +43,24 @@ interface CartContextType {
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
-const CART_STORAGE_KEY = "template-marketplace-cart";
+// v2: cart lines now carry sourcePrice; discard pre-split carts so totals match server pricing.
+const CART_STORAGE_KEY = "template-marketplace-cart-v2";
+
+const normalizeItem = (raw: unknown): CartItem | null => {
+  if (!raw || typeof raw !== "object") return null;
+  const item = raw as Partial<CartItem>;
+  if (!item.id || !item.title) return null;
+  const license: CartLicense =
+    item.license === "extended" || item.license === "source" ? item.license : "regular";
+  return {
+    id: item.id,
+    title: item.title,
+    image: item.image ?? "",
+    price: Number(item.price ?? 0),
+    sourcePrice: Number(item.sourcePrice ?? 0),
+    license,
+  };
+};
 
 export const CartProvider = ({ children }: { children: ReactNode }) => {
   // Render the same empty cart on the server and during the hydration pass.
@@ -38,7 +75,9 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
       const stored = localStorage.getItem(CART_STORAGE_KEY);
       if (stored) {
         const parsed = JSON.parse(stored);
-        if (Array.isArray(parsed)) setItems(parsed);
+        if (Array.isArray(parsed)) {
+          setItems(parsed.map(normalizeItem).filter((i): i is CartItem => !!i));
+        }
       }
     } catch {
       // Ignore corrupted storage and start with an empty cart.
@@ -57,10 +96,17 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
       const exists = prev.find((i) => i.id === item.id);
       if (exists) {
         return prev.map((i) =>
-          i.id === item.id ? { ...i, license: item.license, price: item.price } : i
+          i.id === item.id
+            ? {
+                ...i,
+                license: item.license,
+                price: item.price,
+                sourcePrice: item.sourcePrice ?? i.sourcePrice ?? 0,
+              }
+            : i
         );
       }
-      return [...prev, item];
+      return [...prev, { ...item, sourcePrice: item.sourcePrice ?? 0 }];
     });
   };
 
@@ -68,13 +114,9 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     setItems((prev) => prev.filter((item) => item.id !== id));
   };
 
-  const updateLicense = (id: string, license: "regular" | "extended") => {
+  const updateLicense = (id: string, license: CartLicense) => {
     setItems((prev) =>
-      prev.map((item) =>
-        item.id === id
-          ? { ...item, license, price: license === "extended" ? 299 : 59 }
-          : item
-      )
+      prev.map((item) => (item.id === id ? { ...item, license } : item))
     );
   };
 
@@ -95,7 +137,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const totalItems = isAllAccess ? 1 : items.length;
-  const totalPrice = isAllAccess ? 300 : items.reduce((sum, item) => sum + item.price, 0);
+  const totalPrice = isAllAccess ? 300 : items.reduce((sum, item) => sum + cartItemTotal(item), 0);
 
   return (
     <CartContext.Provider

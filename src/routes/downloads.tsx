@@ -29,7 +29,7 @@ const Downloads = () => {
   const { data: purchased, isLoading } = usePurchasedTemplates()
   const { data: allAccessPass } = useAllAccessPass()
   const { toast } = useToast()
-  const [downloadingId, setDownloadingId] = useState<string | null>(null)
+  const [downloadingKey, setDownloadingKey] = useState<string | null>(null)
   const [deletingId, setDeletingId] = useState<string | null>(null)
   const [search, setSearch] = useState('')
   const [hostingOpen, setHostingOpen] = useState(false)
@@ -39,23 +39,23 @@ const Downloads = () => {
     if (!authLoading && !user) navigate('/auth')
   }, [user, authLoading, navigate])
 
-  const handleDownload = async (templateId: string, sourceFileUrl: string, title: string) => {
-    setDownloadingId(templateId)
+  const handleDownload = async (templateId: string, kind: 'package' | 'source') => {
+    const key = `${templateId}:${kind}`
+    setDownloadingKey(key)
 
     try {
-      const result = await recordDownload({ data: templateId })
-      const cleanUrl = (result.source_file_url || sourceFileUrl).trim()
+      const result = await recordDownload({ data: { templateId, kind } })
+      const cleanUrl = (result.url || '').trim()
+      if (!cleanUrl) throw new Error(t('downloads.fileUnavailable'))
       queryClient.invalidateQueries({ queryKey: ['admin-download-stats'] })
 
       if (cleanUrl.startsWith('http://') || cleanUrl.startsWith('https://')) {
         const directUrl = getDirectDownloadUrl(cleanUrl)
         window.open(directUrl, '_blank', 'noopener,noreferrer')
-        setDownloadingId(null)
         return
       }
 
       window.open(cleanUrl, '_blank', 'noopener,noreferrer')
-      setDownloadingId(null)
     } catch (error: unknown) {
       toast({
         title: t('downloads.downloadFailed'),
@@ -63,7 +63,7 @@ const Downloads = () => {
         variant: 'destructive',
       })
     } finally {
-      setDownloadingId(null)
+      setDownloadingKey(null)
     }
   }
 
@@ -106,18 +106,18 @@ const Downloads = () => {
 
           {/* All-Access Pass banner */}
           {allAccessPass && (
-            <div className="mb-6 rounded-xl bg-[#e85a2d] text-white p-5 flex flex-col sm:flex-row sm:items-center gap-4">
-              <div className="w-11 h-11 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
+            <div className="mb-6 rounded-xl border border-[#B4E000] bg-[#D1FE17] text-[#0f140b] p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+              <div className="w-11 h-11 rounded-lg bg-[#0f140b]/10 text-[#0f140b] flex items-center justify-center shrink-0">
                 <Crown className="w-6 h-6" />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="font-bold font-slab">{t('downloads.passActive')}</p>
-                <p className="text-sm text-white/85">
+                <p className="text-sm text-[#0f140b]/75">
                   {t('downloads.passDesc')}
                 </p>
               </div>
               <Link to="/templates">
-                <Button size="sm" className="font-semibold shrink-0">
+                <Button size="sm" variant="outline" className="font-semibold shrink-0 bg-white/90">
                   {t('downloads.browseCatalog')}
                 </Button>
               </Link>
@@ -176,12 +176,16 @@ const Downloads = () => {
                           {item.template_title}
                         </Link>
                         <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                          <Badge variant="outline" className={`text-[10px] capitalize ${item.license_type === 'pass' ? 'border-[#e85a2d]/40 bg-[#e85a2d]/5 text-[#e85a2d]' : ''}`}>
-                            {item.license_type === 'pass' ? t('downloads.passLabel') : item.license_type}
+                          <Badge variant="outline" className={`text-[10px] capitalize ${item.license_type === 'pass' ? 'border-[#A0C213]/60 bg-[#D1FE17]/15 text-[#3F6212]' : ''}`}>
+                            {item.license_type === 'pass'
+                              ? t('downloads.passLabel')
+                              : item.has_source
+                                ? t('downloads.licenseExtended')
+                                : t('downloads.licenseTemplate')}
                           </Badge>
                           <span>·</span>
                           {item.license_type === 'pass' ? (
-                            <span className="text-[#e85a2d] font-semibold">{t('downloads.included')}</span>
+                            <span className="text-[#3F6212] font-semibold">{t('downloads.included')}</span>
                           ) : (
                             <>
                               <span>{new Date(item.purchased_at).toLocaleDateString()}</span>
@@ -201,25 +205,44 @@ const Downloads = () => {
                           </Button>
                         </Link>
                       )}
-                      {item.source_file_url ? (
+                      {item.package_file_url ? (
                         <>
                           <Button
                             size="sm"
-                            onClick={() =>
-                              handleDownload(item.template_id, item.source_file_url!, item.template_title)
-                            }
-                            disabled={downloadingId === item.template_id}
+                            onClick={() => handleDownload(item.template_id, 'package')}
+                            disabled={downloadingKey === `${item.template_id}:package`}
                             className="gap-1">
-                            {downloadingId === item.template_id ? (
+                            {downloadingKey === `${item.template_id}:package` ? (
                               <Loader2 className="w-3 h-3 animate-spin" />
                             ) : (
                               <Download className="w-3 h-3" />
                             )}
-                            {t('downloads.download')}
+                            {t('downloads.downloadPackage')}
                           </Button>
+                          {item.has_source && item.source_file_url ? (
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              className="gap-1"
+                              onClick={() => handleDownload(item.template_id, 'source')}
+                              disabled={downloadingKey === `${item.template_id}:source`}>
+                              {downloadingKey === `${item.template_id}:source` ? (
+                                <Loader2 className="w-3 h-3 animate-spin" />
+                              ) : (
+                                <Download className="w-3 h-3" />
+                              )}
+                              {t('downloads.downloadSource')}
+                            </Button>
+                          ) : item.source_price > 0 ? (
+                            <Link to={`/template/${item.template_id}`}>
+                              <Button size="sm" variant="outline" className="gap-1">
+                                {t('downloads.addSource', { price: item.source_price })}
+                              </Button>
+                            </Link>
+                          ) : null}
                           <Button
                             size="sm"
-                            variant="outline"
+                            variant="ghost"
                             className="gap-1"
                             onClick={() => {
                               setHostingTitle(item.template_title)

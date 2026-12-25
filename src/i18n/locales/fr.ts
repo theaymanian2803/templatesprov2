@@ -344,6 +344,7 @@ export default {
     checkout: 'Passer à la caisse',
     secure: 'Paiement sécurisé via PayPal',
     remove: 'Retirer {{title}} du panier',
+    includeSource: 'Ajouter le code source (+${{price}})',
   },
   landing: {
     customCta: "Explorer",

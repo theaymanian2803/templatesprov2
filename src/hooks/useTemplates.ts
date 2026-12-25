@@ -6,11 +6,11 @@ import type { TemplateSnapshot } from "@/lib/snapshot"
 export interface Template {
   id: string; title: string; description: string | null; admin_description?: string | null; category: string
   subcategory?: string | null
-  price: number; extended_price: number | null; image_url: string
+  price: number; extended_price: number | null; source_price?: number; image_url: string
   snapshot?: TemplateSnapshot | null
   rating: number; sales: number; review_count?: number
   featured: boolean; features: string[]; demo_url: string | null
-  source_file_url?: string | null; youtube_id: string | null; license_product?: string | null; created_at: Date; updated_at: Date
+  source_file_url?: string | null; package_file_url?: string | null; youtube_id: string | null; license_product?: string | null; created_at: Date; updated_at: Date
   download_count: number
 }
 

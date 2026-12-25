@@ -23,10 +23,10 @@ const OrderItemsList = ({ orderId, orderStatus }: OrderItemsListProps) => {
     queryFn: async () => getOrderItemsWithDownloads({ data: orderId }),
   })
 
-  const handleDownload = async (sourceFileUrl: string, templateTitle: string) => {
-    setDownloadingId(sourceFileUrl)
+  const handleDownload = async (fileUrl: string) => {
+    setDownloadingId(fileUrl)
     try {
-      const cleanUrl = sourceFileUrl.trim()
+      const cleanUrl = fileUrl.trim()
       const directUrl = getDirectDownloadUrl(cleanUrl)
       window.open(directUrl, '_blank', 'noopener,noreferrer')
       setDownloadingId(null)
@@ -75,19 +75,37 @@ const OrderItemsList = ({ orderId, orderStatus }: OrderItemsListProps) => {
               </p>
             </div>
           </div>
-          {canDownload && item.source_file_url ? (
-            <Button
-              size="sm"
-              variant="outline"
-              onClick={() => handleDownload(item.source_file_url!, item.template_title)}
-              disabled={downloadingId === item.source_file_url}>
-              {downloadingId === item.source_file_url ? (
-                <Loader2 className="w-3 h-3 animate-spin" />
-              ) : (
-                <Download className="w-3 h-3" />
+          {canDownload && (item.package_file_url || item.source_file_url) ? (
+            <div className="flex items-center gap-1.5">
+              {item.package_file_url && (
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => handleDownload(item.package_file_url!)}
+                  disabled={downloadingId === item.package_file_url}>
+                  {downloadingId === item.package_file_url ? (
+                    <Loader2 className="w-3 h-3 animate-spin" />
+                  ) : (
+                    <Download className="w-3 h-3" />
+                  )}
+                  <span className="ml-1">{t('orderItems.download')}</span>
+                </Button>
               )}
-              <span className="ml-1">{t('orderItems.download')}</span>
-            </Button>
+              {item.source_file_url && (
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => handleDownload(item.source_file_url!)}
+                  disabled={downloadingId === item.source_file_url}>
+                  {downloadingId === item.source_file_url ? (
+                    <Loader2 className="w-3 h-3 animate-spin" />
+                  ) : (
+                    <Download className="w-3 h-3" />
+                  )}
+                  <span className="ml-1">{t('orderItems.downloadSource')}</span>
+                </Button>
+              )}
+            </div>
           ) : !canDownload ? (
             <span className="text-xs text-muted-foreground">{t('orderItems.availableAfter')}</span>
           ) : null}

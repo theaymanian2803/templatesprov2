@@ -5,7 +5,10 @@ import type { Template } from '@/hooks/useTemplates'
 
 vi.mock('@/server/db/client', () => ({ db: {}, client: {} }))
 vi.mock('@/server/functions/admin', () => ({
-  adminGetTemplateDownloadUrl: vi.fn().mockResolvedValue('https://files.example.com/template.zip'),
+  adminGetTemplateDownloadUrl: vi.fn().mockResolvedValue({
+    package_file_url: 'https://files.example.com/template-files.zip',
+    source_file_url: 'https://files.example.com/source.zip',
+  }),
 }))
 
 const template = {
@@ -14,8 +17,9 @@ const template = {
   description: 'A storefront',
   admin_description: 'Orders dashboard\nRefund handling\nCoupon management',
   category: 'E-Commerce',
-  price: 79,
+  price: 49,
   extended_price: null,
+  source_price: 49,
   image_url: 'https://images.example.com/a.png',
   rating: 0,
   sales: 0,
@@ -79,6 +83,37 @@ describe('TemplateForm', () => {
     await waitFor(() =>
       expect(onSubmit).toHaveBeenCalledWith(
         expect.objectContaining({ category: 'E-Commerce', subcategory: 'Pet Supplies' }),
+      ),
+    )
+  })
+
+  it('splits the website package from the source code and its price', async () => {
+    const onSubmit = vi.fn().mockResolvedValue(undefined)
+    render(<TemplateForm template={template} onSubmit={onSubmit} onCancel={vi.fn()} />)
+
+    await waitFor(() => {
+      expect(screen.getByLabelText(/source code add-on price/i)).toHaveValue(49)
+      expect((document.getElementById('packageFileUrl') as HTMLInputElement).value).toBe(
+        'https://files.example.com/template-files.zip',
+      )
+      expect((document.getElementById('sourceFileUrl') as HTMLInputElement).value).toBe(
+        'https://files.example.com/source.zip',
+      )
+    })
+    expect(screen.getByLabelText(/template files price/i)).toHaveValue(49)
+    expect(screen.getByText(/website template files/i)).toBeInTheDocument()
+    expect(screen.getByText(/source code zip/i)).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: /update template/i }))
+
+    await waitFor(() =>
+      expect(onSubmit).toHaveBeenCalledWith(
+        expect.objectContaining({
+          price: 49,
+          source_price: 49,
+          package_file_url: 'https://files.example.com/template-files.zip',
+          source_file_url: 'https://files.example.com/source.zip',
+        }),
       ),
     )
   })

@@ -1,3 +1,4 @@
+﻿import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ArrowRight, BadgeCheck, Download, Loader2, ShoppingBag } from '@/components/ui/icons'
 import { Button } from '@/components/ui/button'
@@ -6,15 +7,20 @@ import { formatPrice } from '@/lib/format'
 import { SetupOfferPanel } from '@/components/setup/SetupPanels'
 
 export type PurchaseAction = 'free' | 'download' | 'buy'
+export type PurchaseLicense = 'regular' | 'extended'
+export type DownloadKind = 'package' | 'source'
 
 interface PurchasePanelProps {
   templateId: string
   price: number | string
+  sourcePrice: number
   action: PurchaseAction
-  downloading: boolean
+  downloading: DownloadKind | null
   allAccessPass: boolean
-  onBuy: () => void
-  onDownload: () => void
+  ownedSource: boolean
+  onBuy: (license: PurchaseLicense) => void
+  onDownload: (kind: DownloadKind) => void
+  onAddSource: () => void
 }
 
 /**
@@ -25,58 +31,119 @@ interface PurchasePanelProps {
 const PurchasePanel = ({
   templateId,
   price,
+  sourcePrice,
   action,
   downloading,
   allAccessPass,
+  ownedSource,
   onBuy,
   onDownload,
+  onAddSource,
 }: PurchasePanelProps) => {
   const { t } = useTranslation()
+  const [includeSource, setIncludeSource] = useState(false)
+  const basePrice = Number(price)
+  const addonPrice = Number(sourcePrice || 0)
+  const totalWithSource = basePrice + addonPrice
+  const shownPrice = action === 'buy' && includeSource ? totalWithSource : basePrice
 
   const specs = [
     { label: t('preview.specLicense'), value: t('preview.specLicenseValue') },
     { label: t('preview.specUpdates'), value: t('preview.specUpdatesValue') },
-    { label: t('preview.specSource'), value: t('preview.specSourceValue') },
+    {
+      label: t('preview.specSource'),
+      value: ownedSource
+        ? t('preview.specSourceOwned')
+        : t('preview.specSourceValue', { price: addonPrice }),
+    },
   ]
 
   return (
     <div className="rounded-xl border border-border/60 bg-card p-5 shadow-sm">
       <div className="flex items-end justify-between gap-3">
         <span className="text-3xl font-bold leading-none text-foreground">
-          {action === 'free' ? t('preview.free', { defaultValue: 'Free' }) : formatPrice(price)}
+          {action === 'free' ? t('preview.free', { defaultValue: 'Free' }) : formatPrice(shownPrice)}
         </span>
         {action !== 'free' && (
           <span className="pb-0.5 text-xs text-muted-foreground">{t('preview.oneTime')}</span>
         )}
       </div>
 
+      {action === 'buy' && addonPrice > 0 && (
+        <label className="mt-4 flex cursor-pointer items-start gap-2 rounded-lg border border-border/60 bg-muted/20 p-3 text-sm">
+          <input
+            type="checkbox"
+            checked={includeSource}
+            onChange={(e) => setIncludeSource(e.target.checked)}
+            className="mt-0.5 h-4 w-4 accent-[#93BB00]"
+          />
+          <span className="flex-1">
+            <span className="font-medium text-foreground">{t('preview.includeSource')}</span>
+            <span className="ms-1 text-muted-foreground">
+              (+{formatPrice(addonPrice)})
+            </span>
+            <span className="block text-xs text-muted-foreground">
+              {t('preview.includeSourceHint')}
+            </span>
+          </span>
+        </label>
+      )}
+
       <div className="mt-4">
         {action === 'download' ? (
-          <Button
-            onClick={onDownload}
-            disabled={downloading}
-            className="w-full gap-2"
-          >
-            {downloading ? (
-              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-            ) : (
-              <Download className="h-4 w-4" aria-hidden="true" />
-            )}
-            {t('preview.downloadNow')}
-          </Button>
+          <div className="space-y-2">
+            <Button
+              onClick={() => onDownload('package')}
+              disabled={!!downloading}
+              className="w-full gap-2"
+            >
+              {downloading === 'package' ? (
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              ) : (
+                <Download className="h-4 w-4" aria-hidden="true" />
+              )}
+              {t('preview.downloadPackage')}
+            </Button>
+            {ownedSource ? (
+              <Button
+                variant="outline"
+                onClick={() => onDownload('source')}
+                disabled={!!downloading}
+                className="w-full gap-2"
+              >
+                {downloading === 'source' ? (
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                ) : (
+                  <Download className="h-4 w-4" aria-hidden="true" />
+                )}
+                {t('preview.downloadSource')}
+              </Button>
+            ) : addonPrice > 0 ? (
+              <Button
+                variant="outline"
+                onClick={onAddSource}
+                className="w-full gap-2"
+              >
+                <ShoppingBag className="h-4 w-4" aria-hidden="true" />
+                {t('preview.addSource', { price: addonPrice })}
+              </Button>
+            ) : null}
+          </div>
         ) : (
           <Button
-            onClick={onBuy}
+            onClick={() => onBuy(includeSource ? 'extended' : 'regular')}
             className="w-full gap-2"
           >
             <ShoppingBag className="h-4 w-4" aria-hidden="true" />
-            {action === 'free' ? t('preview.getForFree') : t('preview.buyFor', { price })}
+            {action === 'free'
+              ? t('preview.getForFree')
+              : t('preview.buyFor', { price: shownPrice })}
           </Button>
         )}
       </div>
 
       {action === 'download' && allAccessPass && (
-        <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#e85a2d]">
+        <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#3F6212]">
           <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
           {t('preview.includedInPass')}
         </p>
@@ -93,7 +160,7 @@ const PurchasePanel = ({
 
       <Link
         to="/license"
-        className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#e85a2d] hover:underline"
+        className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#3F6212] hover:underline"
       >
         {t('preview.licenseLink')}
         <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" aria-hidden="true" />

@@ -85,6 +85,13 @@
       "when": 1797990384419,
       "tag": "0011_add_template_subcategory",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1798141987081,
+      "tag": "0012_glorious_zeigeist",
+      "breakpoints": true
     }
   ]
 }

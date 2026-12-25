@@ -73,7 +73,7 @@ export default {
   footer: {
     hosting: "Hosting",
     tagline:
-      'The marketplace for premium web templates and source code. Modern stacks, clean architecture, and code you own outright.',
+      'The marketplace for premium web templates. Modern stacks, clean design, and source code available as an add-on.',
     newsletterTitle: 'New releases, straight to your inbox',
     newsletterDesc:
       'A short weekly note with new templates, code, and insight from the people who build them. No spam — unsubscribe anytime.',
@@ -181,11 +181,11 @@ export default {
     title1: 'One pass.',
     title2: 'Every template.',
     subtitle:
-      'Unlock the entire catalog — every template and source file — with a single lifetime purchase.',
+      'Unlock the entire catalog — every template package — with a single lifetime purchase.',
     inc1: 'Web & UI templates',
     inc2: 'iOS & Android kits',
     inc3: 'Design systems & icons',
-    inc4: 'Source code you keep',
+    inc4: 'Template files you keep',
     startNow: 'Get the pass',
     oneTime: 'one-time payment',
     allAccess: 'All-Access',
@@ -344,6 +344,7 @@ export default {
     checkout: 'Checkout',
     secure: 'Secure checkout powered by PayPal',
     remove: 'Remove {{title}} from cart',
+    includeSource: 'Include source code (+${{price}})',
   },
   landing: {
     customCta: "Explore",

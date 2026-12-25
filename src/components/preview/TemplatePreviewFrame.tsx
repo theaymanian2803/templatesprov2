@@ -1,5 +1,6 @@
-import { Loader2, Maximize2, Monitor, Smartphone } from '@/components/ui/icons'
+﻿import { Loader2, Maximize2, Monitor, Smartphone } from '@/components/ui/icons'
 import { cn } from '@/lib/utils'
+import { shouldAutoWarmPreview } from '@/lib/previewWarm'
 import type { TemplateSnapshot } from '@/lib/snapshot'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -9,24 +10,28 @@ interface TemplatePreviewFrameProps {
   title: string
   imageUrl?: string
   snapshot?: TemplateSnapshot | null
+  onWarmPreview?: () => void
   onFullscreen: () => void
   onMobilePreview: () => void
 }
 
 const DESKTOP_VIEWPORT = { width: 1440, height: 900 }
 const PREVIEW_SIZES = '(min-width: 1024px) 760px, calc(100vw - 32px)'
+const AUTO_WARM_DELAY_MS = 1200
 
 const TemplatePreviewFrame = ({
   url,
   title,
   imageUrl,
   snapshot,
+  onWarmPreview,
   onFullscreen,
   onMobilePreview,
 }: TemplatePreviewFrameProps) => {
   const { t } = useTranslation()
   const viewportRef = useRef<HTMLDivElement>(null)
   const snapshotImgRef = useRef<HTMLImageElement>(null)
+  const warmedRef = useRef(false)
   const loadTimer = useRef<number | undefined>(undefined)
   const [availableSize, setAvailableSize] = useState({ width: 0, height: 0 })
   const [loaded, setLoaded] = useState(false)
@@ -51,6 +56,53 @@ const TemplatePreviewFrame = ({
       setSnapshotLoaded(true)
     }
   }, [snapshotKey, showSnapshot])
+
+  // Warm the live demo once the capture is readable: immediately on pointer /
+  // focus intent, or after a short idle delay for touch visitors. Network-aware
+  // visitors on save-data or 2G wait for an explicit click instead.
+  const warmFromIntent = () => {
+    if (!showSnapshot || warmedRef.current || !onWarmPreview) return
+    warmedRef.current = true
+    onWarmPreview()
+  }
+
+  // Reset warm-up state when the demo changes (the route can reuse this frame).
+  useEffect(() => {
+    warmedRef.current = false
+  }, [url, snapshotKey])
+
+  useEffect(() => {
+    if (!showSnapshot || !snapshotLoaded || !onWarmPreview || warmedRef.current) return
+    if (!shouldAutoWarmPreview()) return
+
+    let timer: number | undefined
+    const warmWhenDue = () => {
+      if (warmedRef.current || document.visibilityState === 'hidden') return
+      warmedRef.current = true
+      onWarmPreview()
+    }
+    const scheduleTimer = () => {
+      if (warmedRef.current || document.visibilityState === 'hidden') return
+      timer = window.setTimeout(warmWhenDue, AUTO_WARM_DELAY_MS)
+    }
+    const onVisibilityChange = () => {
+      if (warmedRef.current) return
+      if (document.visibilityState === 'hidden') {
+        if (timer !== undefined) window.clearTimeout(timer)
+        timer = undefined
+      } else if (timer === undefined) {
+        scheduleTimer()
+      }
+    }
+
+    if (document.visibilityState === 'visible') scheduleTimer()
+    document.addEventListener('visibilitychange', onVisibilityChange)
+
+    return () => {
+      if (timer !== undefined) window.clearTimeout(timer)
+      document.removeEventListener('visibilitychange', onVisibilityChange)
+    }
+  }, [showSnapshot, snapshotLoaded, onWarmPreview, url, snapshotKey])
 
   useEffect(() => {
     if (loadTimer.current !== undefined) window.clearTimeout(loadTimer.current)
@@ -96,7 +148,11 @@ const TemplatePreviewFrame = ({
   const iframeTitle = t('preview.previewTitle', { title })
 
   const controlsCard = (
-    <div className="w-full rounded-2xl border border-[#e8e4df] bg-white/95 p-4 shadow-[0_4px_16px_-8px_rgba(17,17,17,0.12)] backdrop-blur-md sm:p-5">
+    <div
+      onPointerEnter={warmFromIntent}
+      onPointerDown={warmFromIntent}
+      onFocus={warmFromIntent}
+      className="w-full rounded-2xl border border-[#e8e4df] bg-white/95 p-4 shadow-[0_4px_16px_-8px_rgba(17,17,17,0.12)] backdrop-blur-md sm:p-5">
       <p className="mb-3 text-center text-[13px] font-medium leading-5 text-[#55514c] sm:text-sm">
         {t('preview.previewFullscreenHint')}
       </p>
@@ -110,7 +166,7 @@ const TemplatePreviewFrame = ({
           type="button"
           aria-pressed="true"
           aria-label={t('preview.deviceDesktop')}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#c4471f] bg-[#fff2ea] px-3 text-sm font-semibold text-[#b83d18] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e85a2d] focus-visible:ring-offset-2"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#A0C213] bg-[#F1FFCD] px-3 text-sm font-semibold text-[#3F6212] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FA600] focus-visible:ring-offset-2"
         >
           <Monitor className="h-4 w-4" aria-hidden="true" />
           <span>{t('preview.deviceDesktopLabel')}</span>
@@ -119,7 +175,7 @@ const TemplatePreviewFrame = ({
           type="button"
           onClick={onMobilePreview}
           aria-label={t('preview.deviceMobile')}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#ece7e1] bg-[#faf9f7] px-3 text-sm font-semibold text-[#55514c] transition-colors hover:border-[#d9d2ca] hover:text-[#111111] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e85a2d] focus-visible:ring-offset-2"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[#ece7e1] bg-[#faf9f7] px-3 text-sm font-semibold text-[#55514c] transition-colors hover:border-[#d9d2ca] hover:text-[#10140C] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FA600] focus-visible:ring-offset-2"
         >
           <Smartphone className="h-4 w-4" aria-hidden="true" />
           <span>{t('preview.devicePhoneLabel')}</span>
@@ -129,7 +185,7 @@ const TemplatePreviewFrame = ({
       <button
         type="button"
         onClick={onFullscreen}
-        className="btn-brand inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c4471f] focus-visible:ring-offset-2 active:translate-y-0 sm:text-base"
+        className="btn-brand inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FA600] focus-visible:ring-offset-2 active:translate-y-0 sm:text-base"
       >
         <Maximize2 className="h-4 w-4" aria-hidden="true" />
         {t('preview.showFullscreen')}
@@ -242,14 +298,14 @@ const TemplatePreviewFrame = ({
               aria-live="polite"
               className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-[#e8e4df] bg-white/95 px-3 py-2 text-center text-xs font-medium text-[#55514c] shadow-md backdrop-blur-md sm:px-4 sm:text-sm"
             >
-              <Loader2 className="h-4 w-4 shrink-0 animate-spin text-[#e85a2d]" aria-hidden="true" />
+              <Loader2 className="h-4 w-4 shrink-0 animate-spin text-[#3F6212]" aria-hidden="true" />
               <span>{t(slowLoading ? 'previewUi.fsLoadingSlow' : 'previewUi.fsLoading')}</span>
               {slowLoading && (
                 <a
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="pointer-events-auto font-semibold text-[#b83d18] underline underline-offset-2"
+                  className="pointer-events-auto font-semibold text-[#3F6212] underline underline-offset-2"
                 >
                   {t('previewUi.fsOpenTab')}
                 </a>

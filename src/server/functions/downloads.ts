@@ -1,37 +1,48 @@
 import { createServerFn } from '@tanstack/react-start'
 import { db } from '../db/client'
-import { downloads, templates, template_downloads, order_items, orders, all_access_passes, user } from '../db/schema'
-import { eq, and, inArray, desc, count, sql } from 'drizzle-orm'
+import { downloads, templates, template_downloads, user } from '../db/schema'
+import { eq, desc, count, sql } from 'drizzle-orm'
 import { requireUser, requireAdmin } from '../admin'
 import { z } from 'zod'
+import { canDownload, getUserEntitlements, type DownloadKind } from '../entitlements'
 
+const downloadRequestSchema = z.object({
+  templateId: z.string().min(1),
+  kind: z.enum(['package', 'source']).default('package'),
+})
+
+/**
+ * Returns the download URL for the requested artifact if (and only if) the
+ * buyer is entitled to it:
+ * - `package`  -> owns the template (or has the All-Access Pass)
+ * - `source`   -> bought the source add-on / extended purchase for this template
+ */
 export const recordDownload = createServerFn({ method: 'POST' })
-  .validator((v: unknown) => z.string().min(1).parse(v))
-  .handler(async ({ data: templateId }) => {
+  .validator((v: unknown) => downloadRequestSchema.parse(v))
+  .handler(async ({ data }) => {
     const currentUser = await requireUser()
-
-    const pass = (await db.select().from(all_access_passes).where(eq(all_access_passes.user_id, currentUser.id)).limit(1))[0]
-    let hasAccess = !!pass
-    if (!hasAccess) {
-      const items = await db.select({ order_id: order_items.order_id }).from(order_items).where(eq(order_items.template_id, templateId))
-      const orderIds = items.map((i) => i.order_id)
-      if (orderIds.length) {
-        const completed = await db
-          .select({ id: orders.id })
-          .from(orders)
-          .where(and(inArray(orders.id, orderIds), eq(orders.user_id, currentUser.id), eq(orders.status, 'completed')))
-          .limit(1)
-        hasAccess = completed.length > 0
-      }
+    const kind: DownloadKind = data.kind
+    const entitlements = await getUserEntitlements(currentUser.id)
+    if (!canDownload(entitlements, data.templateId, kind)) {
+      throw new Error(
+        kind === 'source'
+          ? 'The source code for this template is a paid add-on'
+          : 'You do not have access to this template',
+      )
     }
-    if (!hasAccess) throw new Error('You do not have access to this template')
 
-    const file = (await db.select().from(template_downloads).where(eq(template_downloads.template_id, templateId)).limit(1))[0]
+    const file = (
+      await db.select().from(template_downloads).where(eq(template_downloads.template_id, data.templateId)).limit(1)
+    )[0]
+    const url = kind === 'source' ? (file?.source_file_url ?? '') : (file?.package_file_url ?? '')
+    if (!url) {
+      throw new Error(kind === 'source' ? 'Source file is not available yet' : 'Template files are not available yet')
+    }
 
-    await db.insert(downloads).values({ user_id: currentUser.id, template_id: templateId })
-    await db.update(templates).set({ download_count: sql`${templates.download_count} + 1` }).where(eq(templates.id, templateId))
+    await db.insert(downloads).values({ user_id: currentUser.id, template_id: data.templateId, kind })
+    await db.update(templates).set({ download_count: sql`${templates.download_count} + 1` }).where(eq(templates.id, data.templateId))
 
-    return { source_file_url: file?.source_file_url ?? null }
+    return { url, kind }
   })
 
 export const adminGetDownloadStats = createServerFn({ method: 'GET' }).handler(async () => {
@@ -47,6 +58,7 @@ export const adminGetDownloadStats = createServerFn({ method: 'GET' }).handler(a
   const recent = await db
     .select({
       id: downloads.id,
+      kind: downloads.kind,
       created_at: downloads.created_at,
       user_email: user.email,
       user_name: user.name,

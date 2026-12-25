@@ -7,6 +7,13 @@ import frComponents from "@/i18n/locales/fr.components";
 import arComponents from "@/i18n/locales/ar.components";
 import FullScreenPreview from "./FullScreenPreview";
 
+const snapshot = {
+  avif: { w720: 'https://cdn.test/snap-720.avif', w1440: 'https://cdn.test/snap-1440.avif' },
+  webp: { w720: 'https://cdn.test/snap-720.webp', w1440: 'https://cdn.test/snap-1440.webp' },
+  width: 1440,
+  height: 900,
+};
+
 const renderPreview = (onClose = vi.fn(), mode: "desktop" | "phone" = "desktop") =>
   render(
     <FullScreenPreview
@@ -85,6 +92,107 @@ describe("FullScreenPreview", () => {
     fireEvent.keyDown(window, { key: "Escape" });
 
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("prewarms the live iframe hidden and reuses the same frame when opened", () => {
+    const props = {
+      url: "https://example.com",
+      title: "My Template",
+      snapshot,
+      onClose: vi.fn(),
+    };
+    const { rerender } = render(<FullScreenPreview {...props} open={false} warm />);
+
+    const layer = screen.getByTestId("live-preview-layer");
+    expect(layer).toHaveStyle({ opacity: "0", zIndex: "-1" });
+    const iframe = screen.getByTitle(/My Template/);
+    fireEvent.load(iframe);
+
+    rerender(<FullScreenPreview {...props} open mode="desktop" warm />);
+
+    expect(screen.getByTestId("live-preview-layer")).toBe(layer);
+    expect(screen.getByTitle(/My Template/)).toBe(iframe);
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+  });
+
+  it("keeps the snapshot visible until the iframe finishes loading", () => {
+    render(
+      <FullScreenPreview
+        url="https://example.com"
+        title="My Template"
+        open
+        snapshot={snapshot}
+        onClose={vi.fn()}
+      />,
+    );
+
+    const iframe = screen.getByTitle(/My Template/);
+    expect(iframe).toHaveStyle({ opacity: "0" });
+    expect(
+      screen.getByTestId("live-preview-layer").querySelector("picture img"),
+    ).toBeInTheDocument();
+
+    fireEvent.load(iframe);
+
+    expect(iframe).toHaveStyle({ opacity: "1" });
+  });
+
+  it("reuses the same iframe when switching from desktop to phone", () => {
+    const props = {
+      url: "https://example.com",
+      title: "My Template",
+      onClose: vi.fn(),
+    };
+    const { rerender } = render(
+      <FullScreenPreview {...props} open mode="desktop" warm />,
+    );
+    const iframe = screen.getByTitle(/My Template/);
+    fireEvent.load(iframe);
+
+    rerender(<FullScreenPreview {...props} open mode="phone" warm />);
+
+    const phoneIframe = screen.getByTitle(/Aperçu mobile/);
+    expect(phoneIframe).toBe(iframe);
+    expect(phoneIframe).toHaveStyle({ width: "390px", height: "844px" });
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+  });
+
+  it("keeps focus on the live iframe instead of pulling it back to Close", () => {
+    renderPreview();
+
+    const iframe = screen.getByTitle(/My Template/);
+    iframe.focus();
+    fireEvent.focusIn(iframe);
+
+    expect(iframe).toHaveFocus();
+  });
+
+  it("moves focus to the restore button when controls are hidden and back when shown", () => {
+    renderPreview();
+
+    fireEvent.click(screen.getByRole("button", { name: "Masquer les contrôles" }));
+    expect(screen.getByRole("button", { name: "Afficher les contrôles" })).toHaveFocus();
+
+    fireEvent.click(screen.getByRole("button", { name: "Afficher les contrôles" }));
+    expect(screen.getByRole("button", { name: "Masquer les contrôles" })).toHaveFocus();
+  });
+
+  it("keeps the same iframe mounted after closing and reopening", () => {
+    const props = {
+      url: "https://example.com",
+      title: "My Template",
+      onClose: vi.fn(),
+    };
+    const { rerender } = render(<FullScreenPreview {...props} open warm />);
+    const iframe = screen.getByTitle(/My Template/);
+    fireEvent.load(iframe);
+
+    rerender(<FullScreenPreview {...props} open={false} warm />);
+    expect(screen.getByTitle(/My Template/)).toBe(iframe);
+
+    rerender(<FullScreenPreview {...props} open mode="phone" warm />);
+    expect(screen.getByTitle(/Aperçu mobile/)).toBe(iframe);
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
 
   it("renders a phone-sized iframe in phone mode", () => {

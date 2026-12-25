@@ -22,9 +22,11 @@ const templateSchema = z.object({
   category: z.string().min(1, 'Category is required').max(50),
   subcategory: z.string().max(60).nullable(),
   price: z.number().min(0, 'Price must be positive'),
+  source_price: z.number().min(0, 'Source price must be positive'),
   image_url: z.string().url('Must be a valid URL'),
   demo_url: z.string().url('Must be a valid URL').nullable().or(z.literal('')),
   featured: z.boolean(),
+  package_file_url: z.string().url('Must be a valid download URL').or(z.literal('')),
   source_file_url: z.string().url('Must be a valid download URL').or(z.literal('')),
 })
 
@@ -50,6 +52,8 @@ export const TemplateForm = ({ template, categoryTree = [], onSubmit, onCancel, 
   const [newFeature, setNewFeature] = useState('')
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [youtubeId, setYoutubeId] = useState('')
+  const [sourcePrice, setSourcePrice] = useState('49')
+  const [packageFileUrl, setPackageFileUrl] = useState('')
   const [sourceFileUrl, setSourceFileUrl] = useState('')
   const [licenseProduct, setLicenseProduct] = useState('')
 
@@ -60,6 +64,7 @@ export const TemplateForm = ({ template, categoryTree = [], onSubmit, onCancel, 
       setCategory(template.category)
       setSubcategory(template.subcategory || '')
       setPrice(template.price.toString())
+      setSourcePrice(String(template.source_price ?? 49))
       setImageUrl(template.image_url)
       setDemoUrl(template.demo_url || '')
       setFeatured(template.featured)
@@ -69,9 +74,10 @@ export const TemplateForm = ({ template, categoryTree = [], onSubmit, onCancel, 
       setYoutubeId(template.youtube_id || '')
       setLicenseProduct(template.license_product || '')
 
-      // Fetch source_file_url from template_downloads
-      adminGetTemplateDownloadUrl({ data: template.id }).then((url) => {
-        setSourceFileUrl(url || '')
+      // Fetch the two download artifacts from template_downloads
+      adminGetTemplateDownloadUrl({ data: template.id }).then((files) => {
+        setPackageFileUrl(files?.package_file_url || '')
+        setSourceFileUrl(files?.source_file_url || '')
       })
     }
   }, [template])
@@ -87,9 +93,11 @@ export const TemplateForm = ({ template, categoryTree = [], onSubmit, onCancel, 
       category: category.trim(),
       subcategory: subcategory.trim() || null,
       price: parseFloat(price) || 0,
+      source_price: sourcePrice.trim() === '' ? 49 : parseFloat(sourcePrice) || 0,
       image_url: imageUrl.trim(),
       demo_url: demoUrl.trim() || null,
       featured,
+      package_file_url: packageFileUrl.trim(),
       source_file_url: sourceFileUrl.trim(),
     }
 
@@ -108,6 +116,7 @@ export const TemplateForm = ({ template, categoryTree = [], onSubmit, onCancel, 
     await onSubmit({
       ...formData,
       features,
+      package_file_url: packageFileUrl.trim(),
       source_file_url: sourceFileUrl.trim(),
       youtube_id: youtubeId.trim() || null,
       license_product: licenseProduct.trim() || null,
@@ -208,7 +217,7 @@ export const TemplateForm = ({ template, categoryTree = [], onSubmit, onCancel, 
 
         {/* Price */}
         <div className="space-y-2">
-          <Label htmlFor="price">Price ($) *</Label>
+          <Label htmlFor="price">Template files price ($) *</Label>
           <Input
             id="price"
             type="number"
@@ -220,6 +229,28 @@ export const TemplateForm = ({ template, categoryTree = [], onSubmit, onCancel, 
             className={errors.price ? 'border-destructive' : ''}
           />
           {errors.price && <p className="text-sm text-destructive">{errors.price}</p>}
+          <p className="text-xs text-muted-foreground">
+            Standard purchase: the deployable website package only.
+          </p>
+        </div>
+
+        {/* Source code add-on price */}
+        <div className="space-y-2">
+          <Label htmlFor="sourcePrice">Source code add-on price ($)</Label>
+          <Input
+            id="sourcePrice"
+            type="number"
+            step="0.01"
+            min="0"
+            value={sourcePrice}
+            onChange={(e) => setSourcePrice(e.target.value)}
+            placeholder="49"
+            className={errors.source_price ? 'border-destructive' : ''}
+          />
+          {errors.source_price && <p className="text-sm text-destructive">{errors.source_price}</p>}
+          <p className="text-xs text-muted-foreground">
+            Extra charge for the full source zip. Template + source = template price + this.
+          </p>
         </div>
 
         {/* --- REPLACED WITH R2 UPLOADER --- */}
@@ -279,15 +310,45 @@ export const TemplateForm = ({ template, categoryTree = [], onSubmit, onCancel, 
           </p>
         </div>
 
-        {/* Source File Upload (R2) or manual URL */}
+        {/* Website template package (R2) or manual URL */}
         <div className="space-y-2 md:col-span-2">
-          <Label>Source file * (sent to the buyer after purchase)</Label>
-          <R2FileUpload value={sourceFileUrl} onChange={setSourceFileUrl} />
+          <Label>Website template files * (sent with every purchase)</Label>
+          <R2FileUpload
+            value={packageFileUrl}
+            onChange={setPackageFileUrl}
+            folder="packages"
+            uploadLabel="Click to upload the website template package"
+          />
+          {errors.package_file_url && (
+            <p className="text-sm text-destructive">{errors.package_file_url}</p>
+          )}
+          <p className="text-xs text-muted-foreground">
+            The built, deployable website files (no source). Or paste an external link manually:
+          </p>
+          <Input
+            id="packageFileUrl"
+            value={packageFileUrl}
+            onChange={(e) => setPackageFileUrl(e.target.value)}
+            placeholder="https://..."
+            className={errors.package_file_url ? 'border-destructive' : ''}
+          />
+        </div>
+
+        {/* Source code zip (R2) or manual URL */}
+        <div className="space-y-2 md:col-span-2">
+          <Label>Source code zip (source add-on / extended purchase only)</Label>
+          <R2FileUpload
+            value={sourceFileUrl}
+            onChange={setSourceFileUrl}
+            folder="sources"
+            uploadLabel="Click to upload the source code zip"
+          />
           {errors.source_file_url && (
             <p className="text-sm text-destructive">{errors.source_file_url}</p>
           )}
           <p className="text-xs text-muted-foreground">
-            Or paste an external link manually (Google Drive, Mega, etc.):
+            Never sent with the base purchase. Only unlocked after the source add-on is bought.
+            Or paste an external link manually:
           </p>
           <Input
             id="sourceFileUrl"

@@ -1,14 +1,14 @@
-import { createFileRoute } from '@tanstack/react-router'
+﻿import { createFileRoute } from '@tanstack/react-router'
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { useCart } from "@/contexts/CartContext";
+import { cartItemLicenseLabelKey, cartItemTotal, useCart } from "@/contexts/CartContext";
 import { Button } from "@/components/ui/button";
 import { Trash2, ShoppingBag, ArrowRight } from '@/components/ui/icons';
 import { Link } from "@/lib/router";
 import { useTranslation } from "react-i18next";
 
 const Cart = () => {
-  const { items, removeFromCart, totalPrice, clearCart } = useCart();
+  const { items, removeFromCart, updateLicense, totalPrice, clearCart } = useCart();
   const { t } = useTranslation();
 
   return (
@@ -59,13 +59,31 @@ const Cart = () => {
                     </Link>
                     <div className="flex-1">
                       <Link to={`/template/${item.id}`}>
-                        <h3 className="font-bold text-gray-900 hover:text-orange-500 transition-colors">
+                        <h3 className="font-bold text-gray-900 hover:text-[#2F4A0D] transition-colors">
                           {item.title}
                         </h3>
                       </Link>
+                      <p className="text-xs text-gray-500">
+                        {t(cartItemLicenseLabelKey(item.license))}
+                      </p>
+                      {item.license !== 'source' && Number(item.sourcePrice ?? 0) > 0 && (
+                        <label className="mt-1 inline-flex cursor-pointer items-center gap-1.5 text-xs text-gray-600">
+                          <input
+                            type="checkbox"
+                            checked={item.license === 'extended'}
+                            onChange={(e) =>
+                              updateLicense(item.id, e.target.checked ? 'extended' : 'regular')
+                            }
+                            className="h-3.5 w-3.5 accent-[#93BB00]"
+                          />
+                          {t('cart.includeSource', { price: item.sourcePrice })}
+                        </label>
+                      )}
                     </div>
                     <div className="text-right flex flex-col items-end gap-3">
-                      <div className="font-bold text-xl text-gray-900">${item.price}</div>
+                      <div className="font-bold text-xl text-gray-900">
+                        ${cartItemTotal(item).toFixed(2).replace(/\.00$/, '')}
+                      </div>
                       <button
                         onClick={() => removeFromCart(item.id)}
                         className="text-gray-400 hover:text-red-500 transition-colors"
@@ -97,11 +115,11 @@ const Cart = () => {
                     </div>
                     <div className="flex justify-between text-sm">
                       <span className="text-gray-500">{t('cart.discount')}</span>
-                      <span className="text-orange-500">-$0</span>
+                      <span className="text-[#3F6212]">-$0</span>
                     </div>
                     <div className="border-t border-gray-200 pt-3 flex justify-between">
                       <span className="font-bold text-gray-900">{t('cart.total')}</span>
-                      <span className="font-extrabold text-2xl text-orange-500">${totalPrice}</span>
+                      <span className="font-extrabold text-2xl text-[#3F6212]">${totalPrice}</span>
                     </div>
                   </div>
 

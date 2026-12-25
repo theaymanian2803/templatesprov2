@@ -17,6 +17,8 @@
     "db:seed": "tsx src/server/db/seed.ts",
     "db:backfill-setup": "tsx scripts/backfill-setup-jobs.ts",
     "post:template": "tsx scripts/post-template.ts",
+    "packages:sync": "node \"C:/Users/PC/Desktop/workflow/tools/template-packages.mjs\"",
+    "packages:sync:upload": "node \"C:/Users/PC/Desktop/workflow/tools/template-packages.mjs\" --skip-build",
     "snapshot:templates": "tsx scripts/snapshot-templates.ts",
     "lighthouse": "npx --yes @lhci/cli autorun"
   },

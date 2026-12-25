@@ -344,6 +344,7 @@ export default {
     checkout: 'إتمام الطلب',
     secure: 'دفع آمن عبر PayPal',
     remove: 'إزالة {{title}} من السلة',
+    includeSource: 'أضف الكود المصدري (+${{price}})',
   },
   landing: {
     customCta: "استكشف",

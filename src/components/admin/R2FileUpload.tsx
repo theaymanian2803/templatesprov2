@@ -7,6 +7,10 @@ import { useRef, useState } from 'react'
 interface R2FileUploadProps {
   value: string
   onChange: (url: string) => void
+  /** R2 key prefix, e.g. `sources` or `packages`. */
+  folder?: string
+  /** Text shown inside the empty upload box. */
+  uploadLabel?: string
 }
 
 const MAX_SIZE_MB = 300
@@ -30,7 +34,7 @@ const guessContentType = (fileName: string): string => {
   return map[ext || ''] || 'application/octet-stream'
 }
 
-export function R2FileUpload({ value, onChange }: R2FileUploadProps) {
+export function R2FileUpload({ value, onChange, folder = 'sources', uploadLabel }: R2FileUploadProps) {
   const [isUploading, setIsUploading] = useState(false)
   const [progress, setProgress] = useState<{ name: string; size: number } | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
@@ -58,7 +62,7 @@ export function R2FileUpload({ value, onChange }: R2FileUploadProps) {
       const contentType = file.type || guessContentType(file.name)
 
       const { uploadUrl, publicUrl } = await getR2UploadUrl({
-        data: { fileName, contentType, folder: 'sources' },
+        data: { fileName, contentType, folder },
       })
 
       if (uploadUrl.includes('pub-')) {
@@ -79,7 +83,7 @@ export function R2FileUpload({ value, onChange }: R2FileUploadProps) {
       }
 
       onChange(publicUrl)
-      toast({ title: 'Source file uploaded!', description: file.name })
+      toast({ title: 'File uploaded!', description: file.name })
     } catch (error: any) {
       console.error('Upload error:', error)
       toast({
@@ -160,7 +164,7 @@ export function R2FileUpload({ value, onChange }: R2FileUploadProps) {
             <div className="flex flex-col items-center gap-2 text-center">
               <UploadCloud className="w-8 h-8 mb-1" />
               <span className="font-medium text-foreground">
-                Click to upload the source file
+                {uploadLabel ?? 'Click to upload the file'}
               </span>
               <span className="text-xs">
                 ZIP, RAR, 7Z, TAR, GZ, PDF — up to {MAX_SIZE_MB} MB

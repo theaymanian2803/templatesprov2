@@ -14,12 +14,14 @@ const templateInputSchema = z.object({
   subcategory: z.string().trim().max(60).nullable().optional(),
   price: z.number().min(0, 'Price must be positive'),
   extended_price: z.number().min(0).nullable().optional(),
+  source_price: z.number().min(0).optional(),
   image_url: z.string().url('Image must be a valid URL'),
   features: z.array(z.string()).optional().default([]),
   demo_url: z.string().url().nullable().or(z.literal('')).optional(),
   youtube_id: z.string().nullable().optional(),
   license_product: z.string().trim().max(64).nullable().optional(),
   source_file_url: z.string().url().or(z.literal('')).optional(),
+  package_file_url: z.string().url().or(z.literal('')).optional(),
   featured: z.boolean().optional(),
 })
 
@@ -73,33 +75,46 @@ export const adminSaveTemplate = createServerFn({ method: 'POST' })
       youtube_id: data.youtube_id?.trim() || null,
       license_product: data.license_product?.trim().toLowerCase() || null,
     }
+    const saveFiles = async (templateId: string) => {
+      if (data.source_file_url === undefined && data.package_file_url === undefined) return
+      const existing = (
+        await db.select().from(template_downloads).where(eq(template_downloads.template_id, templateId)).limit(1)
+      )[0]
+      const sourceUrl =
+        data.source_file_url !== undefined ? data.source_file_url : (existing?.source_file_url ?? '')
+      const packageUrl =
+        data.package_file_url !== undefined ? data.package_file_url : (existing?.package_file_url ?? '')
+      if (existing) {
+        await db
+          .update(template_downloads)
+          .set({ source_file_url: sourceUrl, package_file_url: packageUrl })
+          .where(eq(template_downloads.template_id, templateId))
+      } else if (sourceUrl || packageUrl) {
+        await db.insert(template_downloads).values({
+          template_id: templateId,
+          source_file_url: sourceUrl,
+          package_file_url: packageUrl,
+        })
+      }
+    }
     if (data.id) {
       await db
         .update(templates)
         .set({
           ...shared,
+          ...(data.source_price !== undefined ? { source_price: data.source_price } : {}),
           ...(data.featured !== undefined ? { featured: data.featured } : {}),
           updated_at: new Date(),
         })
         .where(eq(templates.id, data.id))
-      if (data.source_file_url) {
-        await db
-          .insert(template_downloads)
-          .values({ template_id: data.id, source_file_url: data.source_file_url })
-          .onConflictDoUpdate({
-            target: template_downloads.template_id,
-            set: { source_file_url: data.source_file_url },
-          })
-      }
+      await saveFiles(data.id)
       return { success: true }
     }
     const [row] = await db
       .insert(templates)
-      .values({ ...shared, featured: data.featured ?? false })
+      .values({ ...shared, source_price: data.source_price ?? 49, featured: data.featured ?? false })
       .returning()
-    if (data.source_file_url) {
-      await db.insert(template_downloads).values({ template_id: row.id, source_file_url: data.source_file_url })
-    }
+    await saveFiles(row.id)
     return { success: true }
   })
 
@@ -224,7 +239,10 @@ export const adminGetTemplateDownloadUrl = createServerFn({ method: 'GET' })
   .handler(async ({ data: templateId }) => {
     await requireAdmin()
     const row = (await db.select().from(template_downloads).where(eq(template_downloads.template_id, templateId)).limit(1))[0]
-    return row ? row.source_file_url : null
+    return {
+      package_file_url: row?.package_file_url ?? '',
+      source_file_url: row?.source_file_url ?? '',
+    }
   })
 
 const roleRank: Record<string, number> = { admin: 3, moderator: 2, user: 1 }
