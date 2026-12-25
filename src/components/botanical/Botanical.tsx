@@ -53,8 +53,15 @@ function Leaf({
   vein: string
   veinOpacity?: number
 }) {
+  // Round transform values so SSR (Node) and the browser emit identical
+  // strings. Math.atan2 can differ in the last float digit between engines,
+  // which React reports as a long hydration-mismatch warning in dev.
+  const tx = Number(x.toFixed(2))
+  const ty = Number(y.toFixed(2))
+  const tr = Number(rot.toFixed(2))
+  const ts = Number(scale.toFixed(3))
   return (
-    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${scale})`}>
+    <g transform={`translate(${tx} ${ty}) rotate(${tr}) scale(${ts})`}>
       <path d={LEAF_PATHS[kind]} fill={fill} />
       <path
         d={LEAF_VEINS[kind]}
