@@ -68,7 +68,7 @@ const Footer = () => {
         }}
       />
 
-      {/* Plants growing in from the corner — kept small so links stay readable */}
+      {/* Corner plant — kept small so links stay readable */}
       <BotanicalCorner
         art="cluster"
         position="bottom-right"
@@ -79,10 +79,17 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10 pb-12">
           {/* Brand Column */}
           <div className="lg:col-span-2">
-            <Link to="/" className="flex items-center gap-2.5 mb-4">
-              <div className="w-9 h-9 rounded-xl bg-[#D1FE17] border border-[#B4E000] shadow-[0_4px_12px_-6px_rgba(116,148,6,0.6)] flex items-center justify-center">
-                <span className="text-[#0f140b] font-extrabold text-lg">U</span>
-              </div>
+            <Link to="/" aria-label="Unccodestore" className="flex items-center gap-2.5 mb-4">
+              <img
+                src="/logo-mark.png"
+                alt=""
+                width={52}
+                height={52}
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+                className="h-[52px] w-[52px] shrink-0 object-contain"
+              />
               <span className="font-slab font-bold text-xl text-[#10140C] tracking-tight">Unccodestore</span>
             </Link>
             <p className="text-[#5F6657] mb-6 max-w-xs leading-relaxed text-sm">
@@ -110,7 +117,7 @@ const Footer = () => {
           {/* Links Columns */}
           {Object.entries(footerLinkKeys).map(([title, links]) => (
             <div key={title}>
-              <h3 className="font-bold text-[11px] uppercase tracking-widest text-[#5F6657]/75 mb-4">
+              <h3 className="mb-4 font-slab text-[15px] font-bold tracking-[-0.015em] text-[#10140C]">
                 {t(title)}
               </h3>
               <ul className="space-y-3">
@@ -118,7 +125,7 @@ const Footer = () => {
                   <li key={link.key}>
                     <Link
                       to={link.to}
-                      className="text-sm text-[#5F6657] hover:text-[#2F4A0D] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FA600]/50">
+                      className="font-slab text-[14.5px] font-semibold tracking-[-0.01em] text-[#4F5A44] transition-colors hover:text-[#2F4A0D] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FA600]/50">
                       {t(link.key)}
                     </Link>
                   </li>
@@ -155,7 +162,7 @@ const Footer = () => {
               <button
                 type="submit"
                 disabled={isSubscribing}
-                className="btn-brand h-11 px-6 rounded-lg font-semibold text-sm whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FA600]/60 disabled:opacity-60 inline-flex items-center gap-2">
+                className="btn-brand inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-lg px-6 font-slab text-sm font-bold tracking-[-0.01em] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FA600]/60 disabled:opacity-60">
                 {isSubscribing && <Loader2 className="w-4 h-4 animate-spin" />}
                 {t('footer.subscribe')}
               </button>
@@ -169,10 +176,10 @@ const Footer = () => {
         <div className="container mx-auto py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-[#5F6657]/75 text-sm">
           <p>{t('footer.rights', { year })}</p>
           <div className="flex items-center gap-6">
-            <Link to="/privacy" className="hover:text-[#2F4A0D] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FA600]/50">{t('footer.privacy')}</Link>
-            <Link to="/terms" className="hover:text-[#2F4A0D] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FA600]/50">{t('footer.terms')}</Link>
-            <Link to="/cookies" className="hover:text-[#2F4A0D] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FA600]/50">{t('footer.cookies')}</Link>
-            <Link to="/license" className="hover:text-[#2F4A0D] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FA600]/50">{t('footer.license')}</Link>
+            <Link to="/privacy" className="font-slab text-[13.5px] font-semibold tracking-[-0.01em] text-[#3D4A30] transition-colors hover:text-[#2F4A0D] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FA600]/50">{t('footer.privacy')}</Link>
+            <Link to="/terms" className="font-slab text-[13.5px] font-semibold tracking-[-0.01em] text-[#3D4A30] transition-colors hover:text-[#2F4A0D] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FA600]/50">{t('footer.terms')}</Link>
+            <Link to="/cookies" className="font-slab text-[13.5px] font-semibold tracking-[-0.01em] text-[#3D4A30] transition-colors hover:text-[#2F4A0D] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FA600]/50">{t('footer.cookies')}</Link>
+            <Link to="/license" className="font-slab text-[13.5px] font-semibold tracking-[-0.01em] text-[#3D4A30] transition-colors hover:text-[#2F4A0D] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FA600]/50">{t('footer.license')}</Link>
           </div>
         </div>
       </div>

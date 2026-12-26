@@ -3,6 +3,7 @@ import { db } from '../db/client'
 import { contacts } from '../db/schema'
 import { eq, desc } from 'drizzle-orm'
 import { requireAdmin } from '../admin'
+import { getSession } from '../auth'
 import { z } from 'zod'
 
 const contactSchema = z.object({
@@ -17,9 +18,17 @@ const contactSchema = z.object({
 export const submitContact = createServerFn({ method: 'POST' })
   .validator((v: unknown) => contactSchema.parse(v))
   .handler(async ({ data }) => {
+    // Contact messages must always be tied to a real account so admins know
+    // who is writing. Never trust the client-supplied email for identity.
+    const session = await getSession()
+    if (!session?.user) {
+      throw new Error('Please sign in to send a message.')
+    }
+    const account = session.user
+    const accountName = (account.name || '').trim()
     await db.insert(contacts).values({
-      name: data.name,
-      email: data.email,
+      name: accountName || data.name,
+      email: account.email,
       subject: data.subject,
       message: data.message,
       template_id: data.templateId ?? null,

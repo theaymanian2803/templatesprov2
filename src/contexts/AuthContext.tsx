@@ -19,7 +19,7 @@ interface AuthContextType {
   loading: boolean
   signUp: (email: string, password: string, displayName?: string) => Promise<{ error: Error | null }>
   signIn: (email: string, password: string) => Promise<{ error: Error | null }>
-  signInWithGoogle: () => Promise<{ error: Error | null }>
+  signInWithGoogle: (callbackURL?: string) => Promise<{ error: Error | null }>
   signOut: () => Promise<void>
   resetPassword: (email: string) => Promise<{ error: Error | null }>
   updatePassword: (newPassword: string) => Promise<{ error: Error | null }>
@@ -68,10 +68,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     return { error: error ? new Error(error.message ?? 'Sign in failed') : null }
   }
 
-  const signInWithGoogle = async () => {
+  const signInWithGoogle = async (callbackURL?: string) => {
+    const safeCallback =
+      callbackURL && callbackURL.startsWith('/') && !callbackURL.startsWith('//') ? callbackURL : '/'
     const { error } = await authClient.signIn.social({
       provider: 'google',
-      callbackURL: '/',
+      callbackURL: safeCallback,
     })
     return { error: error ? new Error(error.message ?? 'Google sign in failed') : null }
   }

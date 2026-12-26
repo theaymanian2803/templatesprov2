@@ -112,7 +112,10 @@ const HeroSection = ({ overrides }: { overrides?: HeroOverrides } = {}) => {
   }
 
   return (
-    <section id="hero" className="relative isolate overflow-hidden bg-[#FAFCF5] text-[#10140C]">
+    <section
+      id="hero"
+      className="relative isolate -mt-[84px] overflow-hidden bg-[#FAFCF5] text-[#10140C] lg:-mt-[100px]"
+    >
       {/* Ambient background */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute inset-0 bg-gradient-to-b from-white via-[#FAFCF5] to-[#F3F8E8]" />
@@ -153,7 +156,7 @@ const HeroSection = ({ overrides }: { overrides?: HeroOverrides } = {}) => {
         className="pointer-events-none hidden w-[140px] opacity-65 xl:block"
       />
 
-      <div className="relative z-10 mx-auto grid max-w-[1200px] items-center gap-8 px-5 pb-4 pt-10 sm:px-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10 lg:px-10 lg:pt-14">
+      <div className="relative z-10 mx-auto grid max-w-[1200px] items-center gap-8 px-5 pb-4 pt-[112px] sm:px-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10 lg:px-10 lg:pt-[136px]">
         <div className="text-center lg:text-left">
           {/* Higgsfield-style pill badge */}
           <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#C7E06A] bg-[#F4FFD6] px-3.5 py-1.5 text-[11px] font-semibold tracking-wide text-[#2F4A0D] shadow-[inset_0_0_0.7rem_rgba(209,254,23,0.5)]">

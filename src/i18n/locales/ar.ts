@@ -330,6 +330,8 @@ export default {
     alreadyInCart: 'موجود بالفعل في سلتك',
     addedToCart: 'أُضيف إلى السلة',
     by: 'بواسطة',
+    bestseller: 'الأكثر مبيعاً',
+    adminPanel: 'لوحة الإدارة',
   },
   cart: {
     title: 'سلة التسوق',

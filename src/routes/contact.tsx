@@ -18,58 +18,73 @@ import {
   Clock,
   FileQuestion,
   Headphones,
+  Loader2,
+  Lock,
   Mail,
   MapPin,
   MessageSquare,
   Phone,
   Send,
+  ShieldCheck,
 } from '@/components/ui/icons'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useAuth } from '@/contexts/AuthContext'
 import { Link } from '@/lib/router'
 import { seoHead } from '@/lib/site'
 
 const LOCATION = {
-  address_line1: '123 Design Street',
-  address_line2: 'New York, NY 10001',
-  lat: 40.7128,
-  lng: -74.006,
+  address_line1: 'Mhamdid 7, Lot Roumia, N°98',
+  address_line2: 'Marrakech, Maroc',
+  lat: 31.5777,
+  lng: -8.0616,
   zoom: 15,
 }
+
+const WHATSAPP_URL = 'https://wa.me/212694784176'
+const MAP_URL = `https://www.openstreetmap.org/?mlat=${LOCATION.lat}&mlon=${LOCATION.lng}#map=${LOCATION.zoom}/${LOCATION.lat}/${LOCATION.lng}`
 
 const Contact = () => {
   const { toast } = useToast()
   const { t } = useTranslation()
+  const { user, loading: authLoading } = useAuth()
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const accountNameParts = (user?.name || '').trim().split(/\s+/).filter(Boolean)
+  const defaultFirstName = accountNameParts[0] || ''
+  const defaultLastName = accountNameParts.slice(1).join(' ') || ''
 
   const contactMethods = [
     {
       icon: Mail,
       title: t('contact.writeTitle'),
       description: t('contact.writeDesc'),
-      value: 'hello@unccodestore.com',
-      action: 'mailto:hello@unccodestore.com',
+      value: 'contactus@unccode.org',
+      action: 'mailto:contactus@unccode.org',
+      external: false,
     },
     {
       icon: Phone,
       title: t('contact.callTitle'),
       description: t('contact.callDesc'),
-      value: '+1 (555) 123-4567',
-      action: 'tel:+15551234567',
+      value: '0694784176',
+      action: 'tel:+212694784176',
+      external: false,
     },
     {
       icon: MessageSquare,
       title: t('contact.chatTitle'),
       description: t('contact.chatDesc'),
       value: t('contact.chatValue'),
-      action: '#',
+      action: WHATSAPP_URL,
+      external: true,
     },
     {
       icon: MapPin,
       title: t('contact.visitTitle'),
       description: t('contact.visitDesc'),
-      value: '123 Design Street, NYC',
-      action: '#',
+      value: 'Mhamdid 7, Lot Roumia, N°98, Marrakech',
+      action: MAP_URL,
+      external: true,
     },
   ]
 
@@ -97,12 +112,19 @@ const Contact = () => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (!user) {
+      toast({
+        title: t('contact.loginRequiredTitle'),
+        description: t('contact.loginRequiredDesc'),
+        variant: 'destructive',
+      })
+      return
+    }
     setIsSubmitting(true)
 
     const formData = new FormData(e.currentTarget)
     const firstName = formData.get('firstName') as string
     const lastName = formData.get('lastName') as string
-    const email = formData.get('email') as string
     const subject = formData.get('subject') as string
     const orderNumber = formData.get('orderNumber') as string
     const rawMessage = formData.get('message') as string
@@ -112,7 +134,14 @@ const Contact = () => {
 
     let error: Error | null = null
     try {
-      await submitContact({ data: { name: fullName, email, subject, message: finalMessage } })
+      await submitContact({
+        data: {
+          name: user.name?.trim() || fullName,
+          email: user.email,
+          subject,
+          message: finalMessage,
+        },
+      })
     } catch (e: any) {
       error = e
     }
@@ -160,6 +189,8 @@ const Contact = () => {
               <a
                 key={index}
                 href={method.action}
+                target={method.external ? '_blank' : undefined}
+                rel={method.external ? 'noopener noreferrer' : undefined}
                 className="bg-white p-6 rounded-xl border border-gray-200 hover:shadow-lg hover:border-[#A0C213] transition-all group">
                 <div className="w-12 h-12 rounded-xl bg-[#F4FFD6] flex items-center justify-center mb-4 group-hover:bg-[#E9F7C8] transition-colors">
                   <method.icon className="w-6 h-6 text-[#3F6212]" />
@@ -179,19 +210,57 @@ const Contact = () => {
           <div className="grid lg:grid-cols-5 gap-12">
             {/* Form */}
             <div className="lg:col-span-3">
-              <div className="bg-white p-8 rounded-xl border border-gray-200">
-                <h2 className="text-2xl font-extrabold text-gray-900 mb-2">
-                  {t('contact.formTitle')}
-                </h2>
-                <p className="text-gray-500 mb-8 leading-[1.7]">{t('contact.formSubtitle')}</p>
+              {authLoading ? (
+                <div className="flex min-h-[360px] items-center justify-center rounded-xl border border-gray-200 bg-white p-8">
+                  <Loader2 className="h-6 w-6 animate-spin text-[#3F6212]" />
+                </div>
+              ) : !user ? (
+                <div className="rounded-xl border border-gray-200 bg-white p-8">
+                  <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F4FFD6] text-[#3F6212]">
+                    <Lock className="h-6 w-6" />
+                  </span>
+                  <h2 className="font-slab text-2xl font-bold tracking-tight text-[#10140C]">
+                    {t('contact.loginRequiredTitle')}
+                  </h2>
+                  <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#5F6657]">
+                    {t('contact.loginRequiredDesc')}
+                  </p>
+                  <div className="mt-6 flex flex-wrap gap-3">
+                    <Link to={`/auth?redirect=${encodeURIComponent('/contact')}`}>
+                      <Button size="lg" className="gap-2 rounded-full px-6 font-slab font-bold">
+                        {t('contact.loginRequiredCta')}
+                      </Button>
+                    </Link>
+                    <Link to={`/auth?redirect=${encodeURIComponent('/contact')}&mode=signup`}>
+                      <Button size="lg" variant="outline" className="gap-2 rounded-full px-6 font-slab font-bold">
+                        {t('contact.loginRequiredSignup')}
+                      </Button>
+                    </Link>
+                  </div>
+                  <p className="mt-4 max-w-lg text-xs leading-relaxed text-[#626A5B]">
+                    {t('contact.loginRequiredNote')}
+                  </p>
+                </div>
+              ) : (
+                <div className="bg-white p-8 rounded-xl border border-gray-200">
+                  <h2 className="text-2xl font-extrabold text-gray-900 mb-2">
+                    {t('contact.formTitle')}
+                  </h2>
+                  <p className="text-gray-500 mb-6 leading-[1.7]">{t('contact.formSubtitle')}</p>
 
-                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div className="mb-6 flex flex-wrap items-center gap-2 rounded-xl border border-[#DCE8C8] bg-[#F4FFD6]/70 px-4 py-3 text-sm text-[#2F4A0D]">
+                    <ShieldCheck className="h-4 w-4 shrink-0" />
+                    <span>{t('contact.signedInAs', { email: user.email })}</span>
+                  </div>
+
+                  <form key={user.id} onSubmit={handleSubmit} className="space-y-6">
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label htmlFor="firstName">{t('contact.firstName')}</Label>
                       <Input
                         id="firstName"
                         name="firstName"
+                        defaultValue={defaultFirstName}
                         placeholder={t('contact.firstNamePlaceholder')}
                         required
                       />
@@ -201,6 +270,7 @@ const Contact = () => {
                       <Input
                         id="lastName"
                         name="lastName"
+                        defaultValue={defaultLastName}
                         placeholder={t('contact.lastNamePlaceholder')}
                         required
                       />
@@ -212,8 +282,10 @@ const Contact = () => {
                       id="email"
                       name="email"
                       type="email"
-                      placeholder={t('contact.emailPlaceholder')}
-                      required
+                      value={user.email}
+                      readOnly
+                      aria-readonly="true"
+                      className="bg-[#F6F9EF] text-[#4F5A44] focus-visible:ring-0 focus-visible:ring-offset-0"
                     />
                   </div>
                   <div className="space-y-2">
@@ -265,8 +337,9 @@ const Contact = () => {
                       </>
                     )}
                   </Button>
-                </form>
-              </div>
+                  </form>
+                </div>
+              )}
             </div>
 
             {/* Sidebar Info */}
@@ -356,7 +429,7 @@ const Contact = () => {
               <p className="text-gray-500 mb-1">{LOCATION.address_line1}</p>
               <p className="text-gray-500 mb-6">{LOCATION.address_line2}</p>
               <a
-                href={`https://www.openstreetmap.org/?mlat=${LOCATION.lat}&mlon=${LOCATION.lng}#map=${LOCATION.zoom}/${LOCATION.lat}/${LOCATION.lng}`}
+                href={MAP_URL}
                 target="_blank"
                 rel="noopener noreferrer">
                 <Button variant="outline" size="sm" className="gap-2">

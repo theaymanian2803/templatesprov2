@@ -36,37 +36,6 @@ const UniqueThemesBanner = () => {
             position="top-right"
             className="pointer-events-none hidden w-[160px] opacity-80 sm:block"
           />
-          {/* Curved lime corner shapes */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 400 280"
-            className="unique-ribbon unique-ribbon--top">
-            <defs>
-              <linearGradient id="unique-ribbon-top-grad" x1="0.15" y1="0" x2="0.85" y2="1">
-                <stop offset="0" stopColor="#e9ff8a" />
-                <stop offset="0.45" stopColor="#a0c213" />
-                <stop offset="1" stopColor="#5f7a00" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M196 0H374C338 70 214 118 108 150C58 166 20 202 0 258L0 148C28 124 54 98 88 70C122 42 158 18 196 0Z"
-              fill="url(#unique-ribbon-top-grad)"
-            />
-            <path
-              d="M188 12C154 30 122 54 94 78C66 102 38 128 10 152"
-              fill="none"
-              stroke="#f4ffcf"
-              strokeOpacity="0.55"
-              strokeWidth="2.5"
-            />
-            <path
-              d="M214 10C176 34 142 60 112 86C82 112 48 142 10 176"
-              fill="none"
-              stroke="#ffffff"
-              strokeOpacity="0.3"
-              strokeWidth="9"
-            />
-          </svg>
           {/* Potted plant prop */}
           <svg
             aria-hidden="true"
@@ -103,34 +72,6 @@ const UniqueThemesBanner = () => {
             <path d="M45 166H127L119 206C118 211 114 214 109 214H63C58 214 54 211 53 206Z" fill="url(#unique-pot-grad)" />
             <path d="M103 166H127L119 206C118 211 114 214 109 214H96C102 200 104 182 103 166Z" fill="#d9c7b6" opacity="0.45" />
           </svg>
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 440 190"
-            className="unique-ribbon unique-ribbon--bottom">
-            <defs>
-              <linearGradient id="unique-ribbon-bottom-grad" x1="0" y1="1" x2="1" y2="0">
-                <stop offset="0" stopColor="#d1fe17" />
-                <stop offset="0.5" stopColor="#93bb00" />
-                <stop offset="1" stopColor="#526b05" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M246 190C316 154 376 132 440 124L440 190Z"
-              fill="#f1ffcd"
-              opacity="0.95"
-            />
-            <path
-              d="M16 190C108 120 246 60 440 44L440 108C314 120 212 146 150 190Z"
-              fill="url(#unique-ribbon-bottom-grad)"
-            />
-            <path
-              d="M16 190C108 120 246 60 440 44"
-              fill="none"
-              stroke="#e9ff8a"
-              strokeOpacity="0.6"
-              strokeWidth="2.5"
-            />
-          </svg>
 
           <div className="relative z-10 grid items-center gap-10 px-6 py-10 sm:px-10 lg:grid-cols-[1.06fr_0.94fr] lg:gap-8 lg:px-10 lg:py-12 xl:px-12">
             {/* Left: wall-mounted template screens */}
@@ -139,7 +80,6 @@ const UniqueThemesBanner = () => {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               className="unique-collage relative">
-              <div aria-hidden="true" className="unique-shelf-glow" />
               <div className="unique-collage-grid grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
                 {templates?.slice(0, 6).map((template, i) => (
                   <motion.div

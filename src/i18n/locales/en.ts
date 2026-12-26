@@ -330,6 +330,8 @@ export default {
     alreadyInCart: 'Already in your cart',
     addedToCart: 'Added to cart',
     by: 'by',
+    bestseller: 'Bestseller',
+    adminPanel: 'Admin Panel',
   },
   cart: {
     title: 'Cart',
