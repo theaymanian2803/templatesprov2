@@ -1,7 +1,7 @@
 export default {
   checkout: {
     couponApplied: 'تم تطبيق رمز الخصم!',
-    couponSaved: 'لقد وفّرت ${{amount}}',
+    couponSaved: 'لقد وفّرت {{amount}}',
     couponInvalid: 'رمز الخصم غير صالح',
     orderFailed: 'فشل الطلب',
     freeOrderConfirmed: 'تم تأكيد الطلب المجاني!',
@@ -60,5 +60,7 @@ export default {
     tax: 'الضريبة',
     total: 'الإجمالي',
     termsNote: 'بإتمام هذا الشراء، فإنك توافق على شروط الاستخدام الخاصة بنا',
+    paypalCurrencyNote:
+      'الأسعار المعروضة محوّلة إلى الدرهم المغربي (MAD). يتم الخصم عبر PayPal بالدولار الأمريكي (USD).',
   },
 }

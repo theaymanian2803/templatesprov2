@@ -16,8 +16,7 @@ import { getUserEntitlements } from '../entitlements'
 import { paypalAccessToken, PAYPAL_API } from './paypal'
 import { issueKeysForOrder } from './licenses-issue'
 import { ensureSetupJobForOrder } from '../setup/jobs'
-
-const ALL_ACCESS_PRICE = 300
+import { ALL_ACCESS_PRICE } from '../../lib/pricing'
 
 interface CartItem {
   id: string

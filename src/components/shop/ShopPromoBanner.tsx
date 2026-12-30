@@ -3,9 +3,11 @@ import { BotanicalCorner } from '@/components/botanical/Botanical'
 import { useNavigate } from '@/lib/router'
 import { useCart } from '@/contexts/CartContext'
 import { useTranslation } from 'react-i18next'
+import { ALL_ACCESS_PRICE } from '@/lib/pricing'
+import { formatPrice } from '@/lib/format'
 
 const ShopPromoBanner = () => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { setAllAccess } = useCart()
   const navigate = useNavigate()
 
@@ -31,7 +33,7 @@ const ShopPromoBanner = () => {
             {t('shopPromo.heading')}
           </h3>
           <p className="text-lg md:text-xl font-bold text-white/85 mt-4">
-            {t('shopPromo.priceLine')}<span className="text-[#D1FE17]">{t('shopPromo.priceHighlight')}</span>
+            {t('shopPromo.priceLine')}<span className="text-[#D1FE17]">{t('shopPromo.priceHighlight', { price: formatPrice(ALL_ACCESS_PRICE, { locale: i18n.language }) })}</span>
           </p>
         </div>
         <button

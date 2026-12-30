@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import { ALL_ACCESS_PRICE } from "@/lib/pricing";
 
 export type CartLicense = "regular" | "extended" | "source";
 
@@ -137,7 +138,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const totalItems = isAllAccess ? 1 : items.length;
-  const totalPrice = isAllAccess ? 300 : items.reduce((sum, item) => sum + cartItemTotal(item), 0);
+  const totalPrice = isAllAccess ? ALL_ACCESS_PRICE : items.reduce((sum, item) => sum + cartItemTotal(item), 0);
 
   return (
     <CartContext.Provider

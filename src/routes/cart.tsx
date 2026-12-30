@@ -6,10 +6,12 @@ import { Button } from "@/components/ui/button";
 import { Trash2, ShoppingBag, ArrowRight } from '@/components/ui/icons';
 import { Link } from "@/lib/router";
 import { useTranslation } from "react-i18next";
+import { formatPrice } from "@/lib/format";
 
 const Cart = () => {
   const { items, removeFromCart, updateLicense, totalPrice, clearCart } = useCart();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const fmt = (amount: number) => formatPrice(amount, { locale: i18n.language });
 
   return (
     <main className="min-h-screen bg-white">
@@ -76,13 +78,13 @@ const Cart = () => {
                             }
                             className="h-3.5 w-3.5 accent-[#93BB00]"
                           />
-                          {t('cart.includeSource', { price: item.sourcePrice })}
+                          {t('cart.includeSource', { price: fmt(Number(item.sourcePrice ?? 0)) })}
                         </label>
                       )}
                     </div>
                     <div className="text-right flex flex-col items-end gap-3">
                       <div className="font-bold text-xl text-gray-900">
-                        ${cartItemTotal(item).toFixed(2).replace(/\.00$/, '')}
+                        {fmt(cartItemTotal(item))}
                       </div>
                       <button
                         onClick={() => removeFromCart(item.id)}
@@ -111,15 +113,15 @@ const Cart = () => {
                   <div className="space-y-3 mb-6">
                     <div className="flex justify-between text-sm">
                       <span className="text-gray-500">{t('cart.subtotal', { count: items.length })}</span>
-                      <span className="text-gray-900">${totalPrice}</span>
+                      <span className="text-gray-900">{fmt(totalPrice)}</span>
                     </div>
                     <div className="flex justify-between text-sm">
                       <span className="text-gray-500">{t('cart.discount')}</span>
-                      <span className="text-[#3F6212]">-$0</span>
+                      <span className="text-[#3F6212]">-{fmt(0)}</span>
                     </div>
                     <div className="border-t border-gray-200 pt-3 flex justify-between">
                       <span className="font-bold text-gray-900">{t('cart.total')}</span>
-                      <span className="font-extrabold text-2xl text-[#3F6212]">${totalPrice}</span>
+                      <span className="font-extrabold text-2xl text-[#3F6212]">{fmt(totalPrice)}</span>
                     </div>
                   </div>
 

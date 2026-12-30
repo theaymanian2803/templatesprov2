@@ -189,7 +189,7 @@ export default {
   shopPromo: {
     heading: 'احصل على تنزيلات غير محدودة لجميع أنواع المواقع — SaaS والتجارة الإلكترونية والمدوّنات والمزيد.',
     priceLine: 'كل القوالب. سعر واحد. ',
-    priceHighlight: '300$ أمريكي — ابنِ أي شيء.',
+    priceHighlight: '{{price}} — ابنِ أي شيء.',
     cta: 'احصل على كل القوالب',
   },
   pricingExtra: {
@@ -208,7 +208,7 @@ export default {
     allAccessTitle: 'بطاقة الوصول الشامل',
     allAccessDesc: 'دفعة واحدة، كل القوالب',
     oneTime: 'دفعة لمرة واحدة',
-    allAccessCta: 'احصل على البطاقة – ${{price}}',
+    allAccessCta: 'احصل على البطاقة – {{price}}',
     aaFeature1: 'الوصول إلى كل القوالب',
     aaFeature2: 'جميع القوالب المستقبلية مشمولة',
     aaFeature3: 'ترخيص عادي للجميع',

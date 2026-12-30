@@ -208,7 +208,7 @@ export const LandingPageAdmin = () => {
             <LayoutDashboard className="w-5 h-5" /> Landing Page Sections
           </h2>
           <p className="text-sm text-muted-foreground mt-1">
-            Reorder, show/hide, edit the hero, and add custom banners or a logos strip.
+            Reorder, show/hide, edit, or delete any section — including built-in ones — and add custom banners or a logos strip.
           </p>
         </div>
 
@@ -334,11 +334,9 @@ export const LandingPageAdmin = () => {
                         <Pencil className="h-3.5 w-3.5" />
                       </Button>
                     )}
-                    {!builtIn && (
-                      <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive" onClick={() => setDeleteSection(section)} aria-label="Delete section">
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </Button>
-                    )}
+                    <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive" onClick={() => setDeleteSection(section)} aria-label={`Delete ${section.title || landingSectionLabel(section.section_key)}`}>
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </Button>
                   </div>
                 </div>
 
@@ -477,7 +475,7 @@ export const LandingPageAdmin = () => {
           <AlertDialogHeader>
             <AlertDialogTitle>Delete section</AlertDialogTitle>
             <AlertDialogDescription>
-              Delete &ldquo;{deleteSection?.title}&rdquo; from the landing page? This cannot be undone.
+              Delete &ldquo;{deleteSection?.title || (deleteSection ? landingSectionLabel(deleteSection.section_key) : '')}&rdquo; from the landing page? This cannot be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

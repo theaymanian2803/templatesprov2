@@ -19,7 +19,7 @@ const useCatalogPriceRange = () => {
 const PricingSection = () => {
   const { setAllAccess } = useCart();
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { data: priceRange } = useCatalogPriceRange();
 
   const indFeatures = [t('pricingExtra.indFeature1'), t('pricingExtra.indFeature2'), t('pricingExtra.indFeature3'), t('pricingExtra.indFeature4'), t('pricingExtra.indFeature5')];
@@ -84,7 +84,7 @@ const PricingSection = () => {
                   {t('pricing.andUp')}
                 </span>
               </div>
-              <p className="mt-2 text-sm text-[#5F6657]">{t('pricing.upTo', { max: formatPrice(maxPrice) })}</p>
+              <p className="mt-2 text-sm text-[#5F6657]">{t('pricing.upTo', { max: formatPrice(maxPrice, { locale: i18n.language }) })}</p>
             </div>
 
             <div className="mb-6 h-px bg-gradient-to-r from-[#E1E8D5] via-[#E1E8D5] to-transparent" />
@@ -132,7 +132,7 @@ const PricingSection = () => {
             <div className="relative mb-6">
               <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                 <span className="font-slab text-5xl font-bold leading-none tracking-tight text-[#10140C]">
-                  {formatPrice(aaPrice)}
+                  {formatPrice(aaPrice, { locale: i18n.language })}
                 </span>
                 <span className="text-sm text-[#5F6657]">{t('pricingExtra.oneTime')}</span>
               </div>
@@ -156,7 +156,7 @@ const PricingSection = () => {
               onClick={handleBuyAllAccess}
               className="btn-brand group relative mt-auto inline-flex min-h-[3.25rem] w-full items-center justify-center gap-2.5 overflow-hidden rounded-2xl px-5 py-3.5 text-sm font-semibold hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7FA600]/60 focus-visible:ring-offset-2 sm:text-base"
             >
-              <span className="relative">{t('pricingExtra.allAccessCta', { price: aaPrice })}</span>
+              <span className="relative">{t('pricingExtra.allAccessCta', { price: formatPrice(aaPrice, { locale: i18n.language }) })}</span>
               <span className="relative flex h-7 w-7 items-center justify-center rounded-full bg-[#0f140b]/10 transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5">
                 <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
               </span>

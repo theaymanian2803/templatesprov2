@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Edit, Trash2, Star, ExternalLink } from '@/components/ui/icons';
+import { toolingPreviewUrl } from '@/lib/tooling';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -60,15 +61,26 @@ export const TemplateList = ({ templates, onEdit, onDelete, isDeleting }: Templa
               <TableCell>
                 <div className="font-medium">{template.title}</div>
                 {template.demo_url && (
-                  <a
-                    href={template.demo_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs text-muted-foreground hover:text-primary inline-flex items-center gap-1"
-                  >
-                    <ExternalLink className="w-3 h-3" />
-                    Demo
-                  </a>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <a
+                      href={template.demo_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs text-muted-foreground hover:text-primary inline-flex items-center gap-1"
+                    >
+                      <ExternalLink className="w-3 h-3" />
+                      Demo
+                    </a>
+                    <a
+                      href={toolingPreviewUrl(template.demo_url)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs text-primary hover:underline inline-flex items-center gap-1"
+                      title="Inspect this template demo in Tooling (read-only preview; connect source for editing)"
+                    >
+                      Open in Tooling
+                    </a>
+                  </div>
                 )}
               </TableCell>
               <TableCell>

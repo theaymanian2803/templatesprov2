@@ -8,6 +8,7 @@ import {
   type ChatRequest,
   type SiteKnowledge,
 } from '@/lib/chat'
+import { ALL_ACCESS_PRICE } from '@/lib/pricing'
 
 const ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions'
 const DEFAULT_MODEL = 'deepseek/deepseek-v3.2'
@@ -97,7 +98,7 @@ async function loadKnowledge(input: ChatRequest): Promise<SiteKnowledge> {
   return {
     catalog,
     ...(currentTemplate ? { currentTemplate } : {}),
-    allAccessPrice: 300,
+    allAccessPrice: ALL_ACCESS_PRICE,
     hostingPrice: Number.isFinite(proPrice) ? proPrice : 0,
     supportEmail: process.env.SUPPORT_EMAIL || 'uncacademycode@gmail.com',
     whatsapp: process.env.WHATSAPP_SUPPORT_NUMBER || '212694784176',

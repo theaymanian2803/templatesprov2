@@ -20,9 +20,11 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from '@/lib/router'
 import { useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
+import { formatPrice } from '@/lib/format'
 
 const Downloads = () => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const fmt = (amount: number) => formatPrice(amount, { locale: i18n.language })
   const { user, loading: authLoading } = useAuth()
   const navigate = useNavigate()
   const queryClient = useQueryClient()
@@ -190,7 +192,7 @@ const Downloads = () => {
                             <>
                               <span>{new Date(item.purchased_at).toLocaleDateString()}</span>
                               <span>·</span>
-                              <span>${Number(item.price).toFixed(2)}</span>
+                              <span>{fmt(Number(item.price))}</span>
                             </>
                           )}
                         </div>
@@ -236,7 +238,7 @@ const Downloads = () => {
                           ) : item.source_price > 0 ? (
                             <Link to={`/template/${item.template_id}`}>
                               <Button size="sm" variant="outline" className="gap-1">
-                                {t('downloads.addSource', { price: item.source_price })}
+                                {t('downloads.addSource', { price: fmt(Number(item.source_price)) })}
                               </Button>
                             </Link>
                           ) : null}

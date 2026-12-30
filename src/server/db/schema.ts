@@ -75,7 +75,7 @@ export const all_access_passes = sqliteTable('all_access_passes', {
   id: text('id').primaryKey().$defaultFn(() => crypto.randomUUID()),
   user_id: text('user_id').notNull(),
   order_id: text('order_id').references(() => orders.id),
-  price: real('price').notNull().default(300),
+  price: real('price').notNull().default(699),
   created_at: integer('created_at', { mode: 'timestamp' }).notNull().$defaultFn(() => new Date()),
 })
 

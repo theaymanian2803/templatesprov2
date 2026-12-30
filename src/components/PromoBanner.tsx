@@ -3,9 +3,11 @@ import { BotanicalCorner } from '@/components/botanical/Botanical'
 import { useNavigate } from '@/lib/router'
 import { useTranslation } from 'react-i18next'
 import { useCart } from '@/contexts/CartContext'
+import { ALL_ACCESS_PRICE } from '@/lib/pricing'
+import { formatPrice } from '@/lib/format'
 
 const PromoBanner = () => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { setAllAccess } = useCart()
   const navigate = useNavigate()
   const inclusions = [
@@ -123,7 +125,7 @@ const PromoBanner = () => {
                   </div>
                   <div className="mt-6 flex items-end gap-2">
                     <span className="font-slab text-5xl font-bold leading-none tracking-tight text-[#10140C] sm:text-[3.4rem]">
-                      $300
+                      {formatPrice(ALL_ACCESS_PRICE, { locale: i18n.language })}
                     </span>
                   </div>
                   <p className="mt-2 text-sm text-[#5F6657]">{t('promo.oneTime')}</p>

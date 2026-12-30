@@ -3,7 +3,7 @@ import { buildSystemPrompt, parseChatRequest, MAX_TURNS, MAX_TURN_CHARS } from '
 
 const knowledge = {
   catalog: '- PetPaw — E-commerce — $98.99 — demo: yes',
-  allAccessPrice: 300,
+  allAccessPrice: 699,
   hostingPrice: 0,
   supportEmail: 'uncacademycode@gmail.com',
   whatsapp: '212694784176',
@@ -79,7 +79,7 @@ describe('buildSystemPrompt', () => {
   })
 
   it('prices the All-Access Pass from the knowledge passed in', () => {
-    expect(prompt).toContain('$300 one-time')
+    expect(prompt).toContain('$699 one-time')
   })
 
   it('adds the current template details when the visitor is on a template page', () => {

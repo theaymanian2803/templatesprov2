@@ -55,19 +55,21 @@ const Index = () => {
   const { data: sections } = useLandingSections()
 
   const body = useMemo(() => {
-    const visible = (sections ?? [])
+    // Fallback: default order only until the sections query resolves. Once it
+    // has, an empty/fully hidden list must stay empty instead of re-showing.
+    if (!sections) {
+      return LANDING_SECTION_KEYS.map((key) =>
+        key === 'hero' ? <HeroSection key={key} /> : (() => {
+          const BuiltIn = BUILT_IN[key]
+          return BuiltIn ? <BuiltIn key={key} /> : null
+        })(),
+      )
+    }
+
+    return sections
       .filter((section) => section.visible)
       .sort((a, b) => a.sort_order - b.sort_order)
-
-    if (visible.length > 0) return visible.map(renderSection)
-
-    // Fallback: default order until the sections have loaded.
-    return LANDING_SECTION_KEYS.map((key) =>
-      key === 'hero' ? <HeroSection key={key} /> : (() => {
-        const BuiltIn = BUILT_IN[key]
-        return BuiltIn ? <BuiltIn key={key} /> : null
-      })(),
-    )
+      .map(renderSection)
   }, [sections])
 
   return (

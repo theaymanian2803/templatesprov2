@@ -29,6 +29,7 @@ import {
   MessageCircle,
 } from '@/components/ui/icons';
 import { useTranslation } from "react-i18next";
+import { formatPrice } from "@/lib/format";
 
 declare global {
   interface Window {
@@ -40,7 +41,8 @@ const ProHostingCheckout = () => {
   const { user, loading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const fmt = (amount: number) => formatPrice(amount, { locale: i18n.language });
 
   const [isLoading, setIsLoading] = useState(false);
   const [paypalLoaded, setPaypalLoaded] = useState(false);
@@ -325,7 +327,7 @@ const ProHostingCheckout = () => {
                     </p>
                   </div>
                   <span className="font-semibold text-foreground">
-                    {price === null ? '…' : isFree ? t('hosting.free') : `$${price}`}
+                    {price === null ? '…' : isFree ? t('hosting.free') : fmt(price)}
                   </span>
                 </div>
 
@@ -345,16 +347,16 @@ const ProHostingCheckout = () => {
                 <div className="space-y-2">
                   <div className="flex justify-between text-sm">
                     <span className="text-muted-foreground">{t('proHosting.subtotal')}</span>
-                    <span className="text-foreground">${price}</span>
+                    <span className="text-foreground">{price === null ? '…' : fmt(price)}</span>
                   </div>
                   <div className="flex justify-between text-sm">
                     <span className="text-muted-foreground">{t('proHosting.tax')}</span>
-                    <span className="text-foreground">$0.00</span>
+                    <span className="text-foreground">{fmt(0)}</span>
                   </div>
                   <Separator />
                   <div className="flex justify-between font-semibold text-lg pt-2">
                     <span className="text-foreground">{t('proHosting.total')}</span>
-                    <span className="text-foreground">${price}</span>
+                    <span className="text-foreground">{price === null ? '…' : fmt(price)}</span>
                   </div>
                 </div>
               </div>

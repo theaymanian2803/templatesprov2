@@ -1,8 +1,9 @@
 import { useQuery } from "@tanstack/react-query"
 import { useAuth } from "@/contexts/AuthContext"
 import { hasAllAccessPass } from "@/server/functions/orders"
+import { ALL_ACCESS_PRICE } from "@/lib/pricing"
 
-export const ALL_ACCESS_PRICE = 300
+export { ALL_ACCESS_PRICE }
 
 export const useAllAccessPass = () => {
   const { user } = useAuth()

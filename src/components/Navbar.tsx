@@ -11,6 +11,7 @@ import { useAuth } from '@/contexts/AuthContext'
 import { useCart } from '@/contexts/CartContext'
 import { useFavorites } from '@/contexts/FavoritesContext'
 import { useAllAccessPass, ALL_ACCESS_PRICE } from '@/hooks/useAllAccessPass'
+import { formatPrice } from '@/lib/format'
 import { useAdminRole } from '@/hooks/useAdminRole'
 import { useUnreadNotificationCount } from '@/hooks/useNotifications'
 import {
@@ -141,8 +142,9 @@ const Navbar = () => {
   const { data: isAdmin } = useAdminRole()
   const { data: unreadNotifications } = useUnreadNotificationCount(!!user)
   const navigate = useNavigate()
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { data: categories } = useCategories()
+  const passPrice = formatPrice(ALL_ACCESS_PRICE, { locale: i18n.language })
 
   useEffect(() => {
     const onScroll = () => setOpenMegaMenu(null)
@@ -535,9 +537,9 @@ const Navbar = () => {
                   className="btn-brand mx-0 mt-3 cursor-pointer rounded-2xl p-4 text-left">
                   <p className="flex items-center gap-1.5 font-slab text-sm font-bold">
                     <Crown className="h-4 w-4" />
-                    {t('nav.allAccessPass')} — ${ALL_ACCESS_PRICE}
+                    {t('nav.allAccessPass')} — {passPrice}
                   </p>
-                  <p className="mt-1 text-xs text-[#0f140b]/70">{t('nav.unlimitedDownloads300')}</p>
+                  <p className="mt-1 text-xs text-[#0f140b]/70">{t('nav.unlimitedDownloads300', { price: passPrice })}</p>
                   <span className="mt-2 inline-flex items-center gap-1 rounded-lg bg-[#0f140b] px-3 py-1.5 text-xs font-bold text-[#D1FE17]">
                     {allAccessPass ? t('nav.viewDownloads') : t('nav.getPass')}
                     <ArrowRight className="h-3 w-3 rtl:rotate-180" />
@@ -658,7 +660,7 @@ const Navbar = () => {
                       <Crown className="h-4 w-4" />
                       {t('nav.allAccessPass')}
                     </p>
-                    <p className="mt-1 text-xs text-[#0f140b]/70">{t('nav.unlimitedDownloads300')}</p>
+                    <p className="mt-1 text-xs text-[#0f140b]/70">{t('nav.unlimitedDownloads300', { price: passPrice })}</p>
                     <p className="mt-2 inline-flex items-center gap-1 rounded-lg bg-[#0f140b] px-3 py-1.5 text-xs font-bold text-[#D1FE17] transition-colors group-hover:bg-[#1c2614]">
                       {allAccessPass ? t('nav.viewDownloads') : t('nav.getPass')}
                       <ArrowRight className="h-3 w-3 rtl:rotate-180" />

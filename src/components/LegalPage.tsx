@@ -1,11 +1,16 @@
 import { useTranslation } from 'react-i18next'
+import { ALL_ACCESS_PRICE } from '@/lib/pricing'
+import { formatPrice } from '@/lib/format'
 
 type Section = { heading: string; body?: string; intro?: string; items?: string[] }
 type PageKey = 'terms' | 'privacy' | 'cookies' | 'license' | 'refunds'
 
 const LegalPage = ({ pageKey }: { pageKey: PageKey }) => {
-  const { t } = useTranslation()
-  const sections = t(`legal.${pageKey}.sections`, { returnObjects: true }) as unknown as Section[]
+  const { t, i18n } = useTranslation()
+  const sections = t(`legal.${pageKey}.sections`, {
+    returnObjects: true,
+    price: formatPrice(ALL_ACCESS_PRICE, { locale: i18n.language }),
+  }) as unknown as Section[]
 
   return (
     <>

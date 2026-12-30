@@ -132,7 +132,7 @@ export default {
     download: 'Download',
     downloadPackage: 'Template files',
     downloadSource: 'Source code',
-    addSource: 'Add source code — ${{price}}',
+    addSource: 'Add source code — {{price}}',
     licenseTemplate: 'Template files',
     licenseExtended: 'Template + source',
     host: 'Host',
@@ -491,7 +491,7 @@ export default {
       sections: [
         { heading: 'Standard license', intro: 'The standard license covers up to three end products: three live websites, each on its own domain, for yourself or your clients. Local development never uses a slot. You may modify the code freely and you may run a commercial store or a SaaS product on top of it. Reselling or redistributing the template source is not allowed.', items: ['Up to three projects on three domains', 'For yourself or your clients', 'Unlimited modification and customization', 'Commercial use, stores and SaaS products allowed', 'No resale, sublicensing or redistribution of the source', 'Bug fixes for 12 months'] },
         { heading: 'Extended license', intro: 'The extended license covers unlimited end products: any number of live websites and client projects, including paid client work. The source itself still may not be resold or redistributed as a template.', items: ['Unlimited projects and domains', 'Unlimited paid client work', 'Unlimited modification and customization', 'Deliver finished sites to clients', 'No resale or redistribution of the source', 'Bug fixes for 12 months'] },
-        { heading: 'All-Access Pass', intro: 'The All-Access Pass is a one-time $300 purchase that grants one standard license for every template in the catalog, including future templates. Each template still covers up to three sites.', items: ['Every current template included', 'Future templates included at no extra cost', 'A standard license per template', 'Up to three sites per template', 'Priority support'] },
+        { heading: 'All-Access Pass', intro: 'The All-Access Pass is a one-time {{price}} purchase that grants one standard license for every template in the catalog, including future templates. Each template still covers up to three sites.', items: ['Every current template included', 'Future templates included at no extra cost', 'A standard license per template', 'Up to three sites per template', 'Priority support'] },
         { heading: 'What you cannot do', items: ['Resell, redistribute or sublicense the template source files', 'Publish the source as a template, theme, starter kit or boilerplate', 'Claim authorship of the original template', 'Remove copyright notices from the source files'] },
         { heading: 'Questions?', body: 'If you need clarification about licensing, contact us at uncacademycode@gmail.com. In case of any discrepancy between translations, the English version prevails.' },
       ],

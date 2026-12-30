@@ -1,7 +1,7 @@
 export default {
   checkout: {
     couponApplied: 'Code promo appliqué !',
-    couponSaved: 'Vous avez économisé ${{amount}}',
+    couponSaved: 'Vous avez économisé {{amount}}',
     couponInvalid: 'Code promo invalide',
     orderFailed: 'Échec de la commande',
     freeOrderConfirmed: 'Commande gratuite confirmée !',
@@ -67,5 +67,7 @@ export default {
     tax: 'Taxe',
     total: 'Total',
     termsNote: 'En effectuant cet achat, vous acceptez nos conditions d\'utilisation',
+    paypalCurrencyNote:
+      'Les prix affichés sont convertis en dirham marocain (MAD). PayPal débite en dollars américains (USD).',
   },
 }

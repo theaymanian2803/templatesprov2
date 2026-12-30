@@ -64,7 +64,7 @@ const HighlightText = ({ text, query }: { text: string; query?: string }) => {
 }
 
 const ShopProductCard = ({ template, query, cardView }: ShopProductCardProps) => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { addToCart, isInCart } = useCart()
   const { isFavorite, toggleFavorite } = useFavorites()
   const navigate = useNavigate()
@@ -137,7 +137,7 @@ const ShopProductCard = ({ template, query, cardView }: ShopProductCardProps) =>
             <p className="text-xs text-gray-500 mb-2">{t('shopCard.byAuthor', { author })}</p>
             <div className="flex items-center gap-1.5 mb-3">
               <span className={`font-bold text-sm ${isFree ? 'text-emerald-600' : 'text-gray-900'}`}>
-                {isFree ? t('shopCard.free', { defaultValue: 'Free' }) : formatPrice(template.price)}
+                {isFree ? t('shopCard.free', { defaultValue: 'Free' }) : formatPrice(template.price, { locale: i18n.language })}
               </span>
               <div className="flex items-center gap-0.5">
                 {Array.from({ length: 5 }).map((_, s) => (
@@ -231,7 +231,7 @@ const ShopProductCard = ({ template, query, cardView }: ShopProductCardProps) =>
 
         <div className="text-right mb-3">
           <div className={`text-2xl font-bold ${isFree ? 'text-emerald-600' : 'text-gray-900'}`}>
-            {isFree ? t('shopCard.free', { defaultValue: 'Free' }) : formatPrice(template.price)}
+            {isFree ? t('shopCard.free', { defaultValue: 'Free' }) : formatPrice(template.price, { locale: i18n.language })}
           </div>
           <div className="text-xs text-gray-500 mt-1 flex items-center justify-end gap-1">
             {t('shopCard.salesStats', { count: displaySales, formatted: formatSales(displaySales), reviews: getDisplayReviewCount(template.id, template.review_count) })}

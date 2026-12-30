@@ -1,7 +1,7 @@
 export default {
   checkout: {
     couponApplied: 'Coupon applied!',
-    couponSaved: 'You saved ${{amount}}',
+    couponSaved: 'You saved {{amount}}',
     couponInvalid: 'Invalid coupon code',
     orderFailed: 'Order failed',
     freeOrderConfirmed: 'Free order confirmed!',
@@ -67,5 +67,7 @@ export default {
     tax: 'Tax',
     total: 'Total',
     termsNote: 'By completing this purchase, you agree to our terms of service',
+    paypalCurrencyNote:
+      'Displayed prices are converted to Moroccan dirham (MAD). PayPal charges in US dollars (USD).',
   },
 }

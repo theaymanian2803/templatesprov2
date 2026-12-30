@@ -40,8 +40,9 @@ const PurchasePanel = ({
   onDownload,
   onAddSource,
 }: PurchasePanelProps) => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const [includeSource, setIncludeSource] = useState(false)
+  const format = (value: number) => formatPrice(value, { locale: i18n.language })
   const basePrice = Number(price)
   const addonPrice = Number(sourcePrice || 0)
   const totalWithSource = basePrice + addonPrice
@@ -54,7 +55,7 @@ const PurchasePanel = ({
       label: t('preview.specSource'),
       value: ownedSource
         ? t('preview.specSourceOwned')
-        : t('preview.specSourceValue', { price: addonPrice }),
+        : t('preview.specSourceValue', { price: format(addonPrice) }),
     },
   ]
 
@@ -62,7 +63,7 @@ const PurchasePanel = ({
     <div className="rounded-xl border border-border/60 bg-card p-5 shadow-sm">
       <div className="flex items-end justify-between gap-3">
         <span className="text-3xl font-bold leading-none text-foreground">
-          {action === 'free' ? t('preview.free', { defaultValue: 'Free' }) : formatPrice(shownPrice)}
+          {action === 'free' ? t('preview.free', { defaultValue: 'Free' }) : format(shownPrice)}
         </span>
         {action !== 'free' && (
           <span className="pb-0.5 text-xs text-muted-foreground">{t('preview.oneTime')}</span>
@@ -80,7 +81,7 @@ const PurchasePanel = ({
           <span className="flex-1">
             <span className="font-medium text-foreground">{t('preview.includeSource')}</span>
             <span className="ms-1 text-muted-foreground">
-              (+{formatPrice(addonPrice)})
+              (+{format(addonPrice)})
             </span>
             <span className="block text-xs text-muted-foreground">
               {t('preview.includeSourceHint')}
@@ -125,7 +126,7 @@ const PurchasePanel = ({
                 className="w-full gap-2"
               >
                 <ShoppingBag className="h-4 w-4" aria-hidden="true" />
-                {t('preview.addSource', { price: addonPrice })}
+                {t('preview.addSource', { price: format(addonPrice) })}
               </Button>
             ) : null}
           </div>
@@ -137,7 +138,7 @@ const PurchasePanel = ({
             <ShoppingBag className="h-4 w-4" aria-hidden="true" />
             {action === 'free'
               ? t('preview.getForFree')
-              : t('preview.buyFor', { price: shownPrice })}
+              : t('preview.buyFor', { price: format(shownPrice) })}
           </Button>
         )}
       </div>

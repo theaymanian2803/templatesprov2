@@ -1,22 +1,51 @@
 import { createServerFn } from '@tanstack/react-start'
 import { db } from '../db/client'
-import { landing_sections } from '../db/schema'
+import { landing_sections, site_settings } from '../db/schema'
 import { eq, asc } from 'drizzle-orm'
 import { requireAdmin } from '../admin'
 import { LANDING_SECTIONS } from '../../lib/landingSections'
 import { z } from 'zod'
 
+const DELETED_SECTIONS_KEY = 'landing_deleted_sections'
+
+async function getDeletedLandingKeys(): Promise<string[]> {
+  const [row] = await db
+    .select()
+    .from(site_settings)
+    .where(eq(site_settings.key, DELETED_SECTIONS_KEY))
+    .limit(1)
+  const value = row?.value as { keys?: unknown } | undefined
+  return Array.isArray(value?.keys)
+    ? value.keys.filter((key): key is string => typeof key === 'string')
+    : []
+}
+
+async function rememberDeletedLandingKey(key: string) {
+  const keys = await getDeletedLandingKeys()
+  if (keys.includes(key)) return
+  const value = { keys: [...keys, key] }
+  await db
+    .insert(site_settings)
+    .values({ key: DELETED_SECTIONS_KEY, value, updated_at: new Date() })
+    .onConflictDoUpdate({
+      target: site_settings.key,
+      set: { value, updated_at: new Date() },
+    })
+}
+
 /**
- * Returns every landing section, inserting any registered sections that are
- * missing so the admin always has a complete, ordered list to manage. Safe to
- * call publicly (it only ever adds the fixed set of registered sections).
+ * Returns every landing section, seeding registered sections that have never
+ * existed before. Sections the admin deleted (including built-ins) are
+ * remembered in site_settings so they are never resurrected on the next read.
+ * Safe to call publicly (it only ever adds the fixed set of registered sections).
  */
 export const listLandingSections = createServerFn({ method: 'GET' }).handler(async () => {
+  const deleted = new Set(await getDeletedLandingKeys())
   const existing = await db
     .select({ section_key: landing_sections.section_key })
     .from(landing_sections)
   const have = new Set(existing.map((e) => e.section_key))
-  const missing = LANDING_SECTIONS.filter((s) => !have.has(s.key))
+  const missing = LANDING_SECTIONS.filter((s) => !have.has(s.key) && !deleted.has(s.key))
   if (missing.length) {
     await db
       .insert(landing_sections)
@@ -35,7 +64,7 @@ export const listLandingSections = createServerFn({ method: 'GET' }).handler(asy
     .select()
     .from(landing_sections)
     .orderBy(asc(landing_sections.sort_order))
-  return rows as any
+  return rows.filter((row) => !deleted.has(row.section_key)) as any
 })
 
 const updateSectionSchema = z.object({
@@ -99,10 +128,9 @@ export const adminDeleteLandingSection = createServerFn({ method: 'POST' })
       .where(eq(landing_sections.id, data.id))
       .limit(1)
     if (!row) throw new Error('Section not found')
-    // Built-in sections are re-seeded on read, so deleting them would just
-    // resurrect them. Only custom sections can be deleted.
     if (LANDING_SECTIONS.some((s) => s.key === row.section_key)) {
-      throw new Error('Built-in sections cannot be deleted — hide them instead')
+      // Remember built-in deletions so listLandingSections never re-seeds them.
+      await rememberDeletedLandingKey(row.section_key)
     }
     await db.delete(landing_sections).where(eq(landing_sections.id, data.id))
     return { success: true }

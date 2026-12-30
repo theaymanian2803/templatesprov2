@@ -189,7 +189,7 @@ export default {
   shopPromo: {
     heading: 'Get unlimited downloads for all kinds of websites — SaaS, eCommerce, Blog & more.',
     priceLine: 'All templates. One price. ',
-    priceHighlight: '$300 USD — Build anything.',
+    priceHighlight: '{{price}} — Build anything.',
     cta: 'Get all templates',
   },
   pricingExtra: {
@@ -208,7 +208,7 @@ export default {
     allAccessTitle: 'All-Access Pass',
     allAccessDesc: 'One payment, every template',
     oneTime: 'one-time payment',
-    allAccessCta: 'Get the Pass – ${{price}}',
+    allAccessCta: 'Get the Pass – {{price}}',
     aaFeature1: 'Access to ALL templates',
     aaFeature2: 'All future templates included',
     aaFeature3: 'Standard license for all',

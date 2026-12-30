@@ -73,7 +73,7 @@ const ThemeCard = ({ template, index = 0 }: { template: Template; index?: number
   const [imgOk, setImgOk] = useState(true)
   const { addToCart, isInCart } = useCart()
   const navigate = useNavigate()
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
 
   const handleReadMore = (e: React.MouseEvent) => {
     e.preventDefault()
@@ -206,7 +206,7 @@ const ThemeCard = ({ template, index = 0 }: { template: Template; index?: number
                 isFree ? 'text-[14px] sm:text-[17px]' : 'text-[17px] sm:text-[21px]'
               }`}
             >
-              {isFree ? t('card.free') : formatPrice(template.price)}
+              {isFree ? t('card.free') : formatPrice(template.price, { locale: i18n.language })}
             </span>
           </div>
           <p className="mt-1.5 truncate text-[11px] font-medium text-[#626A5B] sm:mt-2 sm:text-[13px]">

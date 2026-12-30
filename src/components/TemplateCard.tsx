@@ -59,7 +59,7 @@ const TemplateCard = ({
 }: TemplateCardProps) => {
   const { addToCart, isInCart } = useCart()
   const navigate = useNavigate()
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const isFree = Number(price) <= 0
   const displaySales = getDisplaySales(id, sales)
   const displayReviewCount = getDisplayReviewCount(id, reviewCount)
@@ -177,7 +177,7 @@ const TemplateCard = ({
               <span>{t('card.sales', { count: displaySales })}</span>
             </div>
             <div className={`font-extrabold text-lg tracking-tight ${isFree ? 'text-emerald-600' : 'text-foreground'}`}>
-              {isFree ? t('card.free', { defaultValue: 'Free' }) : formatPrice(price)}
+              {isFree ? t('card.free', { defaultValue: 'Free' }) : formatPrice(price, { locale: i18n.language })}
             </div>
           </div>
 

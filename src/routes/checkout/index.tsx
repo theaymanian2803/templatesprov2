@@ -25,6 +25,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from '@/lib/router'
 import { useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
+import { formatPrice } from '@/lib/format'
 
 declare global {
   interface Window {
@@ -38,7 +39,8 @@ const Checkout = () => {
   const navigate = useNavigate()
   const { toast } = useToast()
   const queryClient = useQueryClient()
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const fmt = (amount: number) => formatPrice(amount, { locale: i18n.language })
 
   const [isLoading, setIsLoading] = useState(false)
   const [paypalLoaded, setPaypalLoaded] = useState(false)
@@ -62,7 +64,7 @@ const Checkout = () => {
       setAppliedCoupon({ code: result.coupon.code, discount: result.discount })
       toast({
         title: t('checkout.couponApplied'),
-        description: t('checkout.couponSaved', { amount: result.discount }),
+        description: t('checkout.couponSaved', { amount: fmt(result.discount) }),
       })
     } catch (error: any) {
       toast({
@@ -454,7 +456,7 @@ const Checkout = () => {
                         <h3 className="font-medium text-gray-900 text-sm">{t('checkout.allAccessPass')}</h3>
                         <p className="text-xs text-gray-500">{t('checkout.allAccessDesc')}</p>
                       </div>
-                      <span className="font-bold text-gray-900">${totalPrice}</span>
+                      <span className="font-bold text-gray-900">{fmt(totalPrice)}</span>
                     </div>
                   ) : (
                     items.map((item) => (
@@ -476,7 +478,7 @@ const Checkout = () => {
                             {t(cartItemLicenseLabelKey(item.license))}
                           </p>
                         </div>
-                        <span className="font-bold text-gray-900">${cartItemTotal(item).toFixed(2)}</span>
+                        <span className="font-bold text-gray-900">{fmt(cartItemTotal(item))}</span>
                       </div>
                     ))
                   )}
@@ -494,7 +496,7 @@ const Checkout = () => {
                         <span className="font-mono text-sm font-medium text-gray-900">
                           {appliedCoupon.code}
                         </span>
-                        <span className="text-sm text-[#3F6212]">-${appliedCoupon.discount}</span>
+                        <span className="text-sm text-[#3F6212]">-{fmt(appliedCoupon.discount)}</span>
                       </div>
                       <Button
                         variant="ghost"
@@ -532,17 +534,17 @@ const Checkout = () => {
                 <div className="space-y-2">
                   <div className="flex justify-between text-sm">
                     <span className="text-gray-500">{t('checkout.subtotal')}</span>
-                    <span className="text-gray-900">${totalPrice}</span>
+                    <span className="text-gray-900">{fmt(totalPrice)}</span>
                   </div>
                   {appliedCoupon && (
                     <div className="flex justify-between text-sm">
                       <span className="text-[#3F6212]">{t('checkout.discount')}</span>
-                      <span className="text-[#3F6212]">-${appliedCoupon.discount}</span>
+                      <span className="text-[#3F6212]">-{fmt(appliedCoupon.discount)}</span>
                     </div>
                   )}
                   <div className="flex justify-between text-sm">
                     <span className="text-gray-500">{t('checkout.tax')}</span>
-                    <span className="text-gray-900">$0.00</span>
+                    <span className="text-gray-900">{fmt(0)}</span>
                   </div>
                 </div>
 
@@ -550,8 +552,14 @@ const Checkout = () => {
 
                 <div className="flex justify-between">
                   <span className="font-bold text-gray-900">{t('checkout.total')}</span>
-                  <span className="font-extrabold text-2xl text-[#3F6212]">${finalTotal}</span>
+                  <span className="font-extrabold text-2xl text-[#3F6212]">{fmt(finalTotal)}</span>
                 </div>
+
+                {i18n.language.startsWith('ar') && (
+                  <p className="text-xs text-gray-500 text-center mt-4">
+                    {t('checkout.paypalCurrencyNote')}
+                  </p>
+                )}
 
                 <p className="text-xs text-gray-400 text-center mt-4">
                   {t('checkout.termsNote')}

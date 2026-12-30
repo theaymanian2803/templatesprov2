@@ -132,7 +132,7 @@ export default {
     download: 'Télécharger',
     downloadPackage: 'Fichiers du template',
     downloadSource: 'Code source',
-    addSource: 'Ajouter le code source — ${{price}}',
+    addSource: 'Ajouter le code source — {{price}}',
     licenseTemplate: 'Fichiers du template',
     licenseExtended: 'Template + source',
     host: 'Héberger',
@@ -491,7 +491,7 @@ export default {
       sections: [
         { heading: 'Licence standard', intro: "La licence standard couvre jusqu'à trois produits finaux : trois sites en ligne, chacun sur son propre domaine, pour vous ou pour vos clients. Le développement local ne consomme aucun emplacement. Vous pouvez modifier le code librement et exploiter une boutique ou un service SaaS construit sur le template. La revente ou la redistribution du code source n'est pas autorisée.", items: ['Trois projets sur trois domaines', 'Pour vous ou pour vos clients', 'Modification et personnalisation illimitées', 'Usage commercial, boutiques et SaaS autorisés', 'Aucune revente, sous-licence ou redistribution du code source', 'Corrections de bugs pendant 12 mois'] },
         { heading: 'Licence étendue', intro: "La licence étendue couvre un nombre illimité de produits finaux : autant de sites et de projets clients que nécessaire, y compris les missions clients rémunérées. Le code source ne peut toujours pas être revendu ni redistribué en tant que template.", items: ['Projets et domaines illimités', 'Missions clients rémunérées illimitées', 'Modification et personnalisation illimitées', 'Livraison de sites finis à vos clients', 'Aucune revente ni redistribution du code source', 'Corrections de bugs pendant 12 mois'] },
-        { heading: 'Pass Tout Accès', intro: "Le Pass Tout Accès est un achat unique de 300 $ qui donne une licence standard pour chaque template du catalogue, y compris les futurs templates. Chaque template reste limité à trois sites.", items: ['Tous les templates actuels inclus', 'Futurs templates inclus sans frais supplémentaires', 'Une licence standard par template', 'Trois sites par template', 'Support prioritaire'] },
+        { heading: 'Pass Tout Accès', intro: "Le Pass Tout Accès est un achat unique de {{price}} qui donne une licence standard pour chaque template du catalogue, y compris les futurs templates. Chaque template reste limité à trois sites.", items: ['Tous les templates actuels inclus', 'Futurs templates inclus sans frais supplémentaires', 'Une licence standard par template', 'Trois sites par template', 'Support prioritaire'] },
         { heading: 'Ce que vous ne pouvez pas faire', items: ['Revendre, redistribuer ou sous-licencier les fichiers sources', 'Publier le code source comme template, thème, starter kit ou boilerplate', "Revendiquer la paternité du template d'origine", 'Supprimer les mentions de copyright des fichiers sources'] },
         { heading: 'Des questions ?', body: "Pour toute question sur les licences, écrivez à uncacademycode@gmail.com. En cas de divergence entre les traductions, la version anglaise fait foi." },
       ],

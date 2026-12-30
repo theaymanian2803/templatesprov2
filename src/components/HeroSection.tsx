@@ -15,6 +15,8 @@ import {
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from '@/lib/router'
+import { ALL_ACCESS_PRICE } from '@/lib/pricing'
+import { formatPrice } from '@/lib/format'
 
 /*
   HERO — sells websites + their companion mobile apps (iOS & Android).
@@ -65,7 +67,8 @@ const HeroSection = ({ overrides }: { overrides?: HeroOverrides } = {}) => {
   const [failedImgs, setFailedImgs] = useState<Record<string, boolean>>({})
   const stageRef = useRef<HTMLDivElement>(null)
   const navigate = useNavigate()
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const passPrice = formatPrice(ALL_ACCESS_PRICE, { locale: i18n.language })
   const { data: templates } = useTemplates({ limit: 5 })
 
   const cards: DeckCard[] = [...(templates ?? []), ...topTemplates]
@@ -319,7 +322,7 @@ const HeroSection = ({ overrides }: { overrides?: HeroOverrides } = {}) => {
       </div>
 
       <div className="relative z-10 mx-auto hidden max-w-[1200px] flex-wrap items-center justify-center gap-x-6 gap-y-2 px-5 pb-7 text-xs font-medium text-[#5F6657] sm:flex sm:px-8 lg:justify-start lg:px-10">
-        {[t('hero.trust1'), t('hero.trust2'), t('hero.trust3')].map((item) => (
+        {[t('hero.trust1'), t('hero.trust2'), t('hero.trust3', { price: passPrice })].map((item) => (
           <span key={item} className="inline-flex items-center gap-2">
             <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#D1FE17]/45 text-[#2F4A0D]">
               <Check className="h-2.5 w-2.5" weight="bold" />
