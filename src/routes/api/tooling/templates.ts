@@ -41,7 +41,7 @@ export const Route = createFileRoute('/api/tooling/templates')({
               })
               .from(templates)
               .where(where)
-              .orderBy(desc(templates.featured), desc(templates.created_at))
+              .orderBy(desc(templates.featured), desc(templates.created_at), desc(templates.id))
               .limit(limit)
               .offset(offset),
             db.select({ value: count() }).from(templates).where(where),
